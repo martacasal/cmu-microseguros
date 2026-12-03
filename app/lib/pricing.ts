@@ -12,6 +12,9 @@ export const BASE_DAILY_RATE = 15 // EUR per day, risk factor 1 baseline
 export const MARGIN = 0.5 // always applied on top of the daily rate
 export const MIN_MINUTES = 60
 export const MIN_SESSION_PRICE = 2.5 // EUR, floor for any session
+/** From the lab price rule (micro_seguros_price.py): cover is sold in 30-minute slots, at most 4 h. */
+export const SLOT_MINUTES = 30
+export const MAX_MINUTES = 240
 
 export type RiskLevel = "low" | "medium" | "high"
 export const RISK_LEVEL_FACTOR: Record<RiskLevel, number> = { low: 1, medium: 3, high: 9 }
@@ -24,6 +27,8 @@ export const SPORT: Record<string, { label: string; risk: RiskLevel }> = {
   football: { label: "Football", risk: "medium" },
   rugby: { label: "Rugby", risk: "high" },
   skiing: { label: "Skiing", risk: "high" },
+  surfing: { label: "Surfing", risk: "high" },
+  hiking: { label: "Hiking", risk: "low" },
 }
 export type SportId = keyof typeof SPORT
 

@@ -66,4 +66,55 @@ function SportIcon({ name, size = 24, className }: { name: SportName; size?: num
   )
 }
 
-export { SportIcon }
+/**
+ * Gear icons for 10.5/10.6 (same 24px grid and 2px round stroke as the sport icons).
+ * bike, gps-watch and wheelchair from Tabler Icons (MIT); surfboard drawn to match.
+ */
+const GEAR_PATHS = {
+  bike: PATHS.cycling,
+  surfboard: [
+    "M18.5 3.5c2 2 .2 8.2 -4 12.4s-10.4 6 -12.4 4s-.2 -8.2 4 -12.4s10.4 -6 12.4 -4z",
+    "M6.5 17.5l11 -11",
+    "M5 15l-1.5 1.5",
+  ],
+  "gps-watch": [
+    "M6 9a3 3 0 0 1 3 -3h6a3 3 0 0 1 3 3v6a3 3 0 0 1 -3 3h-6a3 3 0 0 1 -3 -3v-6z",
+    "M9 18v3h6v-3",
+    "M9 6v-3h6v3",
+    "M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0",
+  ],
+  wheelchair: [
+    "M11 16m-5 0a5 5 0 1 0 10 0a5 5 0 1 0 -10 0",
+    "M19 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0",
+    "M17 17a3 3 0 0 0 -3 -3h-3.4",
+    "M3 3h1a2 2 0 0 1 2 2v6",
+    "M6 8h11",
+    "M15 8v6",
+  ],
+  other: PATHS.other,
+} as const
+
+export type GearName = keyof typeof GEAR_PATHS
+
+function GearIcon({ name, size = 24, className }: { name: GearName; size?: number; className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+      className={cn("shrink-0", className)}
+    >
+      {GEAR_PATHS[name].map((d) => (
+        <path key={d} d={d} />
+      ))}
+    </svg>
+  )
+}
+
+export { SportIcon, GearIcon }

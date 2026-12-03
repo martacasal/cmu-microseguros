@@ -1,13 +1,20 @@
 "use client"
 
 import * as React from "react"
-import { CtaButton, RoundButton, ScreenTitle, TextField } from "@/components/pulse"
+import { CtaButton, GearIcon, type GearName, RoundButton, ScreenTitle, TextField } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { cn } from "cn"
 import { href } from "../types"
 import { HeaderTitle } from "./_parts"
 
 const TYPES = ["Bike", "Surfboard", "GPS watch", "Wheelchair", "Other"] as const
+const ICON: Record<(typeof TYPES)[number], GearName> = {
+  Bike: "bike",
+  Surfboard: "surfboard",
+  "GPS watch": "gps-watch",
+  Wheelchair: "wheelchair",
+  Other: "other",
+}
 
 /** 10.6 Add gear · Figma 254:3386 */
 export default function AddGear() {
@@ -24,7 +31,7 @@ export default function AddGear() {
         </CtaButton>
       }
     >
-      <ScreenTitle size={32} muted="gear">
+      <ScreenTitle size={32} muted="gear" inline>
         New
       </ScreenTitle>
       <div className="flex flex-wrap gap-1.5">
@@ -41,7 +48,7 @@ export default function AddGear() {
                 selected ? "bg-surface-brand text-text-inverse" : "bg-surface-card text-text-primary hover:bg-surface-subtle"
               )}
             >
-              <span className={cn("size-[22px] rounded-full", selected ? "bg-surface-card" : "bg-surface-muted")} />
+              <GearIcon name={ICON[t]} className="size-[22px]" />
               {t}
             </button>
           )

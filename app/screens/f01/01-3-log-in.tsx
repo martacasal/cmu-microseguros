@@ -22,18 +22,26 @@ export default function LogIn() {
       }
     >
       <ScreenTitle muted="back">Welcome</ScreenTitle>
-      <SecondaryButton href={href("04-1")} className="gap-2.5">
-        <AppleIcon />
-        Continue with Apple
-      </SecondaryButton>
-      <SecondaryButton href={href("04-1")} className="gap-2.5">
-        <GoogleIcon />
-        Continue with Google
-      </SecondaryButton>
-      <p className="text-center text-[12px] leading-[1.32] font-medium text-text-secondary">
-        or with your email
-      </p>
-      <TextField label="Email" type="email" placeholder="name@email.com" />
+      {/* sign-in options sit in the middle of the free space, not under the title */}
+      <div className="my-auto flex flex-col gap-3 py-6">
+        <SecondaryButton href={href("04-1")} className="gap-2.5">
+          <AppleIcon />
+          Continue with Apple
+        </SecondaryButton>
+        <SecondaryButton href={href("04-1")} className="gap-2.5">
+          <GoogleIcon />
+          Continue with Google
+        </SecondaryButton>
+        <p className="text-center text-[12px] leading-[1.32] font-medium text-text-secondary">
+          or with your email
+        </p>
+        <TextField
+          label="Email"
+          type="email"
+          placeholder="name@email.com"
+          className="mt-1"
+        />
+      </div>
     </PhoneScreen>
   )
 }

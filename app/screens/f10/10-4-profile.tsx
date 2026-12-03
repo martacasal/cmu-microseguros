@@ -1,6 +1,7 @@
 import { RoundButton, ScreenTitle } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { href } from "../types"
+import { hrefFrom } from "@/lib/use-from"
 import { HeaderTitle, List, ListItem, StatCard } from "./_parts"
 
 /** 10.4 Profile · Figma 254:3296 */
@@ -21,9 +22,9 @@ export default function Profile() {
       <List>
         <ListItem icon="user20" title="Personal details" sub="Name, birth date, contact" />
         <ListItem icon="bike" title="Gear" sub="2 saved" href={href("10-5")} />
-        <ListItem icon="heart" title="Emergency and insurance" sub="Marta · health insurance" href={href("03-3")} />
-        <ListItem icon="bell" title="Reminders and devices" sub="Parque da Cidade · watch [H]" href={href("03-2")} />
-        <ListItem icon="file" title="Terms and documents" sub="Terms, privacy" href={href("06-4")} last />
+        <ListItem icon="heart" title="Emergency and insurance" sub="Marta · health insurance" href={hrefFrom("03-3", "10-4")} />
+        <ListItem icon="bell" title="Reminders and devices" sub="Parque da Cidade · watch [H]" href={hrefFrom("03-2", "10-4")} />
+        <ListItem icon="file" title="Terms and documents" sub="Terms, privacy" href={hrefFrom("06-4", "10-4")} last />
       </List>
     </PhoneScreen>
   )

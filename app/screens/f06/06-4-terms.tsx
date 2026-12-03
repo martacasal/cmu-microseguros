@@ -4,6 +4,7 @@ import * as React from "react"
 import { MaskIcon, RoundButton, ScreenTitle, Seal, SecondaryButton } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { href } from "../types"
+import { useFrom } from "@/lib/use-from"
 
 const ITEMS = [
   { icon: "shieldq", q: "Why am I not covered today?", a: "The law only requires it for federations, gyms and events." },
@@ -15,10 +16,12 @@ const ITEMS = [
 
 /** 06.4 Terms · Figma 254:2912 */
 export default function Terms() {
+  // Opened from Profile (10.4): back returns there, not to the quote flow.
+  const from = useFrom()
   const [open, setOpen] = React.useState(0)
   return (
     <PhoneScreen
-      left={<RoundButton icon="back" href={href("06-2")} aria-label="Back" />}
+      left={<RoundButton icon="back" href={from ? href(from) : href("06-2")} aria-label="Back" />}
       title="Terms"
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
       contentClassName="gap-3"

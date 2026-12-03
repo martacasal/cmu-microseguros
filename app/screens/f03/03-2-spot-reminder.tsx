@@ -1,21 +1,27 @@
+"use client"
+
 import { CtaButton, RoundButton, ScreenTitle, TextButton } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { href } from "../types"
+import { useFrom } from "@/lib/use-from"
 import { ImagePlaceholder } from "./_parts"
 
 /** 03.2 Spot reminder · Figma 254:2376 */
 export default function SpotReminder() {
+  // Opened from Profile (10.4): go back there instead of on to 03.3.
+  const from = useFrom()
+  const done = from ? href(from) : href("03-3")
   return (
     <PhoneScreen
       title="Reminders"
-      left={<RoundButton icon="back" href={href("03-1")} aria-label="Back" />}
+      left={<RoundButton icon="back" href={from ? href(from) : href("03-1")} aria-label="Back" />}
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
       footer={
         <>
-          <CtaButton href={href("03-3")} className="text-center">
+          <CtaButton href={done} className="text-center">
             Turn on reminders
           </CtaButton>
-          <TextButton href={href("03-3")}>Not now</TextButton>
+          <TextButton href={done}>Not now</TextButton>
         </>
       }
     >

@@ -4,7 +4,8 @@ import { CtaButton, RoundButton, ScreenTitle, TextButton } from "@/components/pu
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { href } from "../types"
 import { useFrom } from "@/lib/use-from"
-import { ImagePlaceholder } from "./_parts"
+import { setOnboarding } from "@/lib/session-store"
+import { ImagePlaceholder, OnboardingSkip } from "./_parts"
 
 /** 03.2 Spot reminder · Figma 254:2376 */
 export default function SpotReminder() {
@@ -18,10 +19,10 @@ export default function SpotReminder() {
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
       footer={
         <>
-          <CtaButton href={done} className="text-center">
+          <CtaButton href={done} onClick={() => setOnboarding({ reminders: true })} className="text-center">
             Turn on reminders
           </CtaButton>
-          <TextButton href={done}>Not now</TextButton>
+          {from ? <TextButton href={done}>Not now</TextButton> : <OnboardingSkip next="03-3" label="Skip" />}
         </>
       }
     >

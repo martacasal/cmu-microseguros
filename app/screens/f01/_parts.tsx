@@ -12,11 +12,14 @@ export function CodeInput({
   defaultValue = "",
   length = 6,
   nextHref,
+  onValueChange,
 }: {
   defaultValue?: string
   length?: number
   /** Route to open automatically once all digits are entered. */
   nextHref?: string
+  /** Called with the digits typed so far. */
+  onValueChange?: (value: string) => void
 }) {
   const router = useRouter()
   const [value, setValue] = React.useState(defaultValue)
@@ -46,6 +49,7 @@ export function CodeInput({
         onChange={(e) => {
           const next = e.target.value.replace(/\D/g, "").slice(0, length)
           setValue(next)
+          onValueChange?.(next)
           if (nextHref && next.length === length) router.push(nextHref)
         }}
         className="absolute inset-0 cursor-text opacity-0"

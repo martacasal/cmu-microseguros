@@ -1,20 +1,26 @@
 "use client"
 
 import * as React from "react"
+import Link from "next/link"
 import { CheckRow, CtaButton, RoundButton, ScreenTitle } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
+import { setSession } from "@/lib/session-store"
 import { href } from "../types"
 
-const ITEMS = [
-  { label: "I have read and accept the Terms and Conditions *", required: true, checked: true },
-  { label: "I received the pre-contract information *", required: true, checked: true },
-  { label: "Location only while I'm covered *", required: true, checked: false },
-  { label: "Tips and news (optional)", required: false, checked: false },
+const ITEMS: { label: string; required: boolean; read?: string; description?: string }[] = [
+  { label: "I have read and accept the Terms and Conditions *", required: true, read: "Read the Terms and Conditions" },
+  { label: "I received the pre-contract information *", required: true, read: "Read the pre-contract information" },
+  {
+    label: "Location only while I'm covered *",
+    required: true,
+    description: "Used only during your session to confirm where you train.",
+  },
+  { label: "Tips and news (optional)", required: false },
 ]
 
-/** 02.4 Consents · Figma 254:2341 — CTA unlocks once every required item is ticked. */
+/** 02.4 Consents · Figma 254:2341 — nothing pre-ticked; the CTA unlocks once every required item is ticked. */
 export default function Consents() {
-  const [checked, setChecked] = React.useState(ITEMS.map((i) => i.checked))
+  const [checked, setChecked] = React.useState(ITEMS.map(() => false))
   const ready = ITEMS.every((item, i) => !item.required || checked[i])
 
   return (
@@ -24,19 +30,34 @@ export default function Consents() {
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
       contentClassName="gap-2.5"
       footer={
-        <CtaButton href={href("03-1")} disabled={!ready} className="text-center">
-          Accept and go to payment
+        <CtaButton
+          href={ready ? href("06-1") : undefined}
+          disabled={!ready}
+          onClick={() => setSession({ status: "quoted" })}
+          className="text-center"
+        >
+          Review quote
         </CtaButton>
       }
     >
       <ScreenTitle muted="a few things">Confirm</ScreenTitle>
       {ITEMS.map((item, i) => (
-        <CheckRow
-          key={item.label}
-          label={item.label}
-          checked={checked[i]}
-          onCheckedChange={(v) => setChecked((c) => c.map((x, j) => (j === i ? v : x)))}
-        />
+        <div key={item.label} className="flex flex-col">
+          <CheckRow
+            label={item.label}
+            description={item.description}
+            checked={checked[i]}
+            onCheckedChange={(v) => setChecked((c) => c.map((x, j) => (j === i ? v : x)))}
+          />
+          {item.read && (
+            <Link
+              href={href("06-4")}
+              className="flex min-h-11 items-center px-4 text-[13px] leading-[1.32] font-semibold text-text-primary underline underline-offset-2"
+            >
+              {item.read} ›
+            </Link>
+          )}
+        </div>
       ))}
       <p className="text-[12px] leading-[1.32] font-medium text-text-secondary">
         * required. The button unlocks once required items are ticked. Optional is never pre-ticked.

@@ -1,14 +1,15 @@
 "use client"
 
-import { ChatBubble, RoundButton } from "@/components/pulse"
+import { ChatBubble } from "@/components/pulse"
 import { href } from "../types"
+import { ChatBackButton } from "../trail"
 import { ChatScreen, Tag } from "../f11/_parts"
 
 /** 13.4 Chat with a person · Figma 254:3899 */
 export default function ChatWithAPerson() {
   return (
     <ChatScreen
-      left={<RoundButton icon="back" href={href("13-3")} aria-label="Back" />}
+      left={<ChatBackButton fallback="13-1" />}
       title="Chat"
       gap="gap-3"
       placeholder="Type your message"

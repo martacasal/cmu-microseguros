@@ -2,13 +2,14 @@
 
 import { ChatBubble, RoundButton } from "@/components/pulse"
 import { href } from "../types"
+import { ChatBackButton } from "../trail"
 import { ASSISTANT, ChatScreen, ChipLink, Chips } from "./_parts"
 
 /** 11.2 Assistant · start · Figma 254:3450 */
 export default function AssistantStart() {
   return (
     <ChatScreen
-      left={<RoundButton icon="back" href={href("11-1")} aria-label="Back" />}
+      left={<ChatBackButton fallback="11-1" />}
       title="Assistant"
       right={<RoundButton variant="sos" href={href("11-1")} aria-label="SOS">SOS</RoundButton>}
       placeholder="Type or dictate your message"

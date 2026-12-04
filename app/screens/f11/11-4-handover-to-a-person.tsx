@@ -2,13 +2,14 @@
 
 import { ChatBubble, RoundButton } from "@/components/pulse"
 import { href } from "../types"
+import { ChatBackButton } from "../trail"
 import { ChatScreen, Tag } from "./_parts"
 
 /** 11.4 Handover to a person · Figma 254:3481 */
 export default function HandoverToAPerson() {
   return (
     <ChatScreen
-      left={<RoundButton icon="back" href={href("11-3")} aria-label="Back" />}
+      left={<ChatBackButton fallback="11-1" />}
       title="Chat"
       right={<RoundButton variant="sos" href={href("11-1")} aria-label="SOS">SOS</RoundButton>}
       placeholder="Type your message"

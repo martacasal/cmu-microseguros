@@ -2,6 +2,7 @@ import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 
 import { getScreen, screens } from "@/screens"
+import { TrailRecorder } from "@/screens/trail"
 
 export function generateStaticParams() {
   return screens.map((s) => ({ id: s.id }))
@@ -18,6 +19,9 @@ export default async function ScreenPage(props: PageProps<"/s/[id]">) {
   if (!screen) notFound()
   const { Component } = screen
   return (
-    <Component />
+    <>
+      <TrailRecorder id={id} />
+      <Component />
+    </>
   )
 }

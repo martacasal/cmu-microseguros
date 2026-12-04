@@ -3,7 +3,7 @@
 import * as React from "react"
 import { Chip, ChatBubble } from "@/components/pulse"
 import { href } from "../types"
-import { HistoryBackButton } from "./back-button"
+import { ChatBackButton } from "../trail"
 import { ASSISTANT, ChatScreen, ChipLink, Chips, useStickToBottom } from "../f11/_parts"
 
 /**
@@ -85,7 +85,7 @@ export default function AssistantMyInsurance() {
 
   return (
     <ChatScreen
-      left={<HistoryBackButton fallback={href("13-1")} />}
+      left={<ChatBackButton fallback="13-1" />}
       title="Assistant"
       gap="gap-3"
       placeholder="Type or dictate your question"

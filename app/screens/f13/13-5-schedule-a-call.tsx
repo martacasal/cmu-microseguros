@@ -1,8 +1,9 @@
 "use client"
 
-import { CtaButton, DataRow, RoundButton, TextField } from "@/components/pulse"
+import { CtaButton, DataRow, TextField } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { href } from "../types"
+import { ChatBackButton } from "../trail"
 import { ChipChoice, TwoTone } from "../f11/_parts"
 
 const label = "text-[11px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary uppercase"
@@ -11,7 +12,7 @@ const label = "text-[11px] leading-[1.32] font-semibold tracking-[0.06em] text-t
 export default function ScheduleACall() {
   return (
     <PhoneScreen
-      left={<RoundButton icon="back" href={href("13-3")} aria-label="Back" />}
+      left={<ChatBackButton fallback="13-1" />}
       title="Call"
       contentClassName="gap-3"
       footer={

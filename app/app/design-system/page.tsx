@@ -196,7 +196,7 @@ export default function Page() {
               </div>
               <div className="rounded-lg bg-surface-page p-6">
                 <ScreenTitle inline muted="Costa" eyebrow="inline · one line when it fits">
-                  Rafa
+                  Alex
                 </ScreenTitle>
               </div>
               <div className="rounded-lg bg-surface-page p-6">
@@ -205,7 +205,7 @@ export default function Page() {
                 </ScreenTitle>
               </div>
               <div className="rounded-lg bg-surface-inverse p-6">
-                <ScreenTitle size={42} tone="inverse" muted="until 19:20">
+                <ScreenTitle size={42} tone="inverse" muted="until 20:00">
                   Covered
                 </ScreenTitle>
               </div>
@@ -216,11 +216,11 @@ export default function Page() {
 
       <Section title="CTA">
         <div className="grid gap-3 sm:grid-cols-3">
-          <CtaButton price="€X.XX">Continue</CtaButton>
-          <CtaButton variant="brand" price="€X.XX">Continue</CtaButton>
-          <CtaButton variant="danger" price="€X.XX">Continue</CtaButton>
-          <CtaButton variant="end" price="€X.XX">End now</CtaButton>
-          <CtaButton disabled price="€X.XX">Continue</CtaButton>
+          <CtaButton price="€6.40">Continue</CtaButton>
+          <CtaButton variant="brand" price="€6.40">Continue</CtaButton>
+          <CtaButton variant="danger" price="€6.40">Continue</CtaButton>
+          <CtaButton variant="end" price="€6.40">End now</CtaButton>
+          <CtaButton disabled price="€6.40">Continue</CtaButton>
         </div>
       </Section>
 
@@ -367,7 +367,7 @@ export default function Page() {
         <Card className="mt-4">
           <CardHeader>
             <div className="type-display-l">1 h 20</div>
-            <CardDescription>until 19:20 · max. 4 h</CardDescription>
+            <CardDescription>until 20:00 · max. 4 h</CardDescription>
           </CardHeader>
           <CardContent>
             <DurationBars value={5} />
@@ -378,9 +378,9 @@ export default function Page() {
       <Section title="Steps, tabs, seal, progress">
         <div className="flex flex-col gap-6">
           <div className="grid gap-4 rounded-md bg-surface-card p-4 sm:grid-cols-3">
-            <Step state="done" title="Duration" description="1h 20, until 19:20" />
-            <Step state="now" title="Duration" description="1h 20, until 19:20" />
-            <Step state="next" title="Duration" description="1h 20, until 19:20" />
+            <Step state="done" title="Duration" description="1 h 30, until 19:30" />
+            <Step state="now" title="Duration" description="1 h 30, until 19:30" />
+            <Step state="next" title="Duration" description="1 h 30, until 19:30" />
           </div>
           <Tabs defaultValue="football">
             <TabsList variant="line">
@@ -390,7 +390,7 @@ export default function Page() {
             <TabsContent value="activity" className="pt-3 type-body-s text-text-secondary">Pick an activity.</TabsContent>
             <TabsContent value="football" className="pt-3 type-body-s text-text-secondary">Contact sport · medium risk.</TabsContent>
           </Tabs>
-          <Seal>Insurance issued by [Partner insurer], supervised by ASF.</Seal>
+          <Seal>Insurance issued by Allianz, supervised by ASF.</Seal>
           <div className="grid gap-4 sm:grid-cols-3">
             <Progress value={0} />
             <Progress value={50} />
@@ -403,7 +403,7 @@ export default function Page() {
         <div className="flex flex-col gap-6">
           <Alert>
             <AlertTitle>Cover is on</AlertTitle>
-            <AlertDescription>You are covered until 19:20.</AlertDescription>
+            <AlertDescription>You are covered until 20:00.</AlertDescription>
           </Alert>
           <Alert variant="destructive">
             <AlertTitle>Payment declined</AlertTitle>

@@ -1,5 +1,5 @@
 import { href } from "../types"
-import { ExceptionScreen, Tag } from "./_parts"
+import { ExceptionScreen } from "./_parts"
 
 /** 12.5 Declined due to conditions · Figma 254:3686 */
 export default function DeclinedDueToConditions() {
@@ -14,7 +14,7 @@ export default function DeclinedDueToConditions() {
       primary={{ label: "Back to home", href: href("04-1") }}
       secondary={{ label: "Choose another time", href: href("05-1") }}
     >
-      <Tag>[V] Rule to be confirmed (X4)</Tag>
+      {/* Design note: Rule to be confirmed (X4) */}
     </ExceptionScreen>
   )
 }

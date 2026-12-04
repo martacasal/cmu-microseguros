@@ -22,7 +22,7 @@ export function PriceBars({
           <div className="h-2 flex-1 overflow-hidden rounded-[4px] bg-progress-track">
             <div className="h-2 rounded-[4px] bg-surface-brand" style={{ width: `${r.fill * 100}%` }} />
           </div>
-          <p className="shrink-0 text-[13px] leading-[1.32] font-semibold text-text-secondary">{r.value ?? "€X.XX"}</p>
+          <p className="shrink-0 text-[13px] leading-[1.32] font-semibold text-text-secondary">{r.value}</p>
         </div>
       ))}
     </>

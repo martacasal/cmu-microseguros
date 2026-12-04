@@ -40,7 +40,7 @@ export default function TalkToAPerson() {
       <div className="flex flex-col gap-1.5 rounded-[28px] bg-surface-muted p-[18px] leading-[1.32]">
         <span className="text-[11px] font-semibold tracking-[0.06em] text-text-secondary">EMAIL</span>
         <span className="text-[20px] font-semibold">Written reply</span>
-        <span className="text-[14px] font-medium text-text-secondary">Within [24 h] on weekdays [V].</span>
+        <span className="text-[14px] font-medium text-text-secondary">Within 24 h on weekdays.</span>
       </div>
     </PhoneScreen>
   )

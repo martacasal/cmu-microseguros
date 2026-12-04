@@ -3,6 +3,7 @@
 import * as React from "react"
 import { BottomNav, Chip, RoundButton, ScreenTitle } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
+import { calculatePrice, eur } from "@/lib/price"
 import { href } from "../types"
 import { List, ListItem } from "./_parts"
 
@@ -54,8 +55,8 @@ export default function History() {
         )}
         {showSessions && (
           <>
-            <ListItem icon="ball" title="Football · Parque da Cidade" sub="Today · 48 min · €X.XX" href={href("10-3")} />
-            <ListItem icon="wave" title="Surf · Ericeira" sub="2 Nov · 1 h · €X.XX" href={href("10-3")} last />
+            <ListItem icon="ball" title="Football · Parque da Cidade" sub={`Today · 48 min · ${eur(calculatePrice({ activity: "football", durationMin: 48, gear: true, startHour: 18 }).total)}`} href={href("10-3")} />
+            <ListItem icon="wave" title="Surf · Ericeira" sub={`2 Nov · 1 h · ${eur(calculatePrice({ activity: "surfing", durationMin: 60, gear: false, startHour: 10 }).total)}`} href={href("10-3")} last />
           </>
         )}
       </List>

@@ -6,21 +6,27 @@ import { cn } from "cn"
 import { Icon, RoundButton, ScreenTitle } from "@/components/pulse"
 import { Badge } from "@/components/ui/badge"
 import { PhoneScreen } from "@/components/screen/phone-screen"
+import { RISK_LABEL, duration, gearFor, gearName } from "@/lib/price"
+import { activityLabel, hhmm, sessionPrice, useClock, useStore } from "@/lib/session-store"
 import { href } from "../types"
 
-const STEPS = [
-  { title: "Activity and level", now: "Checking activity", done: "Football · medium risk" },
-  { title: "Duration", now: "Checking duration", done: "1h 20, until 19:20" },
-  { title: "Place", now: "Checking place", done: "Parque da Cidade, Porto" },
-  { title: "Gear", now: "Checking ball and boots", done: "Ball and boots" },
-  { title: "Price", now: "Calculating", done: "Shown on the next screen", next: "Shown on the next screen" },
-]
 const TICK = 1100
 
 /** 05.4 Calculating · Figma 254:2732 — the timeline advances, then opens the quote (06.1). */
 export default function Calculating() {
   const router = useRouter()
   const [done, setDone] = React.useState(1)
+  const { session } = useStore()
+  const now = useClock()
+  const q = sessionPrice(session, now)
+  const gear = session.gear && gearFor(session.activity) ? gearName(session.activity)! : null
+  const STEPS = [
+    { title: "Activity and level", now: "Checking activity", done: `${activityLabel(session)} · ${RISK_LABEL[q.risk].toLowerCase()}` },
+    { title: "Duration", now: "Checking duration", done: `${duration(session.durationMin)}, until ${hhmm(now + session.durationMin * 60000)}` },
+    { title: "Place", now: "Checking place", done: `${session.place}, Porto` },
+    { title: "Gear", now: "Checking gear", done: gear ? `${gear[0].toUpperCase()}${gear.slice(1)} covered` : "No gear" },
+    { title: "Price", now: "Calculating", done: "Shown on the next screen", next: "Shown on the next screen" },
+  ]
 
   React.useEffect(() => {
     if (done >= STEPS.length) {
@@ -29,14 +35,16 @@ export default function Calculating() {
     }
     const t = setTimeout(() => setDone((d) => d + 1), TICK)
     return () => clearTimeout(t)
-  }, [done, router])
+  }, [done, router, STEPS.length])
 
   const secondsLeft = Math.max(1, Math.ceil(((STEPS.length - done) * TICK) / 1000))
 
   return (
     <PhoneScreen title="Calculating" left={<span />} right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}>
       <ScreenTitle muted="your quote">Preparing</ScreenTitle>
-      <p className="text-[15px] leading-[1.32] text-text-secondary">Football · 1h 20 · with gear</p>
+      <p className="text-[15px] leading-[1.32] text-text-secondary" suppressHydrationWarning>
+        {activityLabel(session)} · {duration(session.durationMin)} · {gear ? "with gear" : "no gear"}
+      </p>
       <div className="flex flex-col rounded-[28px] bg-surface-card px-5 pt-[18px] pb-3.5">
         <div className="flex flex-col gap-2 pb-2.5">
           <div className="flex items-start justify-between text-[13px] leading-[1.3]">
@@ -107,7 +115,7 @@ export default function Calculating() {
           )
         })}
       </div>
-      <p className="text-[12px] leading-[1.32] font-medium text-text-secondary">Your age and fitness don&apos;t affect the price [V].</p>
+      <p className="text-[12px] leading-[1.32] font-medium text-text-secondary">Your age and fitness don&apos;t affect the price.</p>
     </PhoneScreen>
   )
 }

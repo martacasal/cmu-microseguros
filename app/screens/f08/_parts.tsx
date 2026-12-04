@@ -1,4 +1,9 @@
+"use client"
+
 import * as React from "react"
+import { useRouter } from "next/navigation"
+import { eur } from "@/lib/price"
+import { hhmm, mmss, usedPrice, useSessionView } from "@/lib/session-store"
 import { cn } from "cn"
 import { RoundButton } from "@/components/pulse"
 import { href } from "../types"
@@ -105,3 +110,34 @@ export const EXTEND_OPTIONS = [
   { label: "+30 min", minutes: 30 },
   { label: "+1 h", minutes: 60 },
 ] as const
+
+/**
+ * Live numbers of the current session, shared by 04.3, 08.x, 11.1 and 12.9 so they always agree:
+ * time left (counting down every second), ring progress, end time, and what ending now costs.
+ */
+export function useSessionNumbers() {
+  const v = useSessionView()
+  // "So far": the share of the session total for the time elapsed (counts up with the clock).
+  const spent = v.session.durationMin ? Math.round(((v.session.price * v.usedMin) / v.session.durationMin) * 100) / 100 : 0
+  // Ending now: billed for the minutes used, with the 1 h minimum (what the receipt charges).
+  const endNow = usedPrice(v.session, v.usedMin).total
+  return {
+    ...v,
+    time: mmss(v.leftSec),
+    end: v.session.endTime ? hhmm(v.session.endTime) : "—",
+    spent,
+    spentLabel: eur(spent),
+    endNow,
+    endNowLabel: eur(endNow),
+    paidLabel: eur(v.session.price),
+  }
+}
+
+/** When the session reaches its end time while a session screen is open, show the receipt (09.2). */
+export function useAutoEndRedirect() {
+  const router = useRouter()
+  const { autoEnded, status } = useSessionView()
+  React.useEffect(() => {
+    if (status === "ended" && autoEnded) router.replace("/s/09-2")
+  }, [status, autoEnded, router])
+}

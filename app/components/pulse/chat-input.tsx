@@ -26,7 +26,7 @@ function getRecognition(): RecognitionCtor | null {
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null
 }
 
-const iconButton = "size-10 transition-colors"
+const iconButton = "size-11 transition-colors"
 
 /**
  * Chat input (v2/Input "Message"): labelled 56px field with a 40px dictate (mic) button and a navy
@@ -128,13 +128,13 @@ function ChatInput({
           setText(e.target.value)
           if (notice) setNotice(null)
         }}
-        inputClassName="pr-[96px]"
+        inputClassName="pr-[102px]"
         helper={notice ?? undefined}
         enterKeyHint="send"
         autoComplete="off"
       />
       {/* 27.5px label + gap, then centred in the 56px field */}
-      <div className="absolute top-[35.5px] right-2 flex gap-1">
+      <div className="absolute top-[33.5px] right-1.5 flex gap-1">
         <RoundButton
           type="button"
           variant="muted"

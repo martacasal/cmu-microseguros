@@ -14,7 +14,7 @@ function Chip({
       data-slot="chip"
       aria-pressed={selected}
       className={cn(
-        "inline-flex shrink-0 items-center rounded-full bg-surface-card px-[18px] py-[11px] text-[14px] leading-none font-medium text-text-primary outline-none transition-colors hover:bg-surface-subtle focus-visible:ring-3 focus-visible:ring-ring/40 disabled:bg-surface-subtle disabled:text-gray-500",
+        "relative inline-flex shrink-0 items-center rounded-full after:absolute after:inset-x-0 after:-inset-y-1 after:content-[''] bg-surface-card px-[18px] py-[11px] text-[14px] leading-none font-medium text-text-primary outline-none transition-colors hover:bg-surface-subtle focus-visible:ring-3 focus-visible:ring-ring/40 disabled:bg-surface-subtle disabled:text-gray-500",
         "aria-pressed:bg-surface-accent aria-pressed:text-text-on-accent aria-pressed:hover:bg-indigo-600",
         className
       )}

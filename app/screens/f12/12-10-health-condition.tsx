@@ -1,5 +1,5 @@
 import { href } from "../types"
-import { ExceptionScreen, Tag } from "./_parts"
+import { ExceptionScreen } from "./_parts"
 
 /** 12.10 Health condition · Figma 254:3784 */
 export default function HealthCondition() {
@@ -14,7 +14,7 @@ export default function HealthCondition() {
       primary={{ label: "Talk to the team", href: href("11-1") }}
       secondary={{ label: "Back", href: href("05-1") }}
     >
-      <Tag>[V] To be confirmed (X11)</Tag>
+      {/* Design note: To be confirmed (X11) */}
     </ExceptionScreen>
   )
 }

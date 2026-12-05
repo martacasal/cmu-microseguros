@@ -21,7 +21,7 @@ export default function LogIn() {
         </CtaButton>
       }
     >
-      <ScreenTitle muted="back">Welcome</ScreenTitle>
+      <ScreenTitle>Welcome back</ScreenTitle>
       {/* sign-in options sit in the middle of the free space, not under the title */}
       <div className="my-auto flex flex-col gap-3 py-6">
         <SecondaryButton href={href("04-1")} className="gap-2.5">

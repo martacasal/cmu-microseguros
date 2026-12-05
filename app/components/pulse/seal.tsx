@@ -18,7 +18,7 @@ function Seal({
   mark = "ASF",
   variant,
   className,
-  children = "Insurance issued by [Partner insurer], supervised by ASF.",
+  children = "Insurance issued by Allianz, supervised by ASF.",
   ...props
 }: React.ComponentProps<"div"> & VariantProps<typeof sealVariants> & { mark?: React.ReactNode }) {
   return (

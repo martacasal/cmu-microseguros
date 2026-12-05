@@ -15,7 +15,7 @@ export default function AccessCode() {
         </CtaButton>
       }
     >
-      <ScreenTitle muted="your email">Confirm</ScreenTitle>
+      <ScreenTitle>Confirm your email</ScreenTitle>
       <p className="text-[15px] leading-[1.32] text-text-secondary">
         We sent a 6-digit code to name@email.com.
       </p>

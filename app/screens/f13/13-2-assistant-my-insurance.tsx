@@ -4,6 +4,7 @@ import * as React from "react"
 import { Chip, ChatBubble } from "@/components/pulse"
 import { href } from "../types"
 import { ChatBackButton } from "../trail"
+import { FirstName } from "../user-name"
 import { ASSISTANT, ChatScreen, ChipLink, Chips, useStickToBottom } from "../f11/_parts"
 
 /**
@@ -19,7 +20,7 @@ const TOPICS: Record<string, string> = {
 }
 
 const SCRIPTED =
-  "It depends on your policy. PULSE pays treatment costs after an accident during the activity, up to [AMOUNT]. Want a person to look at your case?"
+  "It depends on your policy. PULSE pays treatment costs after an accident during the activity, up to €5,000. Want a person to look at your case?"
 const OFFLINE = "The assistant is offline right now. A person from our team can help."
 
 type Message = { role: "user" | "assistant"; content: string }
@@ -93,7 +94,7 @@ export default function AssistantMyInsurance() {
       composerDisabled={pending}
     >
       <ChatBubble from="assistant" who={ASSISTANT}>
-        Hi, Rafa. I&apos;m PULSE&apos;s automated assistant, not a person. What&apos;s your question about?
+        Hi, <FirstName />. I&apos;m PULSE&apos;s automated assistant, not a person. What&apos;s your question about?
       </ChatBubble>
       <div className="flex flex-wrap gap-2">
         {Object.entries(TOPICS).map(([label, question]) => (

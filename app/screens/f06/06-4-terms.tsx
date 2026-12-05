@@ -8,10 +8,18 @@ import { useFrom } from "@/lib/use-from"
 
 const ITEMS = [
   { icon: "shieldq", q: "Why am I not covered today?", a: "The law only requires it for federations, gyms and events." },
-  { icon: "building", q: "Who backs this insurance?" },
-  { icon: "clock", q: "How does per-minute cover work?" },
-  { icon: "aid", q: "What do I do if I get hurt?" },
-  { icon: "undo", q: "Can I cancel? Refunds? [V]" },
+  { icon: "building", q: "Who backs this insurance?", a: "Allianz issues the policy, supervised by ASF. PULSE sells it and helps you use it." },
+  {
+    icon: "clock",
+    q: "How does per-minute cover work?",
+    a: "You pick the activity and a duration in 30-minute slots, up to 4h00. You pay for at least 1h00, then by the minute.",
+  },
+  { icon: "aid", q: "What do I do if I get hurt?", a: "Call 112 if it's serious. Then tap SOS or Get help: a person from our team helps with the claim." },
+  {
+    icon: "undo",
+    q: "Can I cancel? What about unused minutes?",
+    a: "You can end a session at any time. Minutes you paid for but didn't use stay as credit, with no expiry date.",
+  },
 ]
 
 /** 06.4 Terms · Figma 254:2912 */
@@ -19,19 +27,20 @@ export default function Terms() {
   // Opened from Profile (10.4): back returns there, not to the quote flow.
   const from = useFrom()
   const [open, setOpen] = React.useState(0)
+  const [all, setAll] = React.useState(false)
   return (
     <PhoneScreen
       left={<RoundButton icon="back" href={from ? href(from) : href("06-2")} aria-label="Back" />}
       title="Terms"
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
       contentClassName="gap-3"
-      footer={<SecondaryButton>Open full document (PDF)</SecondaryButton>}
+      footer={<SecondaryButton onClick={() => setAll((v) => !v)}>{all ? "Show fewer answers" : "Show all answers"}</SecondaryButton>}
     >
-      <ScreenTitle muted="in plain English">Terms,</ScreenTitle>
+      <ScreenTitle>Terms, in plain English</ScreenTitle>
       <Seal />
       <div className="flex flex-col rounded-[28px] bg-surface-card px-4 py-1.5">
         {ITEMS.map((it, i) => {
-          const expanded = open === i && it.a
+          const expanded = (all || open === i) && it.a
           return (
             <button
               key={it.q}

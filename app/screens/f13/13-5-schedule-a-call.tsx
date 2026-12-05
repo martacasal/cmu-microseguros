@@ -1,10 +1,10 @@
 "use client"
 
-import { CtaButton, DataRow, TextField } from "@/components/pulse"
+import { CtaButton, DataRow, TextField, ScreenTitle } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { href } from "../types"
 import { ChatBackButton } from "../trail"
-import { ChipChoice, TwoTone } from "../f11/_parts"
+import {ChipChoice } from "../f11/_parts"
 
 const label = "text-[11px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary uppercase"
 
@@ -21,7 +21,7 @@ export default function ScheduleACall() {
         </CtaButton>
       }
     >
-      <TwoTone muted="we call you?">When should</TwoTone>
+      <ScreenTitle>When should we call you?</ScreenTitle>
       <p className={label}>Day</p>
       <ChipChoice options={["Today", "Tomorrow", "Fri 14"]} defaultValue="Today" />
       <p className={label}>Time</p>

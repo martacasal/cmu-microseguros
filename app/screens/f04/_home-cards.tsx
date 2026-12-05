@@ -1,0 +1,177 @@
+"use client"
+
+import Image from "next/image"
+import Link from "next/link"
+import { cn } from "cn"
+import { duration, eur, type ActivityId } from "@/lib/price"
+import { activityLabel, sessionPrice, useClock, useStore } from "@/lib/session-store"
+import { href } from "../types"
+
+/**
+ * 04.2 top: the one thing to do next. Last plan, ready to turn on again, with its price, so the
+ * person can act without reading anything else.
+ */
+export function SuggestionCard() {
+  const { session } = useStore()
+  const now = useClock()
+  const price = sessionPrice(session, now).total
+  return (
+    <div className="flex flex-col gap-4 rounded-[28px] bg-surface-brand px-5 pt-[18px] pb-5 text-text-inverse">
+      <div className="flex flex-col gap-1.5">
+        <span className="text-[11px] font-semibold tracking-[0.06em] text-text-inverse-muted uppercase">Same as last time?</span>
+        <span className="text-[24px] leading-[1.12] font-semibold tracking-[-0.015em] text-balance">
+          {activityLabel(session)} at {session.place}
+        </span>
+        <span className="text-[14px] leading-[1.32] font-medium text-text-inverse-muted" suppressHydrationWarning>
+          {duration(session.durationMin)} · up to {eur(price)} · ends on its own
+        </span>
+      </div>
+      <Link
+        href={href("05-1")}
+        className="inline-flex h-12 items-center justify-center rounded-full bg-surface-card text-[16px] font-semibold text-text-primary transition-colors hover:bg-surface-subtle"
+      >
+        Turn on cover
+      </Link>
+    </div>
+  )
+}
+
+/** Minutes covered per week this month: adds up to the 3h40 in the title. Week 1 had no sessions. */
+const WEEKS = [
+  { label: "Week 1", min: 0 },
+  { label: "Week 2", min: 70 },
+  { label: "Week 3", min: 30 },
+  { label: "Week 4", min: 120 },
+]
+
+/** 04.2 middle: this month at a glance. One bar per week, so "3 of 4 weeks" can be seen, not decoded. */
+export function MonthCard() {
+  const max = Math.max(...WEEKS.map((w) => w.min))
+  const active = WEEKS.filter((w) => w.min > 0).length
+  return (
+    <Link
+      href={href("10-1")}
+      className="flex flex-col gap-4 rounded-[28px] bg-surface-card px-5 py-[18px] transition-opacity hover:opacity-90"
+    >
+      <div className="flex items-baseline justify-between gap-3">
+        <span className="text-[17px] leading-[1.2] font-semibold">
+          {active} of {WEEKS.length} weeks active
+        </span>
+        <span className="text-[13px] font-semibold text-text-secondary">History ›</span>
+      </div>
+      <div className="flex h-[92px] items-end gap-2.5" aria-hidden>
+        {WEEKS.map((w, i) => (
+          <div key={w.label} className="flex flex-1 flex-col items-center gap-1.5">
+            <span className="text-[12px] font-semibold text-text-secondary">{w.min ? duration(w.min) : "–"}</span>
+            <span
+              className={cn(
+                "w-full rounded-[10px]",
+                w.min === 0 ? "bg-surface-muted" : i === WEEKS.length - 1 ? "bg-progress-fill" : "bg-periwinkle-200"
+              )}
+              style={{ height: w.min ? Math.max(14, (w.min / max) * 56) : 8 }}
+            />
+          </div>
+        ))}
+      </div>
+      <div className="-mt-2 flex gap-2.5 text-center text-[11px] font-semibold text-text-secondary" aria-hidden>
+        {WEEKS.map((w, i) => (
+          <span key={w.label} className="flex-1">
+            {i === WEEKS.length - 1 ? "This week" : w.label}
+          </span>
+        ))}
+      </div>
+      <p className="sr-only">
+        {WEEKS.map((w) => `${w.label}: ${w.min ? duration(w.min) : "no sessions"}`).join(". ")}
+      </p>
+    </Link>
+  )
+}
+
+type Story = {
+  sport: ActivityId | null
+  kind: string
+  title: string
+  meta: string
+  image: string
+  alt: string
+  to: string
+}
+
+const img = (id: string) => `https://images.unsplash.com/${id}?w=560&h=320&fit=crop&auto=format&q=70`
+
+/** Stories for the feed. Photos: Unsplash (free licence). Sport stories match the person's activity first. */
+const STORIES: Story[] = [
+  {
+    sport: "football",
+    kind: "Football · Tips",
+    title: "Warm-ups that help prevent ankle sprains",
+    meta: "4 min read",
+    image: img("photo-1505250469679-203ad9ced0cb"),
+    alt: "A player juggling a football on grass",
+    to: "06-2",
+  },
+  {
+    sport: null,
+    kind: "Your cover · Guide",
+    title: "What to do if you get hurt",
+    meta: "Quick guide",
+    image: img("photo-1555301989-b1a6b0f1c0b0"),
+    alt: "One person helping another get up",
+    to: "11-1",
+  },
+  {
+    sport: null,
+    kind: "Your streak",
+    title: "3 weeks in a row. Going for 4?",
+    meta: "Your progress",
+    image: img("photo-1774793152589-29e2939ac23f"),
+    alt: "A man running along a park path",
+    to: "10-1",
+  },
+  {
+    sport: "surfing",
+    kind: "Surfing · Conditions",
+    title: "Swell coming to Ericeira this weekend",
+    meta: "2 min read",
+    image: img("photo-1549625935-e40596ba38fb"),
+    alt: "A surfer riding a wave",
+    to: "05-1",
+  },
+]
+
+/** 04.2 "For you": news-style cards with a photo, personalised to the activity the person does. */
+export function ForYou() {
+  const { session } = useStore()
+  const mine = (s: Story) => s.sport !== null && s.sport === session.activity
+  const stories = [...STORIES.filter(mine), ...STORIES.filter((s) => !mine(s))]
+  return (
+    <section aria-labelledby="for-you" className="flex flex-col gap-3">
+      <h2 id="for-you" className="text-[17px] leading-[1.2] font-semibold">
+        For you
+      </h2>
+      <div className="-mx-6 flex snap-x scroll-px-6 gap-3 overflow-x-auto px-6 pb-1 [scrollbar-width:none]">
+        {stories.map((s) => (
+          <Link
+            key={s.title}
+            href={href(s.to)}
+            className="flex w-[236px] shrink-0 snap-start flex-col overflow-hidden rounded-[24px] bg-surface-card transition-opacity hover:opacity-90"
+          >
+            <div className="relative h-[132px] w-full bg-surface-muted">
+              <Image src={s.image} alt={s.alt} fill sizes="236px" className="object-cover" />
+              {mine(s) && (
+                <span className="absolute top-3 left-3 rounded-full bg-surface-card px-2.5 py-1 text-[11px] font-semibold text-text-primary">
+                  Picked for you
+                </span>
+              )}
+            </div>
+            <div className="flex flex-1 flex-col gap-1.5 px-4 pt-3 pb-4">
+              <span className="text-[11px] font-semibold tracking-[0.06em] text-text-secondary uppercase">{s.kind}</span>
+              <span className="text-[16px] leading-[1.2] font-semibold tracking-[-0.01em] text-balance">{s.title}</span>
+              <span className="mt-auto pt-1 text-[12px] font-medium text-text-secondary">{s.meta}</span>
+            </div>
+          </Link>
+        ))}
+      </div>
+    </section>
+  )
+}

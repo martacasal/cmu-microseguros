@@ -11,10 +11,24 @@ import {
 import { cn } from "cn"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { AppleIcon, GoogleIcon } from "@/components/pulse/brand-icons"
+import Link from "next/link"
+import { useRouter } from "next/navigation"
+import { duration, eur } from "@/lib/price"
+import { activityLabel, sessionPrice, setUser, useClock, useStore, withStoreSeed } from "@/lib/session-store"
 import { href } from "../types"
 
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+
 /** 02.1 Sign-up at payment · Figma 254:2281 — quote behind a scrim, sign-up bottom sheet on top. */
-export default function SignUpAtPayment() {
+function SignUpAtPaymentForm() {
+  const router = useRouter()
+  const { session, user } = useStore()
+  const now = useClock()
+  const q = sessionPrice(session, now)
+  const [email, setEmail] = React.useState(user.email)
+  const [touched, setTouched] = React.useState(false)
+  const valid = EMAIL.test(email.trim())
+  const error = touched && !valid ? (email.trim() ? "Enter a valid email, like name@email.com." : "Enter your email.") : undefined
   const [open, setOpen] = React.useState(true)
   const [dragY, setDragY] = React.useState(0)
   const [dragging, setDragging] = React.useState(false)
@@ -61,10 +75,11 @@ export default function SignUpAtPayment() {
       }
     >
       <p className="text-[11px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary">
-        FOOTBALL · 1 H 20 · WITH GEAR
+        {activityLabel(session).toUpperCase()} · {duration(session.durationMin).toUpperCase()}
+        {session.gear && q.breakdown.find((r) => r.key === "gear")!.amount > 0 ? " · WITH GEAR" : ""}
       </p>
-      <p className="text-[72px] leading-[1.04] font-bold tracking-[-0.03em]">
-        €X.XX
+      <p className="text-[72px] leading-[1.04] font-bold tracking-[-0.03em]" suppressHydrationWarning>
+        {eur(q.total)}
       </p>
 
       <div
@@ -95,28 +110,61 @@ export default function SignUpAtPayment() {
         )}
       >
         <span className="h-[5px] w-10 rounded-[3px] bg-border-subtle" />
-        <ScreenTitle size={28} muted="who are we covering?" className="w-full">
-          Almost there:
+        <ScreenTitle size={28} className="w-full">
+          Almost there: who are we covering?
         </ScreenTitle>
         <p className="w-full text-[15px] leading-[1.32] text-text-secondary">
           We ask this once, to issue the policy. It stays saved.
         </p>
-        <SecondaryButton href={href("02-2")} className="gap-2.5">
+        {/* Apple and Google already confirm the email, so they skip the code step. */}
+        <SecondaryButton href={href("02-3")} className="gap-2.5">
           <AppleIcon />
           Continue with Apple
         </SecondaryButton>
-        <SecondaryButton href={href("02-2")} className="gap-2.5">
+        <SecondaryButton href={href("02-3")} className="gap-2.5">
           <GoogleIcon />
           Continue with Google
         </SecondaryButton>
-        <TextField label="Email" type="email" placeholder="name@email.com" />
-        <CtaButton href={href("02-2")} className="text-center">
-          Continue with email
-        </CtaButton>
+        <form
+          noValidate
+          className="flex w-full flex-col gap-3"
+          onSubmit={(e) => {
+            e.preventDefault()
+            setTouched(true)
+            if (!valid) return
+            setUser({ email: email.trim() })
+            router.push(href("02-2"))
+          }}
+        >
+          <TextField
+            label="Email"
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            placeholder="name@email.com"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            onBlur={() => setTouched(true)}
+            error={error}
+          />
+          <CtaButton type="submit" disabled={!valid} className="text-center">
+            Continue with email
+          </CtaButton>
+        </form>
         <p className="w-full text-center text-[12px] leading-[1.32] font-medium text-text-secondary">
-          By continuing, you accept the Terms and Privacy Policy.
+          By continuing, you accept the{" "}
+          <Link href={href("06-4")} className="underline underline-offset-2">
+            Terms
+          </Link>{" "}
+          and{" "}
+          <Link href={href("06-4")} className="underline underline-offset-2">
+            Privacy Policy
+          </Link>
+          .
         </p>
       </div>
     </PhoneScreen>
   )
 }
+
+export default withStoreSeed(SignUpAtPaymentForm)

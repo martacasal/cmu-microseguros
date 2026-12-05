@@ -1,46 +1,68 @@
-import { CtaButton, MaskIcon, RoundButton, ScreenTitle, TextButton } from "@/components/pulse"
+"use client"
+
+import { CtaButton, InfoCard, MaskIcon, RoundButton, ScreenTitle } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
+import { duration, eur, gearFor } from "@/lib/price"
+import { activityLabel, hhmm, profileComplete, useSessionView } from "@/lib/session-store"
 import { href } from "../types"
 
-const ROWS = [
-  ["Activity", "Football"],
-  ["Place", "Parque da Cidade"],
-  ["Gear", "Covered"],
-  ["Started", "18:00"],
-]
-
-/** 07.3 Cover on · Figma 254:3005 */
+/** 07.3 Cover on · Figma 254:3005 — the session just paid for, from the store. */
 export default function CoverOn() {
+  const { session, state } = useSessionView()
+  // The profile set-up is part of the experience: until it's done, it is the only way on.
+  const setupDone = profileComplete(state.onboarding)
+  const start = session.startTime
+  const end = session.endTime
+  const rows: [string, string][] = [
+    ["Activity", activityLabel(session)],
+    ["Place", session.place],
+    ["Duration", duration(session.durationMin)],
+    ...(gearFor(session.activity) ? ([["Gear", session.gear ? "Covered" : "Not covered"]] as [string, string][]) : []),
+    ["Started", start ? hhmm(start) : "—"],
+    ["Paid", `${eur(Math.round((session.price - session.creditUsed) * 100) / 100)} · ${session.paymentMethod}`],
+    ...(session.creditUsed > 0 ? ([["Credit used", eur(session.creditUsed)]] as [string, string][]) : []),
+  ]
   return (
     <PhoneScreen
       tone="inverse"
-      left={<RoundButton variant="inverse" icon="close" href={href("04-3")} aria-label="Close" />}
-      right={<RoundButton variant="inverse" icon="help" href={href("11-1")} aria-label="Help" />}
+      pinFooter
+      left={setupDone ? <RoundButton variant="inverse" icon="close" href={href("04-3")} aria-label="Close" /> : <span />}
+      right={<RoundButton variant="inverse" icon="help" href={href("13-2")} aria-label="Help" />}
       footer={
-        <>
+        setupDone ? (
           <CtaButton variant="inverse" href={href("08-1")}>
             View session
           </CtaButton>
-          <TextButton href={href("10-4")} className="text-text-inverse hover:bg-surface-inverse-raised">
-            Add emergency contact
-          </TextButton>
-        </>
+        ) : (
+          <CtaButton variant="inverse" href={href("03-1")}>
+            Set up your profile
+          </CtaButton>
+        )
       }
     >
       <span className="flex size-24 items-center justify-center rounded-full bg-surface-info text-surface-brand">
         <MaskIcon src="/icons/f07/check-big.svg" width={44} height={44} box={44} />
       </span>
-      <ScreenTitle size={42} tone="inverse" muted="until 19:20">
+      <ScreenTitle size={42} tone="inverse" muted={end ? `until ${hhmm(end)}` : undefined}>
         You&apos;re covered
       </ScreenTitle>
       <div className="flex flex-col rounded-[28px] bg-surface-inverse-raised px-5 py-1.5 text-[15px]">
-        {ROWS.map(([label, value]) => (
-          <div key={label} className="flex items-start justify-between border-b border-text-inverse/10 py-[13px]">
+        {rows.map(([label, value]) => (
+          <div key={label} className="flex items-start justify-between gap-4 border-b border-text-inverse/10 py-[13px] last:border-b-0">
             <span className="text-text-inverse-muted">{label}</span>
-            <span className="font-semibold text-text-inverse">{value}</span>
+            <span className="text-right font-semibold text-text-inverse">{value}</span>
           </div>
         ))}
       </div>
+      {!setupDone && (
+        <InfoCard
+          variant="info"
+          overline="Next · 2 min"
+          title="Set up your profile"
+          titleSize={17}
+          description="Who we call in an SOS, where you usually train, reminders and the insurance you already have. We need it to help you fast if something happens."
+        />
+      )}
       <p className="text-[12px] leading-[1.32] font-medium text-text-inverse-muted">
         We&apos;ll remind you 15 min before the end. It switches off by itself.
       </p>

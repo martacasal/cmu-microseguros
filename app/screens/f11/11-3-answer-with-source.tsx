@@ -19,7 +19,7 @@ export default function AnswerWithSource() {
       </ChatBubble>
       <ChatBubble from="assistant" who={ASSISTANT}>
         No. You didn&apos;t add gear cover to this session, so damage to the bike isn&apos;t included. Source: session terms,
-        clause [5.1].
+        clause 5.1.
       </ChatBubble>
       <Chips>
         <ChipLink href={href("04-3")}>Solved</ChipLink>

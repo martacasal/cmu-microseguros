@@ -10,6 +10,8 @@ function LinkOrButton({ href, children, className, ...props }: LinkOrButtonProps
       <Link
         href={href}
         className={className}
+        onClick={props.onClick as React.MouseEventHandler<HTMLAnchorElement> | undefined}
+        title={props.title}
         aria-label={props["aria-label"]}
         data-slot={(props as Record<string, unknown>)["data-slot"] as string | undefined}
       >

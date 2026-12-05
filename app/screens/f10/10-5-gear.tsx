@@ -16,11 +16,11 @@ export default function Gear() {
         </CtaButton>
       }
     >
-      <ScreenTitle muted="gear">Your</ScreenTitle>
+      <ScreenTitle>Your gear</ScreenTitle>
       <p className="text-[15px] leading-[1.32] text-text-secondary">Saved once, covered in 1 tap.</p>
       <div className="flex gap-2">
-        <StatCard variant="brand" className="h-[150px]" overline="Bike" value="€X" caption="invoice and 2 photos ✓" />
-        <StatCard className="h-[150px]" overline="Surfboard" value="€X" caption="invoice missing" />
+        <StatCard variant="brand" className="h-[150px]" overline="Bike" value="€850" caption="invoice and 2 photos ✓" />
+        <StatCard className="h-[150px]" overline="Surfboard" value="€420" caption="invoice missing" />
       </div>
     </PhoneScreen>
   )

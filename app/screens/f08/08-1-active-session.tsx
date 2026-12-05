@@ -4,28 +4,30 @@ import * as React from "react"
 import { Chip, LinkOrButton } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { href } from "../types"
-import { EXTEND_OPTIONS, SessionTopBar, SmallTitle, TimerRing } from "./_parts"
+import { EXTEND_OPTIONS, SessionTopBar, SmallTitle, TimerRing, useAutoEndRedirect, useSessionNumbers } from "./_parts"
 
-/** 08.1 Active session · Figma 254:3027 — covered pill (periwinkle), indigo timer ring, red SOS. */
+/** 08.1 Active session · Figma 254:3027 — covered pill, timer ring and costs, all live from the store. */
 export default function ActiveSession() {
-  const [extend, setExtend] = React.useState<string>("+30 min")
+  const [extend, setExtend] = React.useState<number>(EXTEND_OPTIONS[0].minutes)
+  const n = useSessionNumbers()
+  useAutoEndRedirect()
   return (
     <PhoneScreen header={false} contentClassName="pt-0">
       <SessionTopBar />
       <div className="flex flex-col gap-3">
-        <TimerRing size={260} stroke={20} progress={0.63} time="52:14" caption="left · ends at 19:20" timeSize={60} />
-        <SmallTitle muted="capped at €X.XX">€X.XX so far</SmallTitle>
+        <TimerRing size={260} stroke={20} progress={n.progress} time={n.time} caption={`left · ends at ${n.end}`} timeSize={60} />
+        <SmallTitle muted={`capped at ${n.paidLabel}`}>{n.spentLabel} so far</SmallTitle>
         <p className="text-[11px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary">EXTEND</p>
         <div className="flex flex-wrap gap-2">
           {EXTEND_OPTIONS.map((o) => (
-            <Chip key={o.label} selected={extend === o.label} onClick={() => setExtend(o.label)}>
+            <Chip key={o.label} selected={extend === o.minutes} onClick={() => setExtend(o.minutes)}>
               {o.label}
             </Chip>
           ))}
         </div>
         <div className="flex gap-2">
           <LinkOrButton
-            href={href("08-2")}
+            href={`${href("08-2")}?min=${extend}`}
             className="flex h-14 flex-1 items-center justify-center rounded-full bg-indigo-500 text-[16px] font-semibold text-text-on-accent transition-colors hover:bg-indigo-600"
           >
             Extend
@@ -37,7 +39,9 @@ export default function ActiveSession() {
             End
           </LinkOrButton>
         </div>
-        <p className="text-center text-[12px] leading-[1.32] font-medium text-text-secondary">Press and hold to end</p>
+        <p className="text-center text-[12px] leading-[1.32] font-medium text-text-secondary">
+          You only pay for the minutes you use. Unused minutes stay as credit.
+        </p>
       </div>
     </PhoneScreen>
   )

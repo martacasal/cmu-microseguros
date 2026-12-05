@@ -236,6 +236,13 @@
   html {
     @apply font-sans;
   }
+  /* No widows: headings balance their lines, body text never leaves one word alone at the end */
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p, li, label {
+    text-wrap: pretty;
+  }
   /* Free space beside the 1920px frame */
   @media (min-width: 1921px) {
     body {
@@ -310,4 +317,12 @@
 @utility animate-bar-live {
   animation: bar-live 2.2s ease-in-out infinite;
   @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+
+/* pulse: visible keyboard focus on every link and button (only for keyboard users) */
+@layer base {
+  :where(a, button, [role="button"], [role="switch"], [role="radio"], [role="checkbox"]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
 }

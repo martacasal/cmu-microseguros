@@ -1,0 +1,107 @@
+/**
+ * The one price function for every screen (simulator, Turn on, Quote, Payment, session, receipt).
+ * Rule from lib/pricing (per-minute rate, risk ×1/×3/×9, dark hours, gear fee, 1 h and €2.50 minimums).
+ * Every amount is rounded to cents first, so the breakdown always adds up to the total exactly.
+ */
+import {
+  GEAR,
+  MAX_MINUTES,
+  MIN_MINUTES,
+  MIN_SESSION_PRICE,
+  RISK_LEVEL_FACTOR,
+  SLOT_MINUTES,
+  SPORT,
+  gearFee,
+  hourFactor,
+  pricePerMinute,
+  type GearId,
+  type RiskLevel,
+} from "./pricing"
+
+export type { RiskLevel }
+export { SLOT_MINUTES, MAX_MINUTES, MIN_MINUTES, MIN_SESSION_PRICE, RISK_LEVEL_FACTOR }
+
+/** Activities offered in the app. "other" is named by the person, who also picks its risk. */
+export const ACTIVITIES = ["running", "football", "cycling", "surfing", "hiking"] as const
+export type ActivityId = (typeof ACTIVITIES)[number] | "other"
+
+export const RISK_LABEL: Record<RiskLevel, string> = { low: "Low risk", medium: "Medium risk", high: "High risk" }
+
+/** Gear we can cover per activity (fee from lib/pricing). Only football has covered gear today. */
+const GEAR_FOR: Partial<Record<ActivityId, GearId>> = { football: "football" }
+const GEAR_NAME: Partial<Record<GearId, string>> = { football: "ball" }
+export const gearFor = (activity: ActivityId) => GEAR_FOR[activity] ?? null
+/** What the gear fee covers, in words: "ball" */
+export const gearName = (activity: ActivityId) => {
+  const id = gearFor(activity)
+  return id ? (GEAR_NAME[id] ?? GEAR[id].label.toLowerCase()) : null
+}
+/** How much covered gear is worth (half the new price), for "Ball up to €6.00". */
+export { gearCoveredValue } from "./pricing"
+
+export function riskOf(activity: ActivityId, otherRisk?: RiskLevel | null): RiskLevel {
+  if (activity === "other") return otherRisk ?? "medium"
+  return SPORT[activity]?.risk ?? "medium"
+}
+
+/** Durations are sold in 30-minute slots, from 30 min to 4 h. */
+export const clampDuration = (min: number) =>
+  Math.min(MAX_MINUTES, Math.max(SLOT_MINUTES, Math.round(min / SLOT_MINUTES) * SLOT_MINUTES))
+
+/** Start hours 18:00–22:00 and 6:00–8:00 are dusk/dawn (×1.25); 22:00–6:00 is night (×1.5). */
+export const isDark = (startHour: number) => hourFactor(startHour) > 1
+
+export type BreakdownRow = { key: "time" | "risk" | "dark" | "gear" | "minimum"; label: string; amount: number }
+export type Price = { total: number; breakdown: BreakdownRow[]; billedMinutes: number; risk: RiskLevel }
+
+const cents = (n: number) => Math.round(n * 100) / 100
+
+export function calculatePrice({
+  activity,
+  durationMin,
+  gear,
+  startHour,
+  otherRisk,
+}: {
+  activity: ActivityId
+  /** minutes covered (or used, for the receipt) */
+  durationMin: number
+  gear: boolean
+  /** local start hour, for dark hours */
+  startHour: number
+  otherRisk?: RiskLevel | null
+}): Price {
+  const risk = riskOf(activity, otherRisk)
+  const billedMinutes = Math.max(Math.ceil(durationMin), MIN_MINUTES)
+  const time = cents(pricePerMinute() * billedMinutes)
+  const riskAmount = cents(time * (RISK_LEVEL_FACTOR[risk] - 1))
+  const dark = cents((time + riskAmount) * (hourFactor(startHour) - 1))
+  const gearId = gear ? gearFor(activity) : null
+  const gearAmount = gearId ? cents(gearFee(gearId)) : 0
+  const subtotal = cents(time + riskAmount + dark + gearAmount)
+  const minimum = subtotal < MIN_SESSION_PRICE ? cents(MIN_SESSION_PRICE - subtotal) : 0
+  const breakdown: BreakdownRow[] = [
+    { key: "time", label: "Time", amount: time },
+    { key: "risk", label: "Activity risk", amount: riskAmount },
+    { key: "dark", label: "Dark hours", amount: dark },
+    { key: "gear", label: "Gear", amount: gearAmount },
+  ]
+  if (minimum > 0) breakdown.push({ key: "minimum", label: "Minimum charge", amount: minimum })
+  return { total: cents(subtotal + minimum), breakdown, billedMinutes, risk }
+}
+
+export const eur = (n: number) => `€${n.toFixed(2)}`
+
+/** One format for every duration: "2h00", "1h30", "0h30". */
+export function duration(min: number) {
+  const h = Math.floor(min / 60)
+  const m = Math.round(min % 60)
+  return `${h}h${String(m).padStart(2, "0")}`
+}
+
+/**
+ * Cover limits per session (fictional values for the prototype, same on every screen).
+ * Gear is covered at half its new price (lib/pricing).
+ */
+export const COVER_LIMITS = { treatment: 5000, disability: 25000 } as const
+export const eur0 = (n: number) => `€${n.toLocaleString("en-GB")}`

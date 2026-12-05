@@ -3,6 +3,7 @@
 import { ChatBubble } from "@/components/pulse"
 import { href } from "../types"
 import { ChatBackButton } from "../trail"
+import { FirstName } from "../user-name"
 import { ChatScreen, Tag } from "../f11/_parts"
 
 /** 13.4 Chat with a person · Figma 254:3899 */
@@ -20,13 +21,13 @@ export default function ChatWithAPerson() {
         She can see your chat and recent sessions. No need to repeat yourself.
       </p>
       <ChatBubble from="person" who="Inês · PULSE team · person">
-        Hi, Rafa! I&apos;m Inês from the PULSE team. I saw your question about health insurance.
+        Hi, <FirstName />! I&apos;m Inês from the PULSE team. I saw your question about health insurance.
       </ChatBubble>
       <ChatBubble from="you" who="You">
         If I get hurt playing, which one do I use first?
       </ChatBubble>
       <ChatBubble from="person" who="Inês · PULSE team · person">
-        You can use both. I&apos;ll email you a summary of what each one pays in your case [V].
+        You can use both. I&apos;ll email you a summary of what each one pays in your case.
       </ChatBubble>
     </ChatScreen>
   )

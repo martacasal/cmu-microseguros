@@ -10,7 +10,7 @@ export default function OutsidePortugal() {
       tone="danger"
       title="You're outside"
       muted="our coverage area"
-      body="For now we only cover activities in Portugal [V]. You can browse, but not turn on cover."
+      body="For now we only cover activities in Portugal. You can browse, but not turn on cover."
       primary={{ label: "Got it", href: href("04-1") }}
       secondary={{ label: "Try locating again", href: href("05-1") }}
       secondaryKind="secondary"

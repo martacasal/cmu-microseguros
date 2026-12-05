@@ -10,3 +10,4 @@ export function ImagePlaceholder({ label }: { label: React.ReactNode }) {
     </div>
   )
 }
+

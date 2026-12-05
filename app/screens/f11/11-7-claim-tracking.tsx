@@ -1,8 +1,12 @@
+"use client"
+
+import * as React from "react"
 import { cn } from "cn"
-import { CtaButton, Icon, RoundButton, TextButton } from "@/components/pulse"
+import { CtaButton, Icon, RoundButton, TextButton, ScreenTitle } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
+import { useRef5 } from "@/lib/session-store"
 import { href } from "../types"
-import { Tag, TwoTone } from "./_parts"
+import {Tag } from "./_parts"
 
 type State = "done" | "now" | "next"
 
@@ -36,25 +40,27 @@ function TimelineStep({ state, label, meta }: { state: State; label: string; met
 
 /** 11.7 Claim tracking · Figma 254:3536 */
 export default function ClaimTracking() {
+  const claim = useRef5("CL", 1)
+  const [sent, setSent] = React.useState(false)
   return (
     <PhoneScreen
       left={<RoundButton icon="back" href={href("11-6")} aria-label="Back" />}
-      title="Claim no. [REF]"
+      title={`Claim no. ${claim}`}
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
       contentClassName="gap-3"
       footer={
         <>
-          <CtaButton href={href("11-8")} className="text-center">
-            Send medical report
+          <CtaButton disabled={sent} onClick={() => setSent(true)} className="text-center">
+            {sent ? "Medical report sent ✓" : "Send medical report"}
           </CtaButton>
-          <TextButton href={href("11-4")}>Talk to Ana</TextButton>
+          <TextButton href={href("11-8")}>Chat with Ana</TextButton>
         </>
       }
     >
       <Tag variant="warning">Action needed</Tag>
-      <TwoTone size={32} muted="football, 8 Nov">
+      <ScreenTitle size={32} muted="football, 8 Nov">
         Knee
-      </TwoTone>
+      </ScreenTitle>
       <div className="flex items-center gap-3 rounded-[28px] bg-surface-card px-4 py-[18px]">
         <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-muted">
           <Icon name="user" />
@@ -67,9 +73,9 @@ export default function ClaimTracking() {
       <div className="flex flex-col rounded-[28px] bg-surface-card px-5 py-2.5">
         <TimelineStep state="done" label="Claim received" />
         <TimelineStep state="done" label="Under review" />
-        <TimelineStep state="now" label="Send medical report" meta="Now" />
-        <TimelineStep state="next" label="Decision" meta="deadline [V]" />
-        <TimelineStep state="next" label="Payment" meta="deadline [V]" />
+        <TimelineStep state={sent ? "done" : "now"} label="Send medical report" meta={sent ? undefined : "Now"} />
+        <TimelineStep state={sent ? "now" : "next"} label="Decision" meta="within 5 working days" />
+        <TimelineStep state="next" label="Payment" meta="within 10 days" />
       </div>
     </PhoneScreen>
   )

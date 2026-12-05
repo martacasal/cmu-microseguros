@@ -4,17 +4,14 @@ import * as React from "react"
 import Link from "next/link"
 import { BottomNav, InfoCard, RoundButton, ScreenTitle } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
+import { activityLabel } from "@/lib/session-store"
 import { href } from "../types"
-
-const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`
+import { useAutoEndRedirect, useSessionNumbers } from "../f08/_parts"
 
 /** 04.3 Home · covered · Figma 254:2559 */
 export default function HomeCovered() {
-  const [left, setLeft] = React.useState(52 * 60 + 14)
-  React.useEffect(() => {
-    const t = setInterval(() => setLeft((s) => Math.max(0, s - 1)), 1000)
-    return () => clearInterval(t)
-  }, [])
+  const n = useSessionNumbers()
+  useAutoEndRedirect()
 
   return (
     <PhoneScreen
@@ -28,12 +25,12 @@ export default function HomeCovered() {
     >
       <p className="flex items-center gap-2 text-[11px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary uppercase">
         <span className="size-2 rounded-full bg-status-covered" aria-hidden />
-        Football · Parque da Cidade
+        {activityLabel(n.session)} · {n.session.place}
       </p>
-      <ScreenTitle muted="covered">You&apos;re</ScreenTitle>
+      <ScreenTitle>You&apos;re covered</ScreenTitle>
       <InfoCard variant="brand" overline={<LiveOverline>Time left</LiveOverline>}>
-        <span className="text-[64px] leading-[1.04] font-bold tracking-[-0.03em] text-text-inverse tabular-nums">{fmt(left)}</span>
-        <span className="text-[14px] leading-[1.32] font-medium text-text-inverse-muted">Until 19:20 · €X.XX so far</span>
+        <span className="text-[64px] leading-[1.04] font-bold tracking-[-0.03em] text-text-inverse tabular-nums">{n.time}</span>
+        <span className="text-[14px] leading-[1.32] font-medium text-text-inverse-muted">Until {n.end} · {n.spentLabel} so far</span>
       </InfoCard>
       <div className="flex gap-2">
         <Link

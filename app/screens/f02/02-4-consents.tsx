@@ -2,21 +2,86 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { CheckRow, CtaButton, RoundButton, ScreenTitle } from "@/components/pulse"
+import { CtaButton, Icon, RoundButton, ScreenTitle } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { setSession } from "@/lib/session-store"
 import { href } from "../types"
 
-const ITEMS: { label: string; required: boolean; read?: string; description?: string }[] = [
-  { label: "I have read and accept the Terms and Conditions *", required: true, read: "Read the Terms and Conditions" },
-  { label: "I received the pre-contract information *", required: true, read: "Read the pre-contract information" },
+/** The document named in a consent opens in a new tab, so reading it never loses the form. */
+function Doc({ children }: { children: React.ReactNode }) {
+  return (
+    <Link
+      href={href("06-4")}
+      target="_blank"
+      rel="noopener"
+      className="font-semibold text-indigo-500 underline underline-offset-2"
+    >
+      {children}
+    </Link>
+  )
+}
+
+const ITEMS: { id: string; label: React.ReactNode; required: boolean; description?: string }[] = [
   {
-    label: "Location only while I'm covered *",
+    id: "terms",
+    label: (
+      <>
+        I have read and accept the <Doc>Terms and Conditions</Doc>
+      </>
+    ),
+    required: true,
+  },
+  {
+    id: "precontract",
+    label: (
+      <>
+        I received the <Doc>pre-contract information</Doc>
+      </>
+    ),
+    required: true,
+  },
+  {
+    id: "location",
+    label: "Location only while I'm covered",
     required: true,
     description: "Used only during your session to confirm where you train.",
   },
-  { label: "Tips and news (optional)", required: false },
+  { id: "news", label: "Tips and news (optional)", required: false },
 ]
+
+/**
+ * One consent: a real checkbox inside a label, so tapping anywhere on the card ticks it, while the
+ * document link in the sentence opens the document instead.
+ */
+function Consent({
+  item,
+  checked,
+  onChange,
+}: {
+  item: (typeof ITEMS)[number]
+  checked: boolean
+  onChange: (v: boolean) => void
+}) {
+  return (
+    <label className="flex cursor-pointer items-center gap-3 rounded-[20px] bg-surface-card px-4 py-3.5 transition-colors hover:bg-surface-subtle has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/40">
+      <input type="checkbox" className="peer sr-only" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+      <span
+        aria-hidden
+        className={
+          checked
+            ? "flex size-[26px] shrink-0 items-center justify-center rounded-full bg-control-on text-white"
+            : "flex size-[26px] shrink-0 rounded-full border-2 border-border-subtle"
+        }
+      >
+        {checked && <Icon name="check" box={16} />}
+      </span>
+      <span className="flex flex-1 flex-col gap-0.5">
+        <span className="text-[15px] leading-[1.4] text-text-primary">{item.label}</span>
+        {item.description && <span className="text-[13px] leading-[1.32] text-text-secondary">{item.description}</span>}
+      </span>
+    </label>
+  )
+}
 
 /** 02.4 Consents · Figma 254:2341 — nothing pre-ticked; the CTA unlocks once every required item is ticked. */
 export default function Consents() {
@@ -42,27 +107,15 @@ export default function Consents() {
     >
       <ScreenTitle>Confirm a few things</ScreenTitle>
       {ITEMS.map((item, i) => (
-        // One card per item: the checkbox row, and its "Read…" link under the text, aligned with it.
-        <div key={item.label} className="flex flex-col overflow-hidden rounded-[20px] bg-surface-card">
-          <CheckRow
-            label={item.label}
-            description={item.description}
-            checked={checked[i]}
-            onCheckedChange={(v) => setChecked((c) => c.map((x, j) => (j === i ? v : x)))}
-            className={item.read ? "rounded-none pb-1" : undefined}
-          />
-          {item.read && (
-            <Link
-              href={href("06-4")}
-              className="-mt-0.5 mb-1.5 ml-[54px] flex min-h-11 w-fit items-center text-[13px] leading-[1.32] font-semibold text-indigo-500 underline underline-offset-2"
-            >
-              {item.read}
-            </Link>
-          )}
-        </div>
+        <Consent
+          key={item.id}
+          item={item}
+          checked={checked[i]}
+          onChange={(v) => setChecked((c) => c.map((x, j) => (j === i ? v : x)))}
+        />
       ))}
       <p className="text-[12px] leading-[1.32] font-medium text-text-secondary">
-        * required. The button unlocks once required items are ticked. Optional is never pre-ticked.
+        The button unlocks once the first three are ticked. Nothing is pre-ticked.
       </p>
     </PhoneScreen>
   )

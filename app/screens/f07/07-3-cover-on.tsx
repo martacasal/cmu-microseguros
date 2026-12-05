@@ -1,6 +1,6 @@
 "use client"
 
-import { CtaButton, InfoCard, MaskIcon, RoundButton, ScreenTitle } from "@/components/pulse"
+import { CtaButton, MaskIcon, RoundButton, ScreenTitle } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { duration, eur, gearFor } from "@/lib/price"
 import { activityLabel, hhmm, profileComplete, useSessionView } from "@/lib/session-store"
@@ -35,7 +35,7 @@ export default function CoverOn() {
           </CtaButton>
         ) : (
           <CtaButton variant="inverse" href={href("03-1")}>
-            Set up your profile
+            Set up your profile · 2 min
           </CtaButton>
         )
       }
@@ -54,15 +54,6 @@ export default function CoverOn() {
           </div>
         ))}
       </div>
-      {!setupDone && (
-        <InfoCard
-          variant="info"
-          overline="Next · 2 min"
-          title="Set up your profile"
-          titleSize={17}
-          description="Who we call in an SOS, where you usually train, reminders and the insurance you already have. We need it to help you fast if something happens."
-        />
-      )}
       <p className="text-[12px] leading-[1.32] font-medium text-text-inverse-muted">
         We&apos;ll remind you 15 min before the end. It switches off by itself.
       </p>

@@ -101,3 +101,53 @@ export function CoverItem({
     <div className={cls}>{body}</div>
   )
 }
+
+/**
+ * What a session covers and doesn't, in one card: ticks first, crosses after, each with its limit or
+ * reason. Replaces the two half-empty tiles on the quote.
+ */
+export function CoverList({
+  covered,
+  notCovered,
+  href,
+}: {
+  covered: { label: string; detail: string }[]
+  notCovered: { label: string; detail: string }[]
+  href: string
+}) {
+  const row = (ok: boolean) =>
+    function Row(r: { label: string; detail: string }) {
+      return (
+        <li key={r.label} className="flex items-center gap-3 border-b border-border-subtle py-3 last:border-b-0">
+          <span
+            aria-hidden
+            className={cn(
+              "flex size-7 shrink-0 items-center justify-center rounded-full text-[14px] font-bold",
+              ok ? "bg-surface-info text-indigo-500" : "bg-surface-muted text-text-secondary"
+            )}
+          >
+            {ok ? "✓" : "✕"}
+          </span>
+          <span className="flex-1 text-[15px] leading-[1.3] font-semibold">
+            <span className="sr-only">{ok ? "Covered: " : "Not covered: "}</span>
+            {r.label}
+          </span>
+          <span className="text-right text-[13px] leading-[1.3] font-medium text-text-secondary">{r.detail}</span>
+        </li>
+      )
+    }
+  return (
+    <div className="flex flex-col rounded-[28px] bg-surface-card px-5 pt-[18px] pb-2">
+      <div className="flex items-baseline justify-between">
+        <p className="text-[16px] leading-[1.32] font-semibold">What&apos;s covered</p>
+        <Link href={href} className="text-[13px] font-semibold text-text-secondary">
+          See all ›
+        </Link>
+      </div>
+      <ul className="mt-1">
+        {covered.map(row(true))}
+        {notCovered.map(row(false))}
+      </ul>
+    </div>
+  )
+}

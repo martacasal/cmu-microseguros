@@ -2,12 +2,11 @@
 
 import { CtaButton, RoundButton } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
-import { placeCoords } from "@/lib/places"
-import { duration, eur, gearCoveredValue, gearFor, gearName } from "@/lib/price"
+import { COVER_LIMITS, duration, eur, eur0, gearCoveredValue, gearFor, gearName } from "@/lib/price"
 import { activityLabel, hhmm, sessionPrice, setSession, useClock, useStore, payWithCredit } from "@/lib/session-store"
 import { TrailBackButton } from "../trail"
 import { href } from "../types"
-import { CoverItem, LocationCard, PriceBars } from "./_parts"
+import { CoverList, PriceBars } from "./_parts"
 
 /** 06.1 Quote · Figma 254:2803 — everything comes from the session store and lib/price. */
 export default function Quote() {
@@ -19,7 +18,6 @@ export default function Quote() {
   const end = start + session.durationMin * 60000
   const share = (n: number) => (q.total ? Math.min(1, n / q.total) : 0)
   const gearId = session.gear ? gearFor(session.activity) : null
-  const pos = placeCoords(session.place)
 
   return (
     <PhoneScreen
@@ -39,41 +37,34 @@ export default function Quote() {
         </>
       }
     >
-      <p className="text-[11px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary uppercase" suppressHydrationWarning>
-        {activityLabel(session)} · Today, {hhmm(start)} to {hhmm(end)}
-      </p>
-      <p className="text-[80px] leading-[1.04] font-bold tracking-[-0.03em] text-indigo-500 tabular-nums">{eur(q.total)}</p>
-      <p className="text-[15px] leading-[1.32] text-text-secondary">
-        for {duration(session.durationMin)}. Unused minutes stay as credit.
-      </p>
-      {pay.applied > 0 && (
-        <p className="w-fit rounded-2xl bg-surface-info px-3 py-[7px] text-[13px] leading-[1.32] font-semibold text-text-primary">
-          − {eur(pay.applied)} credit from your last session · you pay {eur(pay.toPay)}
+      <div className="flex flex-col gap-1">
+        <p className="text-[15px] leading-[1.32] font-semibold" suppressHydrationWarning>
+          {activityLabel(session)} at {session.place}
         </p>
-      )}
-      <div className="flex gap-2">
-        <CoverItem
-          covered
-          title="Covered"
-          className="h-40 flex-1"
-          footer={gearId ? `${gearName(session.activity)![0].toUpperCase()}${gearName(session.activity)!.slice(1)} up to ${eur(gearCoveredValue(gearId))}` : undefined}
-        >
-          Medical treatment
-          <br />
-          Disability
-          {gearId && (
-            <>
-              <br />
-              Gear
-            </>
-          )}
-        </CoverItem>
-        <CoverItem covered={false} title="Not covered" className="h-40 flex-1" footer="See all ›" href={href("06-2")}>
-          Outside your slot
-          <br />
-          Federation events
-        </CoverItem>
+        <p className="text-[13px] leading-[1.32] font-medium text-text-secondary" suppressHydrationWarning>
+          Today, {hhmm(start)} to {hhmm(end)} · {duration(session.durationMin)}
+        </p>
       </div>
+      <div className="flex flex-col gap-1.5 py-1">
+        <p className="text-[72px] leading-[1] font-bold tracking-[-0.03em] text-indigo-500 tabular-nums">{eur(pay.toPay)}</p>
+        <p className="text-[14px] leading-[1.32] font-medium text-text-secondary">
+          {pay.applied > 0
+            ? `${eur(q.total)} minus ${eur(pay.applied)} credit. Unused minutes stay as credit.`
+            : "The most you pay. Unused minutes stay as credit."}
+        </p>
+      </div>
+      <CoverList
+        href={href("06-2")}
+        covered={[
+          { label: "Medical treatment", detail: `up to ${eur0(COVER_LIMITS.treatment)}` },
+          { label: "Disability", detail: `up to ${eur0(COVER_LIMITS.disability)}` },
+          ...(gearId ? [{ label: `${gearName(session.activity)![0].toUpperCase()}${gearName(session.activity)!.slice(1)}`, detail: `up to ${eur(gearCoveredValue(gearId))}` }] : []),
+        ]}
+        notCovered={[
+          { label: "Outside your slot", detail: `before ${hhmm(start)}, after ${hhmm(end)}` },
+          { label: "Federation events", detail: "official games" },
+        ]}
+      />
       <PriceBars
         title="Why this price"
         href={href("06-3")}
@@ -81,7 +72,6 @@ export default function Quote() {
           .filter((r) => r.key !== "gear" || gearId)
           .map((r) => ({ label: r.label, fill: r.amount ? Math.max(share(r.amount), 0.04) : 0, value: eur(r.amount) }))}
       />
-      <LocationCard lat={pos.lat} lng={pos.lng} note={`${session.place}, Porto · used only to confirm where you train.`} />
     </PhoneScreen>
   )
 }

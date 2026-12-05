@@ -47,7 +47,7 @@ export default function HomeFirstTime() {
         href={href("11-1")}
       />
       <p className="text-[16px] font-semibold">For you</p>
-      <div className="-mx-6 flex snap-x scroll-px-6 gap-2.5 overflow-x-auto px-6 pb-1 [scrollbar-width:none]">
+      <div className="-mx-[30px] flex snap-x scroll-px-[30px] gap-2.5 overflow-x-auto px-[30px] pb-1 [scrollbar-width:none]">
         <InfoCard variant="brand" className="h-[165px] w-[220px] shrink-0 snap-start rounded-[26px] py-4" overline="Getting started" title="How PULSE works in 30 seconds" titleSize={17} footer="Watch · 0:30" href={href("13-1")} />
         <InfoCard className="h-[165px] w-[220px] shrink-0 snap-start rounded-[26px] py-4" overline="Your cover" title="What’s covered, in plain English" titleSize={17} footer="Quick guide" href={href("06-2")} />
         <InfoCard variant="muted" className="h-[165px] w-[220px] shrink-0 snap-start rounded-[26px] py-4" overline="Motivation" title="First session? Start small, start today." titleSize={17} footer="Tip" href={href("05-1")} />

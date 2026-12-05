@@ -14,9 +14,9 @@ import { ScreenHeader } from "@/components/pulse/screen-header"
  */
 type Tone = "default" | "inverse" | "brand" | "accent" | "info"
 
-/** Shared centred column: full width with a 24px gutter on mobile, then 640 / 720 / 880 / 1040 / 1200px from md / lg / xl / 2xl / 3xl (1920). */
+/** Shared centred column: full width with a 30px gutter on mobile (same as the space under the buttons), then 640 / 720 / 880 / 1040 / 1200px from md / lg / xl / 2xl / 3xl (1920). */
 const COLUMN =
-  "mx-auto w-full px-6 md:px-8 md:max-w-[640px] lg:max-w-[720px] xl:max-w-[880px] 2xl:max-w-[1040px] 3xl:max-w-[1200px]"
+  "mx-auto w-full px-[30px] md:px-8 md:max-w-[640px] lg:max-w-[720px] xl:max-w-[880px] 2xl:max-w-[1040px] 3xl:max-w-[1200px]"
 
 const toneBg: Record<Tone, string> = {
   default: "bg-surface-page text-text-primary",
@@ -77,13 +77,13 @@ function PhoneScreen({
       )}
     >
       {logo && !header && (
-        <div className={cn(COLUMN, "mt-4 flex h-5 shrink-0 items-center justify-center md:mt-6")}>
+        <div className={cn(COLUMN, "mt-[30px] flex h-5 shrink-0 items-center justify-center md:mt-6")}>
           {logoEl}
         </div>
       )}
       {header && (
         <ScreenHeader
-          className={cn(COLUMN, "mt-3 md:mt-8")}
+          className={cn(COLUMN, "mt-[30px] md:mt-8")}
           left={left}
           title={title}
           right={right}

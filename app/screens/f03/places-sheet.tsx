@@ -23,7 +23,7 @@ export function PlacesSheet({
       <div
         role="dialog"
         aria-label="Choose your place"
-        className="absolute inset-x-0 bottom-0 z-20 flex max-h-[85%] flex-col gap-3 overflow-y-auto rounded-t-[32px] bg-surface-page px-6 pt-3 pb-[34px] md:inset-x-auto md:bottom-8 md:left-1/2 md:w-[calc(100%-4rem)] md:max-w-[560px] md:-translate-x-1/2 md:rounded-[32px] md:px-8 md:pb-8 md:shadow-xl"
+        className="absolute inset-x-0 bottom-0 z-20 flex max-h-[85%] flex-col gap-3 overflow-y-auto rounded-t-[32px] bg-surface-page px-[30px] pt-3 pb-[30px] md:inset-x-auto md:bottom-8 md:left-1/2 md:w-[calc(100%-4rem)] md:max-w-[560px] md:-translate-x-1/2 md:rounded-[32px] md:px-8 md:pb-8 md:shadow-xl"
       >
         <span aria-hidden className="mx-auto h-[5px] w-10 shrink-0 rounded-[3px] bg-border-subtle" />
         <p className="text-[22px] leading-[1.1] font-bold tracking-[-0.03em]">Where do you train?</p>

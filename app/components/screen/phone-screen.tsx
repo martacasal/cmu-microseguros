@@ -1,5 +1,4 @@
 import * as React from "react"
-import { StatusClock } from "./status-clock"
 import { cn } from "cn"
 import { PulseLogo } from "@/components/pulse/pulse-logo"
 import { ScreenHeader } from "@/components/pulse/screen-header"
@@ -44,7 +43,6 @@ function PhoneScreen({
   children,
   footer,
   nav,
-  statusBar = true,
   header = true,
   logo = true,
   pinFooter = false,
@@ -59,7 +57,6 @@ function PhoneScreen({
   footer?: React.ReactNode
   /** floating element centred at the bottom (BottomNav) */
   nav?: React.ReactNode
-  statusBar?: boolean
   header?: boolean
   /** small PULSE wordmark at the top of the screen */
   logo?: boolean
@@ -79,19 +76,14 @@ function PhoneScreen({
         className
       )}
     >
-      {statusBar && (
-        <div className="flex h-[52px] shrink-0 items-start justify-between px-[30px] pt-4 text-[15px] leading-[1.32] font-semibold md:hidden">
-          <StatusClock />
-        </div>
-      )}
       {logo && !header && (
-        <div className={cn(COLUMN, "flex h-5 shrink-0 items-center justify-center md:mt-6")}>
+        <div className={cn(COLUMN, "mt-4 flex h-5 shrink-0 items-center justify-center md:mt-6")}>
           {logoEl}
         </div>
       )}
       {header && (
         <ScreenHeader
-          className={cn(COLUMN, "md:mt-8")}
+          className={cn(COLUMN, "mt-3 md:mt-8")}
           left={left}
           title={title}
           right={right}

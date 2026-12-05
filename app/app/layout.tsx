@@ -1,3 +1,4 @@
+import type { Metadata, Viewport } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
 import localFont from "next/font/local"
 
@@ -26,6 +27,14 @@ const fontMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
 })
+
+export const metadata: Metadata = {
+  title: "PULSE",
+  // Added to an iPhone Home Screen, it opens full screen under the real status bar, like an app
+  appleWebApp: { capable: true, title: "PULSE", statusBarStyle: "default" },
+}
+
+export const viewport: Viewport = { themeColor: "#f0eee9" }
 
 export default function RootLayout({
   children,

@@ -13,7 +13,7 @@ export default function Profile() {
       left={<TrailBackButton current="10-4" fallback="04-1" />}
       title={<HeaderTitle>Profile</HeaderTitle>}
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
-      contentClassName="gap-3"
+     
     >
       <ScreenTitle>
         <FirstName fallback="Your" /> <LastNames fallback="profile" />

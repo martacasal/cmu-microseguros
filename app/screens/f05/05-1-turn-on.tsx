@@ -78,7 +78,7 @@ export default function TurnOn() {
       left={<RoundButton icon="back" href={href(home)} aria-label="Back" />}
       title="Turn on"
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
-      contentClassName="gap-3"
+     
       footer={
         <CtaButton href={href("05-4")} price={eur(payWithCredit(q.total, credit).toPay)}>
           See quote
@@ -95,7 +95,7 @@ export default function TurnOn() {
             sport={a as SportName}
             selected={activity === a}
             onClick={() => setSession({ activity: a, gear: gearFor(a) != null })}
-            className="h-[84px] rounded-[24px] px-3.5 py-3 [&>span:first-child]:size-[22px]"
+            className="h-[84px] rounded-[20px] px-3.5 py-3 [&>span:first-child]:size-[22px]"
           >
             {TILE_LABEL[a]}
           </ActivityTile>
@@ -103,7 +103,7 @@ export default function TurnOn() {
         <Link
           href={href("05-2")}
           aria-current={activity === "other" ? "true" : undefined}
-          className="flex h-[84px] flex-col justify-between rounded-[24px] bg-surface-card px-3.5 py-3 text-[14px] font-semibold text-text-primary transition-colors hover:bg-surface-subtle"
+          className="flex h-[84px] flex-col justify-between rounded-[20px] bg-surface-card px-3.5 py-3 text-[14px] font-semibold text-text-primary transition-colors hover:bg-surface-subtle"
         >
           <SportIcon name="other" className="size-[22px]" />+ Other
         </Link>

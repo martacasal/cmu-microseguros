@@ -56,7 +56,7 @@ export default function PriceSimulator() {
     <PhoneScreen
       left={<RoundButton icon="back" href={href("01-1")} aria-label="Back" />}
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
-      contentClassName="gap-3"
+     
       footer={
         <CtaButton
           href={ready ? href("02-1") : undefined}
@@ -79,7 +79,7 @@ export default function PriceSimulator() {
               // "+ Other" opens the activity search (05.2), which comes back here with the choice
               a === "other" ? router.push(hrefFrom("05-2", "01-2")) : setSession({ activity: a, gear: false })
             }
-            className="h-[84px] rounded-[24px] px-3.5 py-3"
+            className="h-[84px] rounded-[20px] px-3.5 py-3"
           >
             {a === "other" && isOther && session.otherName ? session.otherName : TILE_LABEL[a]}
           </ActivityTile>

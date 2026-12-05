@@ -28,7 +28,7 @@ function InsuranceYouAlreadyHaveForm() {
       title="Your insurance"
       left={<RoundButton icon="back" href={href("03-3")} aria-label="Back" />}
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
-      contentClassName="gap-2.5"
+     
       footer={
         <>
           <CtaButton

@@ -20,7 +20,7 @@ export default function LockScreen() {
       contentClassName="pt-3 gap-2.5"
     >
       <p
-        className="text-center text-[80px] leading-[1.04] font-bold tracking-[-0.03em] tabular-nums"
+        className="text-center text-[72px] leading-[1.04] font-bold tracking-[-0.03em] tabular-nums"
         suppressHydrationWarning
       >
         {hhmm(n.now)}
@@ -41,7 +41,7 @@ export default function LockScreen() {
         <div className="flex flex-col gap-1.5 rounded-[28px] bg-surface-inverse-raised p-[18px]">
           <p className={overline}>PULSE · AT YOUR SPOT</p>
           <div className="flex flex-col gap-1.5 rounded-[28px] bg-surface-brand p-[18px] leading-[1.32]">
-            <p className="text-[18px] font-semibold">
+            <p className="text-[17px] font-semibold">
               <PlanSummary part="activity" />, as usual?
             </p>
             <p className="text-[14px] font-medium text-text-inverse-muted">

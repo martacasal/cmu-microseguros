@@ -47,7 +47,7 @@ export default function Calculating() {
       </p>
       <div className="flex flex-col rounded-[28px] bg-surface-card px-5 pt-[18px] pb-3.5">
         <div className="flex flex-col gap-2 pb-2.5">
-          <div className="flex items-start justify-between text-[13px] leading-[1.3]">
+          <div className="flex items-start justify-between text-[13px] leading-[1.32]">
             <p className="font-semibold" aria-live="polite">
               {Math.min(done, STEPS.length)} of {STEPS.length} done
             </p>
@@ -92,7 +92,7 @@ export default function Calculating() {
                 {state === "now" && <span className="size-2.5 animate-pulse rounded-full bg-surface-accent" />}
                 {state === "next" && i + 1}
               </span>
-              <div className="flex flex-1 flex-col gap-0.5 leading-[1.3]">
+              <div className="flex flex-1 flex-col gap-0.5 leading-[1.32]">
                 <p
                   className={cn(
                     "text-[15px]",
@@ -107,7 +107,7 @@ export default function Calculating() {
               </div>
               <Badge
                 variant={state === "now" ? "now" : "done"}
-                className={cn("h-auto rounded-[12px] px-2.5 py-1 text-[12px] leading-[1.3]", state === "done" && "text-text-primary")}
+                className={cn("h-auto rounded-full px-2.5 py-1 text-[12px] leading-[1.32]", state === "done" && "text-text-primary")}
               >
                 {state === "done" ? "Done" : state === "now" ? "Now" : "Next"}
               </Badge>

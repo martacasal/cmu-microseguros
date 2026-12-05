@@ -32,7 +32,7 @@ function CtaButton({
 }: LinkOrButtonProps & VariantProps<typeof ctaVariants> & { price?: React.ReactNode }) {
   return (
     <LinkOrButton data-slot="cta" className={cn(ctaVariants({ variant }), className)} {...props}>
-      <span className={cn("flex-1 text-[17px] leading-[1.3] font-semibold", price == null && "text-center")}>{children}</span>
+      <span className={cn("flex-1 text-[17px] leading-[1.32] font-semibold", price == null && "text-center")}>{children}</span>
       {price != null && (
         <span className="text-[15px] font-medium text-text-inverse-muted group-disabled/cta:text-gray-500">
           {price}

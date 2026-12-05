@@ -9,7 +9,7 @@ export default function ChatEnded() {
     <PhoneScreen
       left={<RoundButton icon="close" href={href("04-1")} aria-label="Close" />}
       title="Chat"
-      contentClassName="gap-3"
+     
       footer={
         <>
           <CtaButton variant="end" href={href("04-1")} className="text-center">
@@ -21,7 +21,7 @@ export default function ChatEnded() {
     >
       <ScreenTitle>Chat ended</ScreenTitle>
       <div className="flex flex-col gap-1.5 rounded-[28px] bg-surface-card p-[18px] leading-[1.32]">
-        <span className="text-[18px] font-semibold">Summary</span>
+        <span className="text-[17px] font-semibold">Summary</span>
         <span className="text-[14px] font-medium text-text-secondary">
           You can use PULSE and your health insurance. Inês sent the details to your email.
         </span>

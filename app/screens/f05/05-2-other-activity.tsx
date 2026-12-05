@@ -72,7 +72,7 @@ export default function OtherActivity() {
           <div className="flex items-center justify-between gap-3 rounded-[20px] bg-surface-card px-[18px] py-3.5">
             <span className="flex flex-col leading-[1.32]">
               <span className="text-[13px] font-medium text-text-secondary">Your activity</span>
-              <span className="text-[16px] font-semibold">{custom}</span>
+              <span className="text-[17px] leading-[1.2] font-semibold">{custom}</span>
             </span>
             <button
               type="button"
@@ -118,7 +118,7 @@ export default function OtherActivity() {
                   <span className="text-[13px] text-text-secondary">{s.notCovered ? "Not covered yet" : RISK_LABEL[s.risk!]}</span>
                 </span>
                 {s.notCovered ? (
-                  <span className="text-[18px] leading-[1.32] font-medium text-text-secondary">×</span>
+                  <span className="text-[17px] leading-[1.32] font-medium text-text-secondary">×</span>
                 ) : (
                   <MaskIcon src="/icons/f05/chevron.svg" width={18} height={18} box={18} className="text-text-primary" />
                 )}

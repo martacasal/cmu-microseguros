@@ -17,7 +17,7 @@ export default function SessionDetails() {
       left={<RoundButton icon="back" href={href("10-1")} aria-label="Back" />}
       title={<HeaderTitle>Session</HeaderTitle>}
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
-      contentClassName="gap-3"
+     
       footer={
         <>
           <SecondaryButton onClick={() => window.print()}>Print or save invoice (PDF)</SecondaryButton>

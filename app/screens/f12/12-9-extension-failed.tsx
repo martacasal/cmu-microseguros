@@ -18,7 +18,7 @@ export default function ExtensionFailed() {
         <div className="absolute top-0 left-[100px] flex h-[30.4245px] w-[58.7785px] items-center justify-center text-progress-fill">
           <MaskIcon src="/icons/f12/ring-arc.svg" width={58.7785} height={30.4245} />
         </div>
-        <p className="absolute inset-x-0 top-[67px] text-center text-[44px] leading-[1.04] font-bold tracking-[-1.32px] text-text-primary">{n.time}</p>
+        <p className="absolute inset-x-0 top-[67px] text-center text-[44px] leading-[1.04] font-bold tracking-[-0.03em] text-text-primary">{n.time}</p>
         <p className="absolute inset-x-0 top-[117px] text-center text-[12px] leading-[1.32] font-medium text-text-secondary">left</p>
       </div>
 

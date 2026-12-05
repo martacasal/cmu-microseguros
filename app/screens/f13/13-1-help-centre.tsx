@@ -17,7 +17,7 @@ export default function HelpCentre() {
     <PhoneScreen
       left={<RoundButton icon="back" href={href("04-1")} aria-label="Back" />}
       title="Help"
-      contentClassName="gap-3"
+     
       footer={<p className="text-center text-[12px] leading-[1.32] font-medium text-text-secondary">In an emergency, call 112.</p>}
     >
       <ScreenTitle>How can we help?</ScreenTitle>

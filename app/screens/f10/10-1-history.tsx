@@ -20,7 +20,7 @@ export default function History() {
       left={<RoundButton icon="user" href={href("10-4")} aria-label="Profile" />}
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
       nav={<BottomNav tab="history" />}
-      contentClassName="gap-3"
+     
     >
       <ScreenTitle size={32} muted="this month">
         3h40 covered
@@ -48,7 +48,7 @@ export default function History() {
             iconTone="inverse"
             title="Claim · knee"
             sub="Medical report still needed"
-            trailing={<span className="text-[18px] leading-[1.32] font-medium text-text-primary">!</span>}
+            trailing={<span className="text-[17px] leading-[1.32] font-medium text-text-primary">!</span>}
             href={href("11-7")}
             last={!showSessions}
           />

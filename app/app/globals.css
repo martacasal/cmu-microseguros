@@ -226,6 +226,20 @@
   --sidebar-ring: var(--periwinkle-200);
 }
 
+/*
+ * PULSE base scale (mobile). Use these values; anything else is a mistake.
+ * Spacing  · screen margin 30px on every side · gap between blocks 12px (gap-3) · inside cards 18–20px
+ * Type     · 11 overline (semibold, uppercase, 0.06em) · 12 fine print and tags · 13 meta
+ *            · 14 labels in rows, tiles and chips · 15 body · 16 inputs and 56px buttons · 17 card and
+ *            section titles, main CTA · 20 large card titles and stepper signs · 24 card hero title
+ *            · 28 sheet titles · 32 data titles · 36 screen titles · 40–44 numbers and celebrations
+ *            · 52 welcome · 72 the one big number on a screen
+ * Leading  · 1.32 text · 1.2 titles 17–24 · 1.04 display 28 and up
+ * Tracking · 0.06em overlines · -0.015em card titles · -0.03em numbers · -0.005em GCMOX titles
+ * Radius   · full for buttons, pills, chips and tags · 32 sheets · 28 cards · 20 compact cards,
+ *            tiles, rows, inputs and bubbles · 8 or less for bars and progress
+ * Buttons  · 64 main CTA (17) · 56 secondary and pairs (16) · 48 inside a card (16) · 44 text button
+ */
 @layer base {
   * {
     @apply border-border outline-ring/50;

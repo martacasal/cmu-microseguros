@@ -86,7 +86,7 @@ export default function GetHelp() {
           <span className="flex size-20 items-center justify-center rounded-full bg-surface-brand text-[13px] font-bold text-text-inverse">
             24h
           </span>
-          <p className="text-[22px] leading-[1.1] font-bold tracking-[-0.03em]">PULSE assistance line</p>
+          <p className="font-title text-[28px] leading-[1.04] font-bold tracking-[-0.005em] text-balance">PULSE assistance line</p>
           <p className="text-[15px] leading-[1.32] text-text-secondary tabular-nums">{LINE_24H.label}</p>
           <p className="w-full text-center text-[13px] leading-[1.32] text-text-secondary">
             A person from our team answers, day and night. Current wait: about 2 min.

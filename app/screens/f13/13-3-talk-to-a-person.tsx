@@ -11,7 +11,7 @@ export default function TalkToAPerson() {
     <PhoneScreen
       left={<ChatBackButton fallback="13-1" />}
       title="Talk to a person"
-      contentClassName="gap-2.5"
+     
       footer={
         <CtaButton href={href("13-4")} className="text-center">
           Continue in chat

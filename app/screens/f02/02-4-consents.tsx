@@ -76,7 +76,7 @@ function Consent({
         {checked && <Icon name="check" box={16} />}
       </span>
       <span className="flex flex-1 flex-col gap-0.5">
-        <span className="text-[15px] leading-[1.4] text-text-primary">{item.label}</span>
+        <span className="text-[15px] leading-[1.32] text-text-primary">{item.label}</span>
         {item.description && <span className="text-[13px] leading-[1.32] text-text-secondary">{item.description}</span>}
       </span>
     </label>
@@ -93,7 +93,7 @@ export default function Consents() {
       title="3 of 3"
       left={<RoundButton icon="back" href={href("02-3")} aria-label="Back" />}
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
-      contentClassName="gap-2.5"
+     
       footer={
         <CtaButton
           href={ready ? href("06-1") : undefined}

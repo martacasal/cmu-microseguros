@@ -24,7 +24,7 @@ export default function Quote() {
       left={<TrailBackButton current="06-1" fallback="05-1" />}
       title="Quote"
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
-      contentClassName="gap-3"
+     
       pinFooter
       footer={
         <>
@@ -46,7 +46,7 @@ export default function Quote() {
         </p>
       </div>
       <div className="flex flex-col gap-1.5 py-1">
-        <p className="text-[72px] leading-[1] font-bold tracking-[-0.03em] text-indigo-500 tabular-nums">{eur(pay.toPay)}</p>
+        <p className="text-[72px] leading-[1.04] font-bold tracking-[-0.03em] text-indigo-500 tabular-nums">{eur(pay.toPay)}</p>
         <p className="text-[14px] leading-[1.32] font-medium text-text-secondary">
           {pay.applied > 0
             ? `${eur(q.total)} minus ${eur(pay.applied)} credit. Unused minutes stay as credit.`

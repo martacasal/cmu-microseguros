@@ -43,7 +43,7 @@ export default function CoverOn() {
       <span className="flex size-24 items-center justify-center rounded-full bg-surface-info text-surface-brand">
         <MaskIcon src="/icons/f07/check-big.svg" width={44} height={44} box={44} />
       </span>
-      <ScreenTitle size={42} tone="inverse" muted={end ? `until ${hhmm(end)}` : undefined}>
+      <ScreenTitle size={44} tone="inverse" muted={end ? `until ${hhmm(end)}` : undefined}>
         You&apos;re covered
       </ScreenTitle>
       <div className="flex flex-col rounded-[28px] bg-surface-inverse-raised px-5 py-1.5 text-[15px]">

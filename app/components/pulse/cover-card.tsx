@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
 /** B2/Card · "Your cover" card in 4 surfaces. */
-const coverCardVariants = cva("flex flex-col gap-1 rounded-md p-4 text-left", {
+const coverCardVariants = cva("flex flex-col gap-1 rounded-[20px] p-4 text-left", {
   variants: {
     variant: {
       default: "bg-surface-card text-text-primary",

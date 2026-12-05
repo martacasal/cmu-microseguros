@@ -32,7 +32,7 @@ function EmergencyContactForm() {
       title="Emergency"
       left={<RoundButton icon="back" href={from ? href(from) : href("03-2")} aria-label="Back" />}
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
-      contentClassName="gap-3"
+     
       footer={
         <>
           <CtaButton

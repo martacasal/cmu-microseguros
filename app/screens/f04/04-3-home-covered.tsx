@@ -29,7 +29,7 @@ export default function HomeCovered() {
       </p>
       <ScreenTitle>You&apos;re covered</ScreenTitle>
       <InfoCard variant="brand" overline={<LiveOverline>Time left</LiveOverline>}>
-        <span className="text-[64px] leading-[1.04] font-bold tracking-[-0.03em] text-text-inverse tabular-nums">{n.time}</span>
+        <span className="text-[72px] leading-[1.04] font-bold tracking-[-0.03em] text-text-inverse tabular-nums">{n.time}</span>
         <span className="text-[14px] leading-[1.32] font-medium text-text-inverse-muted">Until {n.end} · {n.spentLabel} so far</span>
       </InfoCard>
       <div className="flex gap-2">

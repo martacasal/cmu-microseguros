@@ -21,7 +21,7 @@ export function Tag({
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center self-start rounded-2xl px-3 py-[7px] text-[12px] leading-[1.32] font-semibold whitespace-nowrap",
+        "inline-flex shrink-0 items-center self-start rounded-full px-3 py-[7px] text-[12px] leading-[1.32] font-semibold whitespace-nowrap",
         variant === "inverse" && "bg-surface-inverse text-text-inverse",
         variant === "muted" && "bg-surface-muted text-text-primary",
         variant === "warning" && "bg-surface-warning text-text-primary",

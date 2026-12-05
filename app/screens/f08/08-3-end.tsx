@@ -13,7 +13,7 @@ export default function End() {
   const n = useSessionNumbers()
   useAutoEndRedirect()
   return (
-    <PhoneScreen header={false} contentClassName="pt-0">
+    <PhoneScreen header={false} logo={false} contentClassName="pt-0">
       <SessionTopBar />
       <TimerRing size={200} stroke={16} progress={n.progress} time={n.time} caption="left" timeSize={44} />
       <BottomSheet>

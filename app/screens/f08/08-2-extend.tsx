@@ -35,7 +35,7 @@ export default function Extend() {
   const newEnd = n.session.endTime ? hhmm(n.session.endTime + minutes * 60000) : "—"
 
   return (
-    <PhoneScreen header={false} contentClassName="pt-0">
+    <PhoneScreen header={false} logo={false} contentClassName="pt-0">
       <SessionTopBar />
       <TimerRing size={200} stroke={16} progress={n.progress} time={n.time} caption="left" timeSize={44} />
       <BottomSheet>

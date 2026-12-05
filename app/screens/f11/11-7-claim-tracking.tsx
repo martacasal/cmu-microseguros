@@ -47,7 +47,7 @@ export default function ClaimTracking() {
       left={<RoundButton icon="back" href={href("11-6")} aria-label="Back" />}
       title={`Claim no. ${claim}`}
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
-      contentClassName="gap-3"
+     
       footer={
         <>
           <CtaButton disabled={sent} onClick={() => setSent(true)} className="text-center">

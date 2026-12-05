@@ -14,7 +14,7 @@ export default function HomeWithSuggestion() {
       left={<RoundButton icon="user" href={href("10-4")} aria-label="Profile" />}
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
       nav={<BottomNav tab="home" />}
-      contentClassName="gap-3"
+     
     >
       <ScreenTitle
         eyebrow={

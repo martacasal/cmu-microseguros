@@ -19,8 +19,8 @@ export default function PaymentDeclined() {
       secondaryKind="secondary"
     >
       <div className="flex flex-col gap-1.5 rounded-[28px] bg-surface-brand p-[18px]">
-        <p className="text-[11px] leading-[1.32] font-semibold tracking-[0.66px] text-text-inverse-muted">QUOTE SAVED</p>
-        <p className="text-[40px] leading-[1.04] font-bold tracking-[-1.2px] text-text-inverse"><SavedQuote /></p>
+        <p className="text-[11px] leading-[1.32] font-semibold tracking-[0.06em] text-text-inverse-muted">QUOTE SAVED</p>
+        <p className="text-[40px] leading-[1.04] font-bold tracking-[-0.03em] text-text-inverse"><SavedQuote /></p>
         <p className="text-[14px] leading-[1.32] font-medium text-text-inverse-muted">at the same price</p>
       </div>
     </ExceptionScreen>

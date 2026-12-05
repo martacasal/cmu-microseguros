@@ -14,7 +14,7 @@ export default function ScheduleACall() {
     <PhoneScreen
       left={<ChatBackButton fallback="13-1" />}
       title="Call"
-      contentClassName="gap-3"
+     
       footer={
         <CtaButton href={href("13-6")} className="text-center">
           Confirm call

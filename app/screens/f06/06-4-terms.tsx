@@ -33,7 +33,7 @@ export default function Terms() {
       left={<RoundButton icon="back" href={from ? href(from) : href("06-2")} aria-label="Back" />}
       title="Terms"
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
-      contentClassName="gap-3"
+     
       footer={<SecondaryButton onClick={() => setAll((v) => !v)}>{all ? "Show fewer answers" : "Show all answers"}</SecondaryButton>}
     >
       <ScreenTitle>Terms, in plain English</ScreenTitle>
@@ -56,7 +56,7 @@ export default function Terms() {
                 <span className="text-[15px] font-semibold text-text-primary">{it.q}</span>
                 {expanded && <span className="text-[13px] text-text-secondary">{it.a}</span>}
               </span>
-              <span className="text-[18px] leading-[1.32] font-medium text-text-secondary">+</span>
+              <span className="text-[17px] leading-[1.32] font-medium text-text-secondary">+</span>
             </button>
           )
         })}

@@ -43,7 +43,7 @@ function BottomNav({
   return (
     <nav
       aria-label="Main"
-      className={cn("relative flex items-center rounded-[36px] bg-surface-inverse px-2 py-[7px]", className)}
+      className={cn("relative flex items-center rounded-full bg-surface-inverse px-2 py-[7px]", className)}
     >
       <Link href={homeLink} aria-label="Home" title="Home" aria-current={tab === "home" ? "page" : undefined} className={side(tab === "home")}>
         <Icon name="home" />

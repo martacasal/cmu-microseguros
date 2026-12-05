@@ -94,7 +94,7 @@ function PhoneScreen({
       <main
         className={cn(
           COLUMN,
-          "flex flex-1 flex-col gap-3.5 pt-5 md:pt-8",
+          "flex flex-1 flex-col gap-3 pt-5 md:pt-8",
           !pinFooter && "md:flex-none",
           nav ? "pb-36" : "pb-6 md:pb-8",
           // room for the fade above a pinned footer, so the last message isn't faded

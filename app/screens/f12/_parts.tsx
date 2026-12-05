@@ -36,7 +36,7 @@ export function StateTitle({ children, muted, size = 32 }: { children: React.Rea
 /** Small grey tag (etiqueta) for open questions like "[V] To be confirmed". */
 export function Tag({ children }: { children: React.ReactNode }) {
   return (
-    <span className="inline-flex self-start rounded-2xl bg-surface-muted px-3 py-[7px] text-[12px] leading-[1.32] font-semibold text-text-primary">
+    <span className="inline-flex self-start rounded-full bg-surface-muted px-3 py-[7px] text-[12px] leading-[1.32] font-semibold text-text-primary">
       {children}
     </span>
   )

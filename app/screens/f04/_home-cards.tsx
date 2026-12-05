@@ -19,7 +19,7 @@ export function SuggestionCard() {
     <div className="flex flex-col gap-4 rounded-[28px] bg-surface-brand px-5 pt-[18px] pb-5 text-text-inverse">
       <div className="flex flex-col gap-1.5">
         <span className="text-[11px] font-semibold tracking-[0.06em] text-text-inverse-muted uppercase">Same as last time?</span>
-        <span className="text-[24px] leading-[1.12] font-semibold tracking-[-0.015em] text-balance">
+        <span className="text-[24px] leading-[1.2] font-semibold tracking-[-0.015em] text-balance">
           {activityLabel(session)} at {session.place}
         </span>
         <span className="text-[14px] leading-[1.32] font-medium text-text-inverse-muted" suppressHydrationWarning>
@@ -65,7 +65,7 @@ export function MonthCard() {
             <span className="text-[12px] font-semibold text-text-secondary">{w.min ? duration(w.min) : "–"}</span>
             <span
               className={cn(
-                "w-full rounded-[10px]",
+                "w-full rounded-[8px]",
                 w.min === 0 ? "bg-surface-muted" : i === WEEKS.length - 1 ? "bg-progress-fill" : "bg-periwinkle-200"
               )}
               style={{ height: w.min ? Math.max(14, (w.min / max) * 56) : 8 }}
@@ -154,7 +154,7 @@ export function ForYou() {
           <Link
             key={s.title}
             href={href(s.to)}
-            className="flex w-[236px] shrink-0 snap-start flex-col overflow-hidden rounded-[24px] bg-surface-card transition-opacity hover:opacity-90"
+            className="flex w-[236px] shrink-0 snap-start flex-col overflow-hidden rounded-[28px] bg-surface-card transition-opacity hover:opacity-90"
           >
             <div className="relative h-[132px] w-full bg-surface-muted">
               <Image src={s.image} alt={s.alt} fill sizes="236px" className="object-cover" />
@@ -166,7 +166,7 @@ export function ForYou() {
             </div>
             <div className="flex flex-1 flex-col gap-1.5 px-4 pt-3 pb-4">
               <span className="text-[11px] font-semibold tracking-[0.06em] text-text-secondary uppercase">{s.kind}</span>
-              <span className="text-[16px] leading-[1.2] font-semibold tracking-[-0.01em] text-balance">{s.title}</span>
+              <span className="text-[17px] leading-[1.2] font-semibold tracking-[-0.015em] text-balance">{s.title}</span>
               <span className="mt-auto pt-1 text-[12px] font-medium text-text-secondary">{s.meta}</span>
             </div>
           </Link>

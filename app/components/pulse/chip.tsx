@@ -36,7 +36,7 @@ function ActivityTile({
       type="button"
       aria-pressed={selected}
       className={cn(
-        "flex h-20 flex-col justify-between rounded-[22px] bg-surface-card p-3.5 text-left text-[14px] font-semibold text-text-primary outline-none transition-colors hover:bg-surface-subtle focus-visible:ring-3 focus-visible:ring-ring/40",
+        "flex h-20 flex-col justify-between rounded-[20px] bg-surface-card p-3.5 text-left text-[14px] font-semibold text-text-primary outline-none transition-colors hover:bg-surface-subtle focus-visible:ring-3 focus-visible:ring-ring/40",
         "aria-pressed:bg-surface-accent aria-pressed:text-text-on-accent aria-pressed:hover:bg-indigo-600",
         className
       )}

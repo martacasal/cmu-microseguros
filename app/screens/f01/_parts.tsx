@@ -31,7 +31,7 @@ export function CodeInput({
         <div
           key={i}
           className={cn(
-            "flex h-[60px] min-w-0 flex-1 items-center justify-center rounded-[18px] bg-surface-card text-[24px] leading-[1.04] font-bold tracking-[-0.03em] text-text-primary",
+            "flex h-[60px] min-w-0 flex-1 items-center justify-center rounded-[20px] bg-surface-card text-[24px] leading-[1.04] font-bold tracking-[-0.03em] text-text-primary",
             focused && i === active && "border-[1.5px] border-surface-inverse"
           )}
         >

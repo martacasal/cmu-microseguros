@@ -22,7 +22,7 @@ export default function WhatsCovered() {
       left={<RoundButton icon="back" href={href("06-1")} aria-label="Back" />}
       title="What's covered"
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
-      contentClassName="gap-2.5"
+     
       footer={<TextButton href={href("06-4")}>Read the full terms</TextButton>}
     >
       <ScreenTitle size={32}>Covered this session</ScreenTitle>

@@ -24,7 +24,7 @@ export default function AddGear() {
       left={<RoundButton icon="back" href={href("10-5")} aria-label="Back" />}
       title={<HeaderTitle>New gear</HeaderTitle>}
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
-      contentClassName="gap-3"
+     
       footer={
         <CtaButton href={href("10-5")} className="justify-center text-center">
           Save gear
@@ -42,7 +42,7 @@ export default function AddGear() {
               aria-pressed={selected}
               onClick={() => setType(t)}
               className={cn(
-                "flex h-[84px] w-[110px] flex-col justify-between rounded-[24px] px-3.5 py-3 text-left text-[14px] leading-[1.32] font-semibold transition-colors",
+                "flex h-[84px] w-[110px] flex-col justify-between rounded-[20px] px-3.5 py-3 text-left text-[14px] leading-[1.32] font-semibold transition-colors",
                 selected ? "bg-surface-brand text-text-inverse" : "bg-surface-card text-text-primary hover:bg-surface-subtle"
               )}
             >
@@ -58,7 +58,7 @@ export default function AddGear() {
         type="button"
         className="flex h-20 shrink-0 items-center justify-center rounded-[28px] bg-surface-muted transition-opacity hover:opacity-90"
       >
-        <span className="rounded-2xl bg-surface-card px-3.5 py-2 text-[12px] leading-[1.32] font-medium text-text-secondary">
+        <span className="rounded-full bg-surface-card px-3.5 py-2 text-[12px] leading-[1.32] font-medium text-text-secondary">
           + invoice and photos (optional)
         </span>
       </button>

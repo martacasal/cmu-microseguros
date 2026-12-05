@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { CtaButton, RoundButton, SecondaryButton, TextButton, ScreenTitle } from "@/components/pulse"
+import { CtaButton, PulseLogo, RoundButton, SecondaryButton, TextButton, ScreenTitle } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { useHomeId } from "@/lib/session-store"
 import { href } from "../types"
@@ -12,7 +12,7 @@ import { TimerRing, useSessionNumbers } from "../f08/_parts"
 const LINE_24H = { label: "+351 220 247 247", tel: "+351220247247" }
 
 const SHEET =
-  "absolute inset-x-0 bottom-0 z-20 flex flex-col items-center gap-3 rounded-t-[32px] bg-surface-page px-6 pt-3 pb-[34px] md:inset-x-auto md:bottom-8 md:left-1/2 md:w-[calc(100%-4rem)] md:max-w-[560px] md:-translate-x-1/2 md:rounded-[32px] md:px-8 md:pb-8 md:shadow-xl"
+  "absolute inset-x-0 bottom-0 z-20 flex flex-col items-center gap-3 rounded-t-[32px] bg-surface-page px-[30px] pt-3 pb-[30px] md:inset-x-auto md:bottom-8 md:left-1/2 md:w-[calc(100%-4rem)] md:max-w-[560px] md:-translate-x-1/2 md:rounded-[32px] md:px-8 md:pb-8 md:shadow-xl"
 
 /**
  * 11.1 Get help · Figma 254:3425 — SOS sheet over the live session.
@@ -25,14 +25,15 @@ export default function GetHelp() {
   const [step, setStep] = React.useState<"menu" | "112" | "24h">("menu")
 
   return (
-    <PhoneScreen header={false} contentClassName="pt-0">
-      {/* screen behind the sheet: the session, if one is on */}
-      <div className="-mx-6 flex h-[64px] items-center justify-between px-6 pb-[6px]">
-        <span className="inline-flex items-center gap-2 rounded-[20px] bg-surface-card px-3.5 py-[9px] text-[14px] leading-[1.32] font-semibold">
+    <PhoneScreen header={false} logo={false} contentClassName="pt-0">
+      {/* screen behind the sheet: the session, if one is on (same top row as 08.1) */}
+      <div className="mt-[30px] grid h-14 shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-3 md:mt-8">
+        <span className="inline-flex justify-self-start items-center gap-2 rounded-[20px] bg-surface-card px-3.5 py-[9px] text-[14px] leading-[1.32] font-semibold">
           <span className="size-2.5 rounded-full bg-status-covered" />
           {n.active ? "Covered" : "Not covered"}
         </span>
-        <RoundButton variant="sos" aria-label="SOS" onClick={() => setStep("menu")}>
+        <PulseLogo className="h-3.5 text-indigo-500" />
+        <RoundButton variant="sos" aria-label="SOS" onClick={() => setStep("menu")} className="justify-self-end">
           SOS
         </RoundButton>
       </div>

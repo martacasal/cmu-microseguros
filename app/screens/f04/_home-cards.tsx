@@ -149,7 +149,7 @@ export function ForYou() {
       <h2 id="for-you" className="text-[17px] leading-[1.2] font-semibold">
         For you
       </h2>
-      <div className="-mx-6 flex snap-x scroll-px-6 gap-3 overflow-x-auto px-6 pb-1 [scrollbar-width:none]">
+      <div className="-mx-[30px] flex snap-x scroll-px-[30px] gap-3 overflow-x-auto px-[30px] pb-1 [scrollbar-width:none]">
         {stories.map((s) => (
           <Link
             key={s.title}

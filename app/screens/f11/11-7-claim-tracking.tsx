@@ -2,11 +2,11 @@
 
 import * as React from "react"
 import { cn } from "cn"
-import { CtaButton, Icon, RoundButton, TextButton } from "@/components/pulse"
+import { CtaButton, Icon, RoundButton, TextButton, ScreenTitle } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { useRef5 } from "@/lib/session-store"
 import { href } from "../types"
-import { Tag, TwoTone } from "./_parts"
+import {Tag } from "./_parts"
 
 type State = "done" | "now" | "next"
 
@@ -58,9 +58,9 @@ export default function ClaimTracking() {
       }
     >
       <Tag variant="warning">Action needed</Tag>
-      <TwoTone size={32} muted="football, 8 Nov">
+      <ScreenTitle size={32} muted="football, 8 Nov">
         Knee
-      </TwoTone>
+      </ScreenTitle>
       <div className="flex items-center gap-3 rounded-[28px] bg-surface-card px-4 py-[18px]">
         <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-muted">
           <Icon name="user" />

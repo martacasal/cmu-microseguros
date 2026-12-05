@@ -2,11 +2,12 @@
 
 import * as React from "react"
 import { useRouter } from "next/navigation"
-import { CtaButton, InfoCard, RoundButton, ScreenTitle, TextButton } from "@/components/pulse"
+import { CtaButton, RoundButton, ScreenTitle, TextButton } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { eur } from "@/lib/price"
-import { mmss, sessionPrice, startSession, useClock, useStore } from "@/lib/session-store"
+import { mmss, sessionPrice, startSession, useClock, useStore, payWithCredit } from "@/lib/session-store"
 import { href } from "../types"
+import { TimerRing } from "../f08/_parts"
 
 const EXPIRES_IN = 4 * 60
 
@@ -16,10 +17,17 @@ const EXPIRES_IN = 4 * 60
  */
 export default function WaitingMbWay() {
   const router = useRouter()
-  const { session } = useStore()
+  const { session, credit, user } = useStore()
   const now = useClock()
   const q = sessionPrice(session, now)
   const [left, setLeft] = React.useState(EXPIRES_IN)
+
+  // The request expired: 12.7 explains it and offers to try again or use another method.
+  React.useEffect(() => {
+    if (left > 0) return
+    const t = setTimeout(() => router.replace(href("12-7")), 1500)
+    return () => clearTimeout(t)
+  }, [left, router])
 
   React.useEffect(() => {
     if (left <= 0) return
@@ -59,25 +67,31 @@ export default function WaitingMbWay() {
         )
       }
     >
-      <div className="flex h-[170px] items-center justify-center rounded-[28px] bg-surface-muted">
-        <span className="rounded-2xl bg-surface-card px-3.5 py-2 text-[12px] leading-[1.32] font-medium text-text-secondary">
-          {expired ? "request expired" : "confirm in the MB WAY app"}
-        </span>
-      </div>
       {expired ? (
-        <ScreenTitle muted="expired">Request</ScreenTitle>
+        <ScreenTitle>Request expired</ScreenTitle>
       ) : (
-        <ScreenTitle muted="in the MB WAY app">Confirm</ScreenTitle>
+        <ScreenTitle>Confirm in the MB WAY app</ScreenTitle>
       )}
-      <InfoCard variant="brand" overline={expired ? "Nothing was charged" : "Request expires in"}>
-        <span className="text-[56px] leading-[1.04] font-bold tracking-[-0.03em] text-indigo-500 tabular-nums" aria-live="off">
-          {mmss(left)}
-        </span>
-        <span className="text-[14px] leading-[1.32] font-medium text-text-inverse-muted" suppressHydrationWarning>
-          {expired ? `The ${eur(q.total)} request wasn't approved in time.` : `We sent a ${eur(q.total)} request.`}
-        </span>
-      </InfoCard>
-      <p className="text-[12px] leading-[1.32] font-medium text-text-secondary">Cover only starts once the payment is approved.</p>
+      <p className="text-[15px] leading-[1.32] text-text-secondary" suppressHydrationWarning>
+        {expired ? (
+          <>The request wasn&apos;t approved in time. Nothing was charged.</>
+        ) : (
+          <>
+            We sent a <span className="font-semibold text-text-primary">{eur(payWithCredit(q.total, credit).toPay)}</span> request to{" "}
+            {user.phone || "your MB WAY number"}. Cover starts once you approve it.
+          </>
+        )}
+      </p>
+      <div className="flex flex-1 items-center justify-center py-4">
+        <TimerRing
+          size={240}
+          stroke={18}
+          progress={left / EXPIRES_IN}
+          time={mmss(left)}
+          caption={expired ? "expired" : "left to approve"}
+          timeSize={56}
+        />
+      </div>
     </PhoneScreen>
   )
 }

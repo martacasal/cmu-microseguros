@@ -15,14 +15,14 @@ export default function EndedAutomatically() {
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
       footer={
         <>
-          <CtaButton variant="end" href={href("04-1")} onClick={() => clearSession()} className="justify-center text-center">
+          <CtaButton variant="end" href={href("04-2")} onClick={() => clearSession()} className="justify-center text-center">
             Done
           </CtaButton>
           <SecondaryButton href={href("03-2")}>Set up reminders</SecondaryButton>
         </>
       }
     >
-      <ScreenTitle muted="ended on its own">Your cover</ScreenTitle>
+      <ScreenTitle>Your cover ended on its own</ScreenTitle>
       <p className="text-[15px] leading-[1.32] text-text-secondary">
         It reached {session.endTime ? hhmm(session.endTime) : "the time you set"}, the time you set. You didn&apos;t need to do
         anything.

@@ -2,8 +2,10 @@ import * as React from "react"
 import { cn } from "cn"
 
 /**
- * Two-tone screen title from the frames: first line primary, second line secondary
- * ("Not covered / yet", "Football / at Parque da Cidade"). 36px bold, -0.03em.
+ * Screen title, 36px bold. A title that is one sentence is one colour ("Your gear", "Confirm your
+ * email"). `muted` is only for context that isn't part of the sentence: a place, a time, a period
+ * ("Football / at Parque da Cidade", "You're covered / until 19:30"). Lines are balanced, so a
+ * title never ends with one word alone on its last line.
  */
 function ScreenTitle({
   children,
@@ -28,12 +30,12 @@ function ScreenTitle({
       {eyebrow && (
         <p className={cn("text-[15px]", tone === "inverse" ? "text-text-inverse-muted" : "text-text-secondary")}>{eyebrow}</p>
       )}
-      <h1 className="font-title leading-[1.04] font-bold tracking-[-0.005em]" style={{ fontSize: size }}>
+      <h1 className="font-title leading-[1.04] font-bold tracking-[-0.005em] text-balance" style={{ fontSize: size }}>
         <span className={tone === "inverse" ? "text-text-inverse" : "text-text-primary"}>{children}</span>
         {muted && (
           <>
             {inline ? " " : <br />}
-            <span className={tone === "inverse" ? "text-slate-200/70" : "text-text-secondary"}>{muted}</span>
+            <span className={tone === "inverse" ? "text-periwinkle-200" : "text-text-secondary"}>{muted}</span>
           </>
         )}
       </h1>

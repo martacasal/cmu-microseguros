@@ -12,15 +12,13 @@ export default function HomeFirstTime() {
       nav={<BottomNav tab="home" />}
     >
       <ScreenTitle
-        inline
         eyebrow={
           <>
             Hi, <FirstName />
           </>
         }
-        muted="yet"
       >
-        Not covered
+        Not covered yet
       </ScreenTitle>
       <div className="flex gap-2">
         <InfoCard

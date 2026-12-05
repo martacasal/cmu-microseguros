@@ -12,7 +12,7 @@ const ITEMS = [
   {
     icon: "clock",
     q: "How does per-minute cover work?",
-    a: "You pick the activity and a duration in 30-minute slots, up to 4 h. You pay for at least 1 h, then by the minute.",
+    a: "You pick the activity and a duration in 30-minute slots, up to 4h00. You pay for at least 1h00, then by the minute.",
   },
   { icon: "aid", q: "What do I do if I get hurt?", a: "Call 112 if it's serious. Then tap SOS or Get help: a person from our team helps with the claim." },
   {
@@ -36,7 +36,7 @@ export default function Terms() {
       contentClassName="gap-3"
       footer={<SecondaryButton onClick={() => setAll((v) => !v)}>{all ? "Show fewer answers" : "Show all answers"}</SecondaryButton>}
     >
-      <ScreenTitle muted="in plain English">Terms,</ScreenTitle>
+      <ScreenTitle>Terms, in plain English</ScreenTitle>
       <Seal />
       <div className="flex flex-col rounded-[28px] bg-surface-card px-4 py-1.5">
         {ITEMS.map((it, i) => {

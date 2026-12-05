@@ -88,27 +88,27 @@ export function BottomSheet({ children }: { children: React.ReactNode }) {
   )
 }
 
-/** 28px two-tone title used in the sheets and the "so far" block. */
-export function SmallTitle({
-  children,
-  muted,
-  inline = false,
-}: {
-  children: React.ReactNode
-  muted: React.ReactNode
-  inline?: boolean
-}) {
+/**
+ * 28px title for the sheets and the "so far" block, same type as the screen titles. A sentence is one
+ * colour ("Extend your session"); `muted` is only for context data ("€1.20 so far / capped at €6.40").
+ */
+export function SmallTitle({ children, muted }: { children: React.ReactNode; muted?: React.ReactNode }) {
   return (
-    <h2 className="w-full text-[28px] leading-[1.04] font-bold tracking-[-0.03em]">
-      <span className={cn(!inline && "block", "text-text-primary")}>{children}</span>{" "}
-      <span className={cn(!inline && "block", "text-text-secondary")}>{muted}</span>
+    <h2 className="w-full font-title text-[28px] leading-[1.04] font-bold tracking-[-0.005em] text-balance">
+      <span className="text-text-primary">{children}</span>
+      {muted && (
+        <>
+          <br />
+          <span className="text-text-secondary">{muted}</span>
+        </>
+      )}
     </h2>
   )
 }
 
 export const EXTEND_OPTIONS = [
-  { label: "+30 min", minutes: 30 },
-  { label: "+1 h", minutes: 60 },
+  { label: "+0h30", minutes: 30 },
+  { label: "+1h00", minutes: 60 },
 ] as const
 
 /**

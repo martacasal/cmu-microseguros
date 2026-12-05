@@ -40,21 +40,23 @@ export default function Consents() {
         </CtaButton>
       }
     >
-      <ScreenTitle muted="a few things">Confirm</ScreenTitle>
+      <ScreenTitle>Confirm a few things</ScreenTitle>
       {ITEMS.map((item, i) => (
-        <div key={item.label} className="flex flex-col">
+        // One card per item: the checkbox row, and its "Read…" link under the text, aligned with it.
+        <div key={item.label} className="flex flex-col overflow-hidden rounded-[20px] bg-surface-card">
           <CheckRow
             label={item.label}
             description={item.description}
             checked={checked[i]}
             onCheckedChange={(v) => setChecked((c) => c.map((x, j) => (j === i ? v : x)))}
+            className={item.read ? "rounded-none pb-1" : undefined}
           />
           {item.read && (
             <Link
               href={href("06-4")}
-              className="flex min-h-11 items-center px-4 text-[13px] leading-[1.32] font-semibold text-text-primary underline underline-offset-2"
+              className="-mt-0.5 mb-1.5 ml-[54px] flex min-h-11 w-fit items-center text-[13px] leading-[1.32] font-semibold text-indigo-500 underline underline-offset-2"
             >
-              {item.read} ›
+              {item.read}
             </Link>
           )}
         </div>

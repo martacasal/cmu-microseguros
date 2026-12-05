@@ -1,9 +1,9 @@
 import Link from "next/link"
-import { CtaButton } from "@/components/pulse"
+import { CtaButton, ScreenTitle } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { href } from "../types"
 import { ChatBackButton } from "../trail"
-import { TwoTone } from "../f11/_parts"
+
 
 /** 13.3 Talk to a person · Figma 254:3876 */
 export default function TalkToAPerson() {
@@ -18,7 +18,7 @@ export default function TalkToAPerson() {
         </CtaButton>
       }
     >
-      <TwoTone muted="like to talk?">How would you</TwoTone>
+      <ScreenTitle>How would you like to talk?</ScreenTitle>
       <Link
         href={href("13-4")}
         className="flex flex-col gap-1.5 rounded-[28px] bg-surface-brand p-[18px] leading-[1.32] text-text-inverse transition-opacity hover:opacity-90"

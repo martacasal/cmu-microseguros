@@ -8,7 +8,6 @@ import { setOnboarding, useStore, withStoreSeed } from "@/lib/session-store"
 import { useFrom } from "@/lib/use-from"
 import { maskPhone, phoneError } from "@/lib/validate"
 import { href } from "../types"
-import { OnboardingSkip } from "./_parts"
 
 const RELATIONS = ["Family", "Friend", "Partner", "Other"]
 
@@ -46,11 +45,11 @@ function EmergencyContactForm() {
           >
             Save
           </CtaButton>
-          {from ? <TextButton href={done}>Cancel</TextButton> : <OnboardingSkip next="03-4" />}
+          {from && <TextButton href={done}>Cancel</TextButton>}
         </>
       }
     >
-      <ScreenTitle muted="contact">Emergency</ScreenTitle>
+      <ScreenTitle>Emergency contact</ScreenTitle>
       <TextField
         label="Name"
         autoComplete="off"

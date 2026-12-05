@@ -27,7 +27,7 @@ export default function HomeCovered() {
         <span className="size-2 rounded-full bg-status-covered" aria-hidden />
         {activityLabel(n.session)} · {n.session.place}
       </p>
-      <ScreenTitle muted="covered">You&apos;re</ScreenTitle>
+      <ScreenTitle>You&apos;re covered</ScreenTitle>
       <InfoCard variant="brand" overline={<LiveOverline>Time left</LiveOverline>}>
         <span className="text-[64px] leading-[1.04] font-bold tracking-[-0.03em] text-text-inverse tabular-nums">{n.time}</span>
         <span className="text-[14px] leading-[1.32] font-medium text-text-inverse-muted">Until {n.end} · {n.spentLabel} so far</span>

@@ -11,9 +11,3 @@ export function ImagePlaceholder({ label }: { label: React.ReactNode }) {
   )
 }
 
-/**
- * The optional profile set-up (03.1–03.4) sits outside the purchase flow (it starts from 07.3 or
- * Profile). Each step can be skipped; the last one ends at the right home: 04.3 during a session,
- * 04.1 otherwise.
- */
-export { OnboardingSkip } from "./skip"

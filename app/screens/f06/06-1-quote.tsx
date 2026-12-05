@@ -4,16 +4,17 @@ import { CtaButton, RoundButton } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { placeCoords } from "@/lib/places"
 import { duration, eur, gearCoveredValue, gearFor, gearName } from "@/lib/price"
-import { activityLabel, hhmm, sessionPrice, setSession, useClock, useStore } from "@/lib/session-store"
+import { activityLabel, hhmm, sessionPrice, setSession, useClock, useStore, payWithCredit } from "@/lib/session-store"
 import { TrailBackButton } from "../trail"
 import { href } from "../types"
 import { CoverItem, LocationCard, PriceBars } from "./_parts"
 
 /** 06.1 Quote · Figma 254:2803 — everything comes from the session store and lib/price. */
 export default function Quote() {
-  const { session } = useStore()
+  const { session, credit } = useStore()
   const now = useClock()
   const q = sessionPrice(session, now)
+  const pay = payWithCredit(q.total, credit)
   const start = session.startTime ?? now
   const end = start + session.durationMin * 60000
   const share = (n: number) => (q.total ? Math.min(1, n / q.total) : 0)
@@ -26,9 +27,10 @@ export default function Quote() {
       title="Quote"
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
       contentClassName="gap-3"
+      pinFooter
       footer={
         <>
-          <CtaButton href={href("07-1")} onClick={() => setSession({ status: "quoted" })} price={eur(q.total)}>
+          <CtaButton href={href("07-1")} onClick={() => setSession({ status: "quoted" })} price={eur(pay.toPay)}>
             Continue to payment
           </CtaButton>
           <p className="text-center text-[12px] leading-[1.32] font-medium text-text-secondary">
@@ -44,6 +46,11 @@ export default function Quote() {
       <p className="text-[15px] leading-[1.32] text-text-secondary">
         for {duration(session.durationMin)}. Unused minutes stay as credit.
       </p>
+      {pay.applied > 0 && (
+        <p className="w-fit rounded-2xl bg-surface-info px-3 py-[7px] text-[13px] leading-[1.32] font-semibold text-text-primary">
+          − {eur(pay.applied)} credit from your last session · you pay {eur(pay.toPay)}
+        </p>
+      )}
       <div className="flex gap-2">
         <CoverItem
           covered

@@ -13,13 +13,14 @@ import {
   RISK_LEVEL_FACTOR,
   SLOT_MINUTES,
   calculatePrice,
+  duration,
   eur,
   gearFor,
   gearName,
   type ActivityId,
   type RiskLevel,
 } from "@/lib/price"
-import { activityLabel, hhmm, sessionPrice, setSession, startHourOf, useClock, useHomeId, useStore } from "@/lib/session-store"
+import { activityLabel, hhmm, sessionPrice, setSession, startHourOf, useClock, useHomeId, useStore, payWithCredit } from "@/lib/session-store"
 import { href } from "../types"
 
 /** What each activity risks, shown in the risk card. The level comes from lib/price. */
@@ -45,11 +46,10 @@ const RISK_TONE: Record<RiskLevel, string> = {
   high: "bg-surface-danger-subtle",
 }
 
-const dur = (m: number) => `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}`
 
 /** 05.1 Turn on · Figma 254:2583 — the estimate follows every change, from lib/pricing. */
 export default function TurnOn() {
-  const { session } = useStore()
+  const { session, credit } = useStore()
   const now = useClock()
   const home = useHomeId()
   const { activity, durationMin: minutes } = session
@@ -70,7 +70,7 @@ export default function TurnOn() {
   const floor = q.breakdown.some((r) => r.key === "minimum")
     ? `Includes the ${eur(calculatePrice({ activity, durationMin: 0, gear: false, startHour: hour, otherRisk: session.otherRisk }).total)} minimum.`
     : q.billedMinutes > minutes
-      ? `Billed for at least ${MIN_MINUTES / 60} h.`
+      ? `Billed for at least ${duration(MIN_MINUTES)}.`
       : "Billed by the minute; unused minutes stay as credit."
 
   return (
@@ -80,7 +80,7 @@ export default function TurnOn() {
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
       contentClassName="gap-3"
       footer={
-        <CtaButton href={href("05-4")} price={eur(q.total)}>
+        <CtaButton href={href("05-4")} price={eur(payWithCredit(q.total, credit).toPay)}>
           See quote
         </CtaButton>
       }
@@ -120,9 +120,9 @@ export default function TurnOn() {
       <div className="flex flex-col gap-3.5 rounded-[28px] bg-surface-card px-5 py-[18px]">
         <div className="flex items-center gap-2">
           <div className="flex flex-1 flex-col gap-0.5">
-            <p className="text-[44px] leading-[1.04] font-bold tracking-[-0.03em] tabular-nums">{dur(minutes)}</p>
+            <p className="text-[44px] leading-[1.04] font-bold tracking-[-0.03em] tabular-nums">{duration(minutes)}</p>
             <p className="text-[13px] leading-[1.32] font-medium text-text-secondary">
-              until {hhmm(now + minutes * 60000)} · {SLOT_MINUTES}-min slots · max. {MAX_MINUTES / 60} h
+              until {hhmm(now + minutes * 60000)} · {SLOT_MINUTES}-min slots · max. {duration(MAX_MINUTES)}
             </p>
           </div>
           <RoundButton
@@ -165,7 +165,7 @@ export default function TurnOn() {
             aria-label="Cover my gear"
             onClick={() => setSession({ gear: !gearOn })}
             className={cn(
-              "relative h-8 w-[52px] shrink-0 rounded-full p-1 outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/40",
+              "relative h-8 w-[52px] shrink-0 rounded-full p-1 outline-none after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[''] transition-colors focus-visible:ring-3 focus-visible:ring-ring/40",
               gearOn ? "bg-surface-brand" : "bg-control-off"
             )}
           >
@@ -181,8 +181,13 @@ export default function TurnOn() {
       <div aria-live="polite" className="flex flex-col gap-1 rounded-[28px] bg-surface-info px-5 py-4 leading-[1.32]">
         <p className="text-[11px] font-semibold tracking-[0.06em] text-text-secondary-on-info uppercase">Estimate</p>
         <p className="text-[32px] leading-[1.04] font-bold tracking-[-0.03em] tabular-nums">{eur(q.total)}</p>
+        {credit > 0 && (
+          <p className="text-[13px] font-semibold text-text-secondary-on-info">
+            − {eur(payWithCredit(q.total, credit).applied)} credit · you pay {eur(payWithCredit(q.total, credit).toPay)}
+          </p>
+        )}
         <p className="text-[13px] font-medium text-text-secondary-on-info">
-          {dur(minutes)} · {why.join(" · ")}. {floor}
+          {duration(minutes)} · {why.join(" · ")}. {floor}
         </p>
       </div>
     </PhoneScreen>

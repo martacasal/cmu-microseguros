@@ -17,9 +17,9 @@ export default function End() {
       <SessionTopBar />
       <TimerRing size={200} stroke={16} progress={n.progress} time={n.time} caption="left" timeSize={44} />
       <BottomSheet>
-        <SmallTitle inline muted="now?">End</SmallTitle>
+        <SmallTitle>End now?</SmallTitle>
         <p className="w-full text-[15px] leading-[1.32] text-text-secondary">
-          Cover ends now. You pay for the time used: {n.endNowLabel} instead of {n.paidLabel} (every session counts at least 1 h). The rest stays as credit.
+          Cover ends now. You pay for the time used: {n.endNowLabel} instead of {n.paidLabel} (every session counts at least 1h00). The rest stays as credit.
         </p>
         <CtaButton
           variant="end"

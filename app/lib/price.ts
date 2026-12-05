@@ -92,12 +92,11 @@ export function calculatePrice({
 
 export const eur = (n: number) => `€${n.toFixed(2)}`
 
-/** "1 h 30", "2 h", "30 min" */
+/** One format for every duration: "2h00", "1h30", "0h30". */
 export function duration(min: number) {
   const h = Math.floor(min / 60)
   const m = Math.round(min % 60)
-  if (h === 0) return `${m} min`
-  return m === 0 ? `${h} h` : `${h} h ${String(m).padStart(2, "0")}`
+  return `${h}h${String(m).padStart(2, "0")}`
 }
 
 /**

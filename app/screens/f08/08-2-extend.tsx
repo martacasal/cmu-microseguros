@@ -27,7 +27,7 @@ export default function Extend() {
   const initial = useInitialMinutes()
   const [picked, setPicked] = React.useState<number | null>(null)
   const minutes = picked ?? initial
-  // Cover lasts at most 4 h in total.
+  // Cover lasts at most 4h00 in total.
   const room = MAX_MINUTES - n.session.durationMin
   const options = EXTEND_OPTIONS.filter((o) => o.minutes <= room)
   const valid = options.some((o) => o.minutes === minutes)
@@ -39,9 +39,9 @@ export default function Extend() {
       <SessionTopBar />
       <TimerRing size={200} stroke={16} progress={n.progress} time={n.time} caption="left" timeSize={44} />
       <BottomSheet>
-        <SmallTitle muted="your session">Extend</SmallTitle>
+        <SmallTitle>Extend your session</SmallTitle>
         <p className="w-full text-[15px] leading-[1.32] text-text-secondary">
-          {room > 0 ? "No gap in cover. Same price per minute." : "You've reached the 4 h maximum for one session."}
+          {room > 0 ? "No gap in cover. Same price per minute." : "You've reached the 4h00 maximum for one session."}
         </p>
         <div className="flex w-full flex-wrap gap-2">
           {options.map((o) => (

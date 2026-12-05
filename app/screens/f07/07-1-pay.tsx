@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation"
 import { CheckRow, CtaButton, DataRow, RoundButton, ScreenTitle, Seal, SlideToTurnOn, TextField } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { duration, eur } from "@/lib/price"
-import { activityLabel, sessionPrice, setSession, startSession, useClock, useStore, withStoreSeed } from "@/lib/session-store"
+import { activityLabel, sessionPrice, setSession, startSession, useClock, useStore, withStoreSeed, payWithCredit, setUser } from "@/lib/session-store"
 import { maskPhone, phoneError } from "@/lib/validate"
 import { href } from "../types"
 
@@ -18,9 +18,10 @@ const METHODS = ["MB WAY", "Card", "Apple Pay / Google Pay"] as const
  */
 function PayForm() {
   const router = useRouter()
-  const { session, user } = useStore()
+  const { session, user, credit } = useStore()
   const now = useClock()
   const q = sessionPrice(session, now)
+  const pay = payWithCredit(q.total, credit)
   const [method, setMethod] = React.useState<(typeof METHODS)[number]>(
     (METHODS as readonly string[]).includes(session.paymentMethod) ? (session.paymentMethod as (typeof METHODS)[number]) : "MB WAY"
   )
@@ -40,11 +41,13 @@ function PayForm() {
           <Seal />
           {ready ? (
             <SlideToTurnOn
-              label={`Slide to pay ${eur(q.total)}`}
+              label={`Slide to pay ${eur(pay.toPay)}`}
               doneLabel={method === "MB WAY" ? "Request sent" : "Paid · cover on"}
               className="h-16"
               onTurnOn={() => {
                 setSession({ paymentMethod: method })
+                // keep the MB WAY number: 07.2 shows where the request went
+                if (method === "MB WAY") setUser({ phone })
                 if (method === "MB WAY") router.push(href("07-2"))
                 else {
                   startSession(method)
@@ -63,7 +66,7 @@ function PayForm() {
         </>
       }
     >
-      <ScreenTitle muted="want to pay?">How do you</ScreenTitle>
+      <ScreenTitle>How do you want to pay?</ScreenTitle>
       <div role="radiogroup" aria-label="Payment method" className="flex flex-col gap-2.5">
         {METHODS.map((m) => (
           <CheckRow key={m} label={m} checked={method === m} onCheckedChange={() => setMethod(m)} />
@@ -85,6 +88,8 @@ function PayForm() {
       <div className="rounded-[28px] bg-surface-card px-5 py-1.5">
         <DataRow label="Session" value={`${activityLabel(session)} · ${duration(session.durationMin)}`} />
         <DataRow label="Session total" value={eur(q.total)} />
+        {pay.applied > 0 && <DataRow label="Your credit" value={`− ${eur(pay.applied)}`} />}
+        {pay.applied > 0 && <DataRow label="To pay now" value={eur(pay.toPay)} />}
       </div>
     </PhoneScreen>
   )

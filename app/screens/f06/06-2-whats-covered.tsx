@@ -25,9 +25,7 @@ export default function WhatsCovered() {
       contentClassName="gap-2.5"
       footer={<TextButton href={href("06-4")}>Read the full terms</TextButton>}
     >
-      <ScreenTitle size={32} muted="this session">
-        Covered
-      </ScreenTitle>
+      <ScreenTitle size={32}>Covered this session</ScreenTitle>
       <div className="flex gap-2">
         <CoverItem covered title="Medical treatment" className="h-[120px] flex-1">
           appointments, tests, up to {eur0(COVER_LIMITS.treatment)}

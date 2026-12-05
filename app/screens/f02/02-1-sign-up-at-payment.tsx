@@ -110,8 +110,8 @@ function SignUpAtPaymentForm() {
         )}
       >
         <span className="h-[5px] w-10 rounded-[3px] bg-border-subtle" />
-        <ScreenTitle size={28} muted="who are we covering?" className="w-full">
-          Almost there:
+        <ScreenTitle size={28} className="w-full">
+          Almost there: who are we covering?
         </ScreenTitle>
         <p className="w-full text-[15px] leading-[1.32] text-text-secondary">
           We ask this once, to issue the policy. It stays saved.

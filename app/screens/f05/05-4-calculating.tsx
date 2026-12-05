@@ -41,7 +41,7 @@ export default function Calculating() {
 
   return (
     <PhoneScreen title="Calculating" left={<span />} right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}>
-      <ScreenTitle muted="your quote">Preparing</ScreenTitle>
+      <ScreenTitle>Preparing your quote</ScreenTitle>
       <p className="text-[15px] leading-[1.32] text-text-secondary" suppressHydrationWarning>
         {activityLabel(session)} · {duration(session.durationMin)} · {gear ? "with gear" : "no gear"}
       </p>

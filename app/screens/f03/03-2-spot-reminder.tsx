@@ -5,7 +5,7 @@ import { PhoneScreen } from "@/components/screen/phone-screen"
 import { href } from "../types"
 import { useFrom } from "@/lib/use-from"
 import { setOnboarding } from "@/lib/session-store"
-import { ImagePlaceholder, OnboardingSkip } from "./_parts"
+import { ImagePlaceholder } from "./_parts"
 
 /** 03.2 Spot reminder · Figma 254:2376 */
 export default function SpotReminder() {
@@ -22,12 +22,15 @@ export default function SpotReminder() {
           <CtaButton href={done} onClick={() => setOnboarding({ reminders: true })} className="text-center">
             Turn on reminders
           </CtaButton>
-          {from ? <TextButton href={done}>Not now</TextButton> : <OnboardingSkip next="03-3" label="Skip" />}
+          {/* "Not now" is an answer (no reminders), not a skip */}
+          <TextButton href={done} onClick={() => setOnboarding({ reminders: false })}>
+            Not now
+          </TextButton>
         </>
       }
     >
       <ImagePlaceholder label="notification when you reach your spot" />
-      <ScreenTitle muted="when you arrive?">A reminder</ScreenTitle>
+      <ScreenTitle>A reminder when you arrive?</ScreenTitle>
       <p className="text-[15px] leading-[1.32] text-text-secondary">
         When you reach your usual spot, we&apos;ll ask if you want to turn it on. You always decide.
       </p>

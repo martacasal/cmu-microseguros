@@ -5,7 +5,7 @@ import Link from "next/link"
 import { cn } from "cn"
 import { Icon } from "./icon"
 import { HoldToStop } from "./hold-to-stop"
-import { useHomeId } from "@/lib/session-store"
+import { historyId, useHomeId, useStore } from "@/lib/session-store"
 
 /**
  * v2/Nav · floating navy bar: Home · Turn on (shield ✓, or shield ✕ when covered) · History.
@@ -17,7 +17,7 @@ function BottomNav({
   covered: coveredProp,
   homeHref,
   actionHref: actionProp,
-  historyHref = "/s/10-1",
+  historyHref,
   className,
 }: {
   tab?: "home" | "history" | "none"
@@ -28,6 +28,8 @@ function BottomNav({
   className?: string
 }) {
   const home = useHomeId()
+  const store = useStore()
+  const historyLink = historyHref ?? `/s/${historyId(store)}`
   // Without an explicit state, follow the session: covered during an active session.
   const covered = coveredProp ?? home === "04-3"
   const actionHref = actionProp ?? (covered ? "/s/08-1" : "/s/05-1")
@@ -59,7 +61,7 @@ function BottomNav({
           <Icon name="shield" box={40} />
         </Link>
       )}
-      <Link href={historyHref} aria-label="History" title="History" aria-current={tab === "history" ? "page" : undefined} className={side(tab === "history")}>
+      <Link href={historyLink} aria-label="History" title="History" aria-current={tab === "history" ? "page" : undefined} className={side(tab === "history")}>
         <Icon name="history" />
       </Link>
     </nav>

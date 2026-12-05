@@ -1,8 +1,8 @@
 import Link from "next/link"
-import { MaskIcon, RoundButton, TextField } from "@/components/pulse"
+import { MaskIcon, RoundButton, TextField, ScreenTitle } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { href } from "../types"
-import { TwoTone } from "../f11/_parts"
+
 
 const FAQ = [
   "How does per-minute cover work?",
@@ -20,7 +20,7 @@ export default function HelpCentre() {
       contentClassName="gap-3"
       footer={<p className="text-center text-[12px] leading-[1.32] font-medium text-text-secondary">In an emergency, call 112.</p>}
     >
-      <TwoTone muted="help?">How can we</TwoTone>
+      <ScreenTitle>How can we help?</ScreenTitle>
       <TextField label="Search" placeholder="e.g. invoice, cover, cancel" type="search" />
       <div className="flex gap-2">
         <Link

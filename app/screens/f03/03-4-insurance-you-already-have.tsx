@@ -6,7 +6,6 @@ import { CheckRow, CtaButton, InfoCard, RoundButton, ScreenTitle } from "@/compo
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { setOnboarding, useHomeId, useStore, withStoreSeed } from "@/lib/session-store"
 import { href } from "../types"
-import { OnboardingSkip } from "./_parts"
 
 const OPTIONS = ["Health insurance", "Personal accident or life", "Bank or card insurance", "None / not sure"]
 
@@ -20,7 +19,10 @@ function InsuranceYouAlreadyHaveForm() {
   const home = useHomeId()
   const { onboarding } = useStore()
   const [picked, setPicked] = React.useState<string[]>(onboarding.existingInsurance)
-  const toggle = (o: string, v: boolean) => setPicked((p) => (v ? [...p.filter((x) => x !== o), o] : p.filter((x) => x !== o)))
+  const NONE = "None / not sure"
+  // "None / not sure" excludes the others, and picking another clears it.
+  const toggle = (o: string, v: boolean) =>
+    setPicked((p) => (!v ? p.filter((x) => x !== o) : o === NONE ? [NONE] : [...p.filter((x) => x !== o && x !== NONE), o]))
   return (
     <PhoneScreen
       title="Your insurance"
@@ -30,6 +32,7 @@ function InsuranceYouAlreadyHaveForm() {
       footer={
         <>
           <CtaButton
+            disabled={picked.length === 0}
             onClick={() => {
               setOnboarding({ existingInsurance: picked })
               router.push(href(home))
@@ -38,11 +41,10 @@ function InsuranceYouAlreadyHaveForm() {
           >
             Save
           </CtaButton>
-          <OnboardingSkip />
         </>
       }
     >
-      <ScreenTitle muted="have insurance?">Do you already</ScreenTitle>
+      <ScreenTitle>Do you already have insurance?</ScreenTitle>
       {OPTIONS.map((o) => (
         <CheckRow key={o} label={o} checked={picked.includes(o)} onCheckedChange={(v) => toggle(o, v)} />
       ))}

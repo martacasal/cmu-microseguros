@@ -1,15 +1,16 @@
 "use client"
 
-import { CtaButton, InfoCard, MaskIcon, RoundButton, ScreenTitle, TextButton } from "@/components/pulse"
+import { CtaButton, InfoCard, MaskIcon, RoundButton, ScreenTitle } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { duration, eur, gearFor } from "@/lib/price"
-import { activityLabel, hhmm, useSessionView } from "@/lib/session-store"
+import { activityLabel, hhmm, profileComplete, useSessionView } from "@/lib/session-store"
 import { href } from "../types"
-import { hrefFrom } from "@/lib/use-from"
 
 /** 07.3 Cover on · Figma 254:3005 — the session just paid for, from the store. */
 export default function CoverOn() {
-  const { session } = useSessionView()
+  const { session, state } = useSessionView()
+  // The profile set-up is part of the experience: until it's done, it is the only way on.
+  const setupDone = profileComplete(state.onboarding)
   const start = session.startTime
   const end = session.endTime
   const rows: [string, string][] = [
@@ -18,22 +19,25 @@ export default function CoverOn() {
     ["Duration", duration(session.durationMin)],
     ...(gearFor(session.activity) ? ([["Gear", session.gear ? "Covered" : "Not covered"]] as [string, string][]) : []),
     ["Started", start ? hhmm(start) : "—"],
-    ["Paid", `${eur(session.price)} · ${session.paymentMethod}`],
+    ["Paid", `${eur(Math.round((session.price - session.creditUsed) * 100) / 100)} · ${session.paymentMethod}`],
+    ...(session.creditUsed > 0 ? ([["Credit used", eur(session.creditUsed)]] as [string, string][]) : []),
   ]
   return (
     <PhoneScreen
       tone="inverse"
-      left={<RoundButton variant="inverse" icon="close" href={href("04-3")} aria-label="Close" />}
+      pinFooter
+      left={setupDone ? <RoundButton variant="inverse" icon="close" href={href("04-3")} aria-label="Close" /> : <span />}
       right={<RoundButton variant="inverse" icon="help" href={href("13-2")} aria-label="Help" />}
       footer={
-        <>
+        setupDone ? (
           <CtaButton variant="inverse" href={href("08-1")}>
             View session
           </CtaButton>
-          <TextButton href={hrefFrom("03-3", "07-3")} className="text-text-inverse hover:bg-surface-inverse-raised">
-            Add emergency contact
-          </TextButton>
-        </>
+        ) : (
+          <CtaButton variant="inverse" href={href("03-1")}>
+            Set up your profile
+          </CtaButton>
+        )
       }
     >
       <span className="flex size-24 items-center justify-center rounded-full bg-surface-info text-surface-brand">
@@ -50,14 +54,15 @@ export default function CoverOn() {
           </div>
         ))}
       </div>
-      <InfoCard
-        variant="info"
-        overline="Optional"
-        title="Set up your profile (2 min)"
-        titleSize={17}
-        description="Usual place, reminders, emergency contact and the insurance you already have."
-        href={href("03-1")}
-      />
+      {!setupDone && (
+        <InfoCard
+          variant="info"
+          overline="Next · 2 min"
+          title="Set up your profile"
+          titleSize={17}
+          description="Who we call in an SOS, where you usually train, reminders and the insurance you already have. We need it to help you fast if something happens."
+        />
+      )}
       <p className="text-[12px] leading-[1.32] font-medium text-text-inverse-muted">
         We&apos;ll remind you 15 min before the end. It switches off by itself.
       </p>

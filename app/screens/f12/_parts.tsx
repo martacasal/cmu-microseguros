@@ -1,6 +1,6 @@
 import * as React from "react"
 import { cn } from "cn"
-import { CtaButton, MaskIcon, RoundButton, SecondaryButton, TextButton } from "@/components/pulse"
+import { CtaButton, MaskIcon, RoundButton, ScreenTitle, SecondaryButton, TextButton } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { href } from "../types"
 
@@ -21,13 +21,15 @@ export function StateMark({ icon, tone }: { icon: string; tone: ExceptionTone })
   )
 }
 
-/** Two-tone 32px title (título). */
+/**
+ * 32px state title: one sentence, one colour ("We can't cover you yet"), same type as every other
+ * screen title. `muted` is the end of the sentence, kept as a prop so the screens read as before.
+ */
 export function StateTitle({ children, muted, size = 32 }: { children: React.ReactNode; muted: React.ReactNode; size?: number }) {
   return (
-    <h1 className="leading-[1.04] font-bold" style={{ fontSize: size, letterSpacing: `${-size * 0.03}px` }}>
-      <span className="block text-text-primary">{children}</span>
-      <span className="block text-text-secondary">{muted}</span>
-    </h1>
+    <ScreenTitle size={size}>
+      {children} {muted}
+    </ScreenTitle>
   )
 }
 

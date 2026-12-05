@@ -13,13 +13,13 @@ export default function Watch() {
       <div aria-hidden className="h-[30px] shrink-0" />
       <div className="flex flex-col gap-1.5 rounded-[28px] bg-surface-brand p-[18px] text-text-inverse">
         <p className="text-[11px] leading-[1.32] font-semibold tracking-[0.06em] text-text-inverse-muted">PULSE · WATCH</p>
-        <p className="text-[72px] leading-[1.04] font-bold tracking-[-0.03em] text-indigo-500 tabular-nums">{n.time}</p>
+        <p className="text-[72px] leading-[1.04] font-bold tracking-[-0.03em] text-text-inverse tabular-nums">{n.time}</p>
         <p className="text-[14px] leading-[1.32] font-medium text-text-inverse-muted">Covered until {n.end} · hold for SOS</p>
       </div>
       <div className="flex flex-col gap-1.5 rounded-[28px] bg-surface-warning p-[18px] leading-[1.32]">
-        <p className="text-[11px] font-semibold tracking-[0.06em] text-text-secondary">FALL DETECTED?</p>
+        <p className="text-[11px] font-semibold tracking-[0.06em] text-gray-700">FALL DETECTED?</p>
         <p className="text-[20px] font-semibold">Are you OK?</p>
-        <p className="text-[14px] font-medium text-text-secondary">We&apos;ll alert your contact in 30 s if you don&apos;t answer.</p>
+        <p className="text-[14px] font-medium text-gray-700">We&apos;ll alert your contact in 30 s if you don&apos;t answer.</p>
       </div>
       <div className="flex gap-2">
         <Link

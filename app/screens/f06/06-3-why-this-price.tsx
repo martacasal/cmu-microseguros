@@ -23,7 +23,7 @@ export default function WhyThisPrice() {
       title="Why this price"
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
     >
-      <ScreenTitle muted="this price?">Why</ScreenTitle>
+      <ScreenTitle>Why this price?</ScreenTitle>
       <p className="text-[15px] leading-[1.32] text-text-secondary">
         {activityLabel(session)} · {duration(session.durationMin)} · {RISK_LABEL[q.risk].toLowerCase()}
       </p>

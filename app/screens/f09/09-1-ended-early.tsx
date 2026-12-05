@@ -22,7 +22,7 @@ export default function EndedEarly() {
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
       footer={
         <>
-          <CtaButton variant="end" href={href("04-1")} onClick={() => clearSession()} className="justify-center text-center">
+          <CtaButton variant="end" href={href("04-2")} onClick={() => clearSession()} className="justify-center text-center">
             Done
           </CtaButton>
           <TextButton href={href("11-5")}>I had a problem</TextButton>
@@ -32,9 +32,7 @@ export default function EndedEarly() {
       <div className="flex size-24 items-center justify-center rounded-full bg-surface-brand text-text-inverse">
         <Icon name="check" box={44} />
       </div>
-      <ScreenTitle size={44} muted="covered!">
-        Workout
-      </ScreenTitle>
+      <ScreenTitle size={44}>Workout covered!</ScreenTitle>
       <p className="text-[15px] leading-[1.32] text-text-secondary">
         {activityLabel(session)} · {session.place} · paid {eur(session.price)}
       </p>

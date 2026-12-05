@@ -31,9 +31,7 @@ export default function AddGear() {
         </CtaButton>
       }
     >
-      <ScreenTitle size={32} muted="gear" inline>
-        New
-      </ScreenTitle>
+      <ScreenTitle>New gear</ScreenTitle>
       <div className="flex flex-wrap gap-1.5">
         {TYPES.map((t) => {
           const selected = type === t

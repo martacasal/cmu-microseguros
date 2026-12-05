@@ -1,12 +1,12 @@
 "use client"
 
 import * as React from "react"
-import { CtaButton, RoundButton, SecondaryButton, TextButton } from "@/components/pulse"
+import { CtaButton, RoundButton, SecondaryButton, TextButton, ScreenTitle } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { useHomeId } from "@/lib/session-store"
 import { href } from "../types"
 import { TimerRing, useSessionNumbers } from "../f08/_parts"
-import { TwoTone } from "./_parts"
+
 
 /** Fictional PULSE 24h assistance line (format +351 2XX XXX XXX). */
 const LINE_24H = { label: "+351 220 247 247", tel: "+351220247247" }
@@ -44,9 +44,7 @@ export default function GetHelp() {
         <div role="dialog" aria-label="Get help" className={SHEET}>
           <span className="h-[5px] w-10 rounded-[3px] bg-border-subtle" />
           <div className="w-full">
-            <TwoTone size={32} muted="help">
-              Get
-            </TwoTone>
+            <ScreenTitle size={32}>Get help</ScreenTitle>
           </div>
           <p className="w-full text-[15px] leading-[1.32] text-text-secondary">
             {n.active ? "Your cover stays on." : "112 works whether you're covered or not."}
@@ -69,9 +67,7 @@ export default function GetHelp() {
         <div role="alertdialog" aria-label="Call 112 now?" className={SHEET}>
           <span className="h-[5px] w-10 rounded-[3px] bg-border-subtle" />
           <div className="w-full">
-            <TwoTone size={32} muted="now?">
-              Call 112
-            </TwoTone>
+            <ScreenTitle size={32}>Call 112 now?</ScreenTitle>
           </div>
           <p className="w-full text-[15px] leading-[1.32] text-text-secondary">
             You&apos;ll be connected to the European emergency number. Say where you are and what happened.

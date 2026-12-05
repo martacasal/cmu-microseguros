@@ -10,7 +10,7 @@ export default function EmptyHistory() {
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
       nav={<BottomNav tab="history" />}
     >
-      <ScreenTitle muted="sessions yet">Not covered</ScreenTitle>
+      <ScreenTitle>No sessions yet</ScreenTitle>
       <div className="flex h-[220px] shrink-0 items-center justify-center rounded-[28px] bg-surface-muted">
         <span className="rounded-2xl bg-surface-card px-3.5 py-2 text-[12px] leading-[1.32] font-medium text-text-secondary">
           illustration · empty history

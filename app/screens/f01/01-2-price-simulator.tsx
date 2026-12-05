@@ -16,7 +16,9 @@ import {
   type ActivityId,
 } from "@/lib/price"
 import { activityLabel, hhmm, sessionPrice, setSession, useClock, useStore } from "@/lib/session-store"
-import { OtherActivityFields, otherReady } from "../f05/_other"
+import { useRouter } from "next/navigation"
+import { hrefFrom } from "@/lib/use-from"
+import { otherReady } from "../f05/_other"
 import { href } from "../types"
 
 const TILES: ActivityId[] = [...ACTIVITIES, "other"]
@@ -31,6 +33,7 @@ const TILE_LABEL: Record<ActivityId, string> = {
 
 /** 01.2 Price simulator · Figma 254:2175 — writes the plan (activity, duration) to the session store. */
 export default function PriceSimulator() {
+  const router = useRouter()
   const { session } = useStore()
   const now = useClock()
   const { activity, durationMin: minutes } = session
@@ -46,7 +49,7 @@ export default function PriceSimulator() {
     q.breakdown.some((r) => r.key === "minimum")
       ? `${riskText} · includes the ${eur(2.5)} minimum.`
       : q.billedMinutes > minutes
-        ? `${riskText} · billed for at least ${MIN_MINUTES / 60} h.`
+        ? `${riskText} · billed for at least ${duration(MIN_MINUTES)}.`
         : `${riskText} · billed by the minute; unused minutes stay as credit.`
 
   return (
@@ -64,7 +67,7 @@ export default function PriceSimulator() {
         </CtaButton>
       }
     >
-      <ScreenTitle muted="your workout cost?">How much does</ScreenTitle>
+      <ScreenTitle>How much does your workout cost?</ScreenTitle>
 
       <div className="grid grid-cols-3 gap-1.5">
         {TILES.map((a) => (
@@ -72,29 +75,24 @@ export default function PriceSimulator() {
             key={a}
             sport={a as SportName}
             selected={activity === a}
-            onClick={() => setSession({ activity: a, gear: false })}
+            onClick={() =>
+              // "+ Other" opens the activity search (05.2), which comes back here with the choice
+              a === "other" ? router.push(hrefFrom("05-2", "01-2")) : setSession({ activity: a, gear: false })
+            }
             className="h-[84px] rounded-[24px] px-3.5 py-3"
           >
-            {TILE_LABEL[a]}
+            {a === "other" && isOther && session.otherName ? session.otherName : TILE_LABEL[a]}
           </ActivityTile>
         ))}
       </div>
 
-      {isOther && (
-        <OtherActivityFields
-          name={session.otherName}
-          risk={session.otherRisk}
-          onName={(otherName) => setSession({ otherName, otherRisk: null })}
-          onRisk={(otherRisk) => setSession({ otherRisk })}
-        />
-      )}
 
       <div className="flex flex-col gap-3.5 rounded-[28px] bg-surface-card px-5 py-[18px]">
         <div className="flex items-center gap-2">
           <div className="flex flex-1 flex-col gap-0.5">
             <p className="text-[44px] leading-[1.04] font-bold tracking-[-0.03em]">{duration(minutes)}</p>
             <p className="text-[13px] leading-[1.32] font-medium text-text-secondary" suppressHydrationWarning>
-              until {hhmm(now + minutes * 60000)} · {SLOT_MINUTES}-min slots · max. {MAX_MINUTES / 60} h
+              until {hhmm(now + minutes * 60000)} · {SLOT_MINUTES}-min slots · max. {duration(MAX_MINUTES)}
             </p>
           </div>
           <RoundButton

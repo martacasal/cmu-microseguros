@@ -39,9 +39,9 @@ export default function Welcome() {
     >
       <div className="flex flex-col items-start gap-4">
         <PulseLogo className="h-16 text-text-inverse" />
-        <ScreenTitle size={52} tone="inverse" muted="when you train.">
-          Insurance only
-        </ScreenTitle>
+        <ScreenTitle size={52} tone="inverse">
+            Insurance only when you train.
+          </ScreenTitle>
         <span className="w-fit rounded-2xl bg-yellow-400 px-3 py-[7px] text-[12px] font-semibold text-text-primary">
           COVER ON DEMAND
         </span>

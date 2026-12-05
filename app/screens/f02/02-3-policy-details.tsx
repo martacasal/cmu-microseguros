@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation"
 import { CtaButton, RoundButton, ScreenTitle, TextField } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { setUser, useStore, withStoreSeed } from "@/lib/session-store"
-import { dobError, maskDob, maskPhone, nameError, phoneError } from "@/lib/validate"
+import { NOT_ELIGIBLE, dobError, maskDob, maskPhone, nameError, phoneError } from "@/lib/validate"
 import { href } from "../types"
 
 /**
@@ -22,7 +22,9 @@ function PolicyDetailsForm() {
   const [today] = React.useState(() => new Date())
 
   const errors = { name: nameError(name), dob: dobError(dob, today), phone: phoneError(phone) }
-  const valid = !errors.name && !errors.dob && !errors.phone
+  // Outside 18–50 is a real answer, not a typo: let them continue and show 12.1 Age not eligible.
+  const under18 = errors.dob != null && NOT_ELIGIBLE.includes(errors.dob)
+  const valid = !errors.name && !errors.phone && (!errors.dob || under18)
   const show = (k: keyof typeof errors) => (touched[k] ? errors[k] : undefined)
   const touch = (k: string) => setTouched((t) => ({ ...t, [k]: true }))
 
@@ -37,7 +39,7 @@ function PolicyDetailsForm() {
           disabled={!valid}
           onClick={() => {
             setUser({ name: name.trim(), dob, phone })
-            router.push(href("02-4"))
+            router.push(href(under18 ? "12-1" : "02-4"))
           }}
           className="text-center"
         >
@@ -45,7 +47,7 @@ function PolicyDetailsForm() {
         </CtaButton>
       }
     >
-      <ScreenTitle muted="details">Policy</ScreenTitle>
+      <ScreenTitle>Policy details</ScreenTitle>
       <TextField
         label="Full name"
         autoComplete="name"

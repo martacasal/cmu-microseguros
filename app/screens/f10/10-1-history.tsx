@@ -22,8 +22,8 @@ export default function History() {
       nav={<BottomNav tab="history" />}
       contentClassName="gap-3"
     >
-      <ScreenTitle size={32} muted="covered this month">
-        3 h 40
+      <ScreenTitle size={32} muted="this month">
+        3h40 covered
       </ScreenTitle>
       <div className="flex h-[90px] shrink-0 items-end justify-between" aria-label="Hours covered per month">
         {BARS.map((h, i) => (
@@ -55,8 +55,8 @@ export default function History() {
         )}
         {showSessions && (
           <>
-            <ListItem icon="ball" title="Football · Parque da Cidade" sub={`Today · 48 min · ${eur(calculatePrice({ activity: "football", durationMin: 48, gear: true, startHour: 18 }).total)}`} href={href("10-3")} />
-            <ListItem icon="wave" title="Surf · Ericeira" sub={`2 Nov · 1 h · ${eur(calculatePrice({ activity: "surfing", durationMin: 60, gear: false, startHour: 10 }).total)}`} href={href("10-3")} last />
+            <ListItem icon="ball" title="Football · Parque da Cidade" sub={`Today · 0h48 · ${eur(calculatePrice({ activity: "football", durationMin: 48, gear: true, startHour: 18 }).total)}`} href={href("10-3")} />
+            <ListItem icon="wave" title="Surf · Ericeira" sub={`2 Nov · 1h00 · ${eur(calculatePrice({ activity: "surfing", durationMin: 60, gear: false, startHour: 10 }).total)}`} href={href("10-3")} last />
           </>
         )}
       </List>

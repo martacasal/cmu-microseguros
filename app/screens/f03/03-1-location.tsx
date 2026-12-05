@@ -7,10 +7,10 @@ import { PhoneScreen } from "@/components/screen/phone-screen"
 import { setOnboarding, setSession, useStore } from "@/lib/session-store"
 import { TrailBackButton } from "../trail"
 import { href } from "../types"
-import { ImagePlaceholder, OnboardingSkip } from "./_parts"
+import { ImagePlaceholder } from "./_parts"
 import { PlacesSheet } from "./places-sheet"
 
-/** 03.1 Location · Figma 254:2359 — first step of the optional profile set-up. */
+/** 03.1 Location · Figma 254:2359 — first step of the profile set-up (required after the first purchase). */
 export default function Location() {
   const router = useRouter()
   const { session } = useStore()
@@ -26,12 +26,11 @@ export default function Location() {
             Allow location
           </CtaButton>
           <SecondaryButton onClick={() => setChoosing(true)}>Choose place manually</SecondaryButton>
-          <OnboardingSkip next="03-2" />
         </>
       }
     >
       <ImagePlaceholder label="map · nearby spots" />
-      <ScreenTitle muted="usually train?">Where do you</ScreenTitle>
+      <ScreenTitle>Where do you usually train?</ScreenTitle>
       <p className="text-[15px] leading-[1.32] text-text-secondary">
         We use your location to confirm where you train. Only while you&apos;re covered.
       </p>

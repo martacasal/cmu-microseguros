@@ -30,6 +30,21 @@ export type Session = {
   /** fictional-clock ms when it ended (early or automatically) */
   endedAt: number | null
   paymentMethod: string
+  /** credit from earlier sessions used to pay for this one */
+  creditUsed: number
+  /** already added to history (early end records at once; an automatic end on Done) */
+  recorded: boolean
+}
+
+/** A finished session, for History and the returning home (04.2). */
+export type PastSession = {
+  activity: string
+  place: string
+  durationMin: number
+  usedMin: number
+  /** what the minutes used cost */
+  charged: number
+  endedAt: number
 }
 export type Onboarding = {
   location: "allowed" | "manual" | null
@@ -43,6 +58,9 @@ export type State = {
   user: User
   session: Session
   onboarding: Onboarding
+  /** credit balance in euros: unused minutes stay as credit, with no expiry */
+  credit: number
+  history: PastSession[]
 }
 
 /** Fictional clock: 18:00 on the day the tab opened the app. */
@@ -61,13 +79,17 @@ const DEFAULT_SESSION: Session = {
   status: "none",
   endedAt: null,
   paymentMethod: "MB WAY",
+  creditUsed: 0,
+  recorded: false,
 }
 
 const defaults = (anchor: number): State => ({
   clockAnchor: anchor,
-  // "Rafa" is only a pre-filled starting value; screens always show what is in the store.
-  user: { name: "Rafa Costa", email: "", dob: "", phone: "" },
+  // Starts blank: the participant types their own name at sign-up (02.3).
+  user: { name: "", email: "", dob: "", phone: "" },
   session: DEFAULT_SESSION,
+  credit: 0,
+  history: [],
   onboarding: { location: null, reminders: null, emergencyContact: null, existingInsurance: [] },
 })
 
@@ -259,8 +281,12 @@ export function useSessionView() {
 /** Where "Home" goes: the covered home during a session, the plain home otherwise. */
 export function homeId(s: State, now: number) {
   const active = s.session.status === "active" && (s.session.endTime == null || now < s.session.endTime)
-  return active ? "04-3" : "04-1"
+  if (active) return "04-3"
+  return s.history.length > 0 ? "04-2" : "04-1"
 }
+
+/** History: the list once there is a finished session, the empty state before (10.2). */
+export const historyId = (s: State) => (s.history.length > 0 ? "10-1" : "10-2")
 export function useHomeId() {
   const s = useStore()
   const now = useClock()
@@ -289,8 +315,11 @@ export function startSession(paymentMethod?: string) {
   set((s) => {
     const now = clockBase(s.clockAnchor) + (Date.now() - s.clockAnchor)
     const price = sessionPrice({ ...s.session, startTime: now }, now).total
+    // Credit from earlier sessions pays first.
+    const creditUsed = Math.min(s.credit, price)
     return {
       ...s,
+      credit: Math.round((s.credit - creditUsed) * 100) / 100,
       session: {
         ...s.session,
         status: "active",
@@ -299,6 +328,8 @@ export function startSession(paymentMethod?: string) {
         price,
         endedAt: null,
         paymentMethod: paymentMethod ?? s.session.paymentMethod,
+        creditUsed,
+        recorded: false,
       },
     }
   })
@@ -321,13 +352,44 @@ export function endSession() {
     if (s.session.status !== "active") return s
     const now = clockBase(s.clockAnchor) + (Date.now() - s.clockAnchor)
     const endedAt = s.session.endTime != null ? Math.min(now, s.session.endTime) : now
-    return { ...s, session: { ...s.session, status: "ended", endedAt } }
+    const sess = { ...s.session, status: "ended" as const, endedAt }
+    const usedMin = sess.startTime != null ? Math.min(sess.durationMin, (endedAt - sess.startTime) / 60000) : 0
+    const charged = usedPrice(sess, usedMin).total
+    const back = Math.max(0, Math.round((sess.price - charged) * 100) / 100)
+    return {
+      ...s,
+      credit: Math.round((s.credit + back) * 100) / 100,
+      history: [...s.history, pastOf(sess, usedMin, charged, endedAt)],
+      session: { ...sess, recorded: true },
+    }
   })
 }
 
 /** Close a finished session (receipt "Done"): back to no session, keeping the last plan. */
 export function clearSession() {
-  set((s) => ({ ...s, session: { ...s.session, status: "none", startTime: null, endTime: null, endedAt: null, price: 0 } }))
+  set((s) => {
+    const sess = s.session
+    // An automatic end (it reached endTime) is recorded here, with the full duration used.
+    const history =
+      !sess.recorded && sess.startTime != null && sess.endTime != null
+        ? [...s.history, pastOf(sess, sess.durationMin, sess.price, sess.endTime)]
+        : s.history
+    return {
+      ...s,
+      history,
+      session: { ...sess, status: "none", startTime: null, endTime: null, endedAt: null, price: 0, creditUsed: 0, recorded: false },
+    }
+  })
+}
+
+function pastOf(sess: Session, usedMin: number, charged: number, endedAt: number): PastSession {
+  return { activity: activityLabel(sess), place: sess.place, durationMin: sess.durationMin, usedMin, charged, endedAt }
+}
+
+/** What the person pays now for a total: credit first, the rest by the payment method. */
+export function payWithCredit(total: number, credit: number) {
+  const applied = Math.min(credit, total)
+  return { applied: Math.round(applied * 100) / 100, toPay: Math.round((total - applied) * 100) / 100 }
 }
 
 /** Extension price: new total minus what was paid. */
@@ -362,3 +424,7 @@ export function withStoreSeed<P extends object>(Inner: React.ComponentType<P>) {
   Seeded.displayName = `withStoreSeed(${Inner.displayName ?? Inner.name})`
   return Seeded
 }
+
+/** The profile set-up (03.1–03.4) is done: place, reminders answered, emergency contact, insurance. */
+export const profileComplete = (o: Onboarding) =>
+  o.location != null && o.reminders != null && o.emergencyContact != null && o.existingInsurance.length > 0

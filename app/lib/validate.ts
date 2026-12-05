@@ -11,6 +11,14 @@ export function maskDob(v: string) {
   return [d.slice(0, 2), d.slice(2, 4), d.slice(4, 8)].filter(Boolean).join("/")
 }
 
+/** Cover is for people aged 18 to 50 (12.1 Age not eligible explains it). */
+export const MIN_AGE = 18
+export const MAX_AGE = 50
+export const UNDER_18 = "You need to be 18 or older to be covered."
+export const OVER_MAX = `For now, cover is for people up to ${MAX_AGE}.`
+/** Messages that mean "not eligible" rather than a typing mistake. */
+export const NOT_ELIGIBLE = [UNDER_18, OVER_MAX]
+
 /** Real calendar date, not in the future, and at least 18 years old (`today` is passed in for purity). */
 export function dobError(v: string, today: Date) {
   const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v)
@@ -21,7 +29,8 @@ export function dobError(v: string, today: Date) {
   if (d > today || year < 1900) return "Check the year."
   const age =
     today.getFullYear() - year - (today.getMonth() < month - 1 || (today.getMonth() === month - 1 && today.getDate() < day) ? 1 : 0)
-  if (age < 18) return "You need to be 18 or older to be covered."
+  if (age < MIN_AGE) return UNDER_18
+  if (age > MAX_AGE) return OVER_MAX
   return undefined
 }
 

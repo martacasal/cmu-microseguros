@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation"
 import { eur } from "@/lib/price"
 import { hhmm, mmss, usedPrice, useSessionView } from "@/lib/session-store"
 import { cn } from "cn"
-import { RoundButton } from "@/components/pulse"
+import { PulseLogo, RoundButton } from "@/components/pulse"
 import { href } from "../types"
 
 /** "estado · protegido" pill: periwinkle surface + covered dot. */
@@ -18,12 +18,13 @@ export function CoveredPill({ className }: { className?: string }) {
   )
 }
 
-/** Top row of an active session: covered pill (Figma y=56) + SOS (y=46, 56px). Sits right under the status bar. */
+/** Top row of an active session: covered pill, PULSE wordmark and SOS, all centred on one line. */
 export function SessionTopBar() {
   return (
-    <div className="-mt-1.5 flex h-14 shrink-0 items-center justify-between">
-      <CoveredPill />
-      <RoundButton variant="sos" href={href("11-1")} aria-label="SOS">
+    <div className="mt-3 grid h-14 shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-3 md:mt-8">
+      <CoveredPill className="justify-self-start" />
+      <PulseLogo className="h-3.5 text-indigo-500" />
+      <RoundButton variant="sos" href={href("11-1")} aria-label="SOS" className="justify-self-end">
         SOS
       </RoundButton>
     </div>

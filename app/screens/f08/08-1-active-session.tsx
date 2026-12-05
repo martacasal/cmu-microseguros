@@ -12,7 +12,7 @@ export default function ActiveSession() {
   const n = useSessionNumbers()
   useAutoEndRedirect()
   return (
-    <PhoneScreen header={false} contentClassName="pt-0">
+    <PhoneScreen header={false} logo={false} contentClassName="pt-0">
       <SessionTopBar />
       <div className="flex flex-col gap-3">
         <TimerRing size={260} stroke={20} progress={n.progress} time={n.time} caption={`left · ends at ${n.end}`} timeSize={60} />

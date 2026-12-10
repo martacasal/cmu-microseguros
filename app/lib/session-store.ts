@@ -8,7 +8,7 @@
  * screen agrees ("until 20:00", "52:14 left") and the dark-hours factor is the same on every screen.
  */
 import * as React from "react"
-import { calculatePrice, clampDuration, type ActivityId, type Price, type RiskLevel } from "./price"
+import { calculatePrice, clampDuration, type ActivityId, type Price, type RiskLevel, type ZoneId } from "./price"
 
 export type User = { name: string; email: string; dob: string; phone: string }
 export type SessionStatus = "none" | "quoted" | "active" | "ended"
@@ -21,6 +21,9 @@ export type Session = {
   durationMin: number
   gear: boolean
   place: string
+  /** pricing zone and position from geolocation (urban when unknown) */
+  zone: ZoneId
+  coords: { lat: number; lng: number } | null
   /** fictional-clock ms, set when paid */
   startTime: number | null
   endTime: number | null
@@ -73,6 +76,8 @@ const DEFAULT_SESSION: Session = {
   durationMin: 90,
   gear: true,
   place: "Parque da Cidade",
+  zone: "urban",
+  coords: null,
   startTime: null,
   endTime: null,
   price: 0,
@@ -237,6 +242,7 @@ export function sessionPrice(s: Session, now: number): Price {
     gear: s.gear,
     startHour: startHourOf(s, now),
     otherRisk: s.otherRisk,
+    zone: s.zone,
   })
 }
 
@@ -248,6 +254,7 @@ export function usedPrice(s: Session, usedMin: number): Price {
     gear: s.gear,
     startHour: startHourOf(s, s.startTime ?? 0),
     otherRisk: s.otherRisk,
+    zone: s.zone,
   })
   return { ...p, total: Math.min(p.total, s.price || p.total) }
 }

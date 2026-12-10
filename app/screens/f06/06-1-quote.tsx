@@ -1,17 +1,25 @@
 "use client"
 
+import * as React from "react"
 import { CtaButton, RoundButton } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { COVER_LIMITS, duration, eur, eur0, gearCoveredValue, gearFor, gearName } from "@/lib/price"
 import { activityLabel, hhmm, sessionPrice, setSession, useClock, useStore, payWithCredit } from "@/lib/session-store"
+import { useZone } from "@/lib/use-zone"
+import { ZONE } from "@/lib/price"
 import { TrailBackButton } from "../trail"
 import { href } from "../types"
-import { CoverList, PriceBars } from "./_parts"
+import { CoverList, LocationCard, PriceBars } from "./_parts"
 
 /** 06.1 Quote · Figma 254:2803 — everything comes from the session store and lib/price. */
 export default function Quote() {
   const { session, credit } = useStore()
   const now = useClock()
+  const loc = useZone()
+  React.useEffect(() => {
+    if (loc.status === "locating") return
+    if (session.zone !== loc.zone || session.coords?.lat !== loc.coords?.lat) setSession({ zone: loc.zone, coords: loc.coords ?? null })
+  }, [loc.status, loc.zone, loc.coords, session.zone, session.coords])
   const q = sessionPrice(session, now)
   const pay = payWithCredit(q.total, credit)
   const start = session.startTime ?? now
@@ -53,6 +61,15 @@ export default function Quote() {
             : "The most you pay. Unused minutes stay as credit."}
         </p>
       </div>
+      <LocationCard
+        lat={session.coords?.lat ?? 38.7251}
+        lng={session.coords?.lng ?? -9.1498}
+        note={
+          session.coords
+            ? `${ZONE[session.zone].label}${session.zone === "urban" ? "" : ` · ×${ZONE[session.zone].factor}`}. Your position sets the price.`
+            : "Location unavailable, so we use the urban rate."
+        }
+      />
       <CoverList
         href={href("06-2")}
         covered={[
@@ -69,7 +86,7 @@ export default function Quote() {
         title="Why this price"
         href={href("06-3")}
         rows={q.breakdown
-          .filter((r) => r.key !== "gear" || gearId)
+          .filter((r) => (r.key !== "gear" || gearId) && (r.key !== "zone" || r.amount > 0))
           .map((r) => ({ label: r.label, fill: r.amount ? Math.max(share(r.amount), 0.04) : 0, value: eur(r.amount) }))}
       />
     </PhoneScreen>

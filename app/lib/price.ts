@@ -11,15 +11,17 @@ import {
   RISK_LEVEL_FACTOR,
   SLOT_MINUTES,
   SPORT,
+  ZONE,
   gearFee,
   hourFactor,
   pricePerMinute,
   type GearId,
   type RiskLevel,
+  type ZoneId,
 } from "./pricing"
 
-export type { RiskLevel }
-export { SLOT_MINUTES, MAX_MINUTES, MIN_MINUTES, MIN_SESSION_PRICE, RISK_LEVEL_FACTOR }
+export type { RiskLevel, ZoneId }
+export { SLOT_MINUTES, MAX_MINUTES, MIN_MINUTES, MIN_SESSION_PRICE, RISK_LEVEL_FACTOR, ZONE }
 
 /** Activities offered in the app. "other" is named by the person, who also picks its risk. */
 export const ACTIVITIES = ["running", "football", "cycling", "surfing", "hiking"] as const
@@ -51,7 +53,7 @@ export const clampDuration = (min: number) =>
 /** Start hours 18:00–22:00 and 6:00–8:00 are dusk/dawn (×1.25); 22:00–6:00 is night (×1.5). */
 export const isDark = (startHour: number) => hourFactor(startHour) > 1
 
-export type BreakdownRow = { key: "time" | "risk" | "dark" | "gear" | "minimum"; label: string; amount: number }
+export type BreakdownRow = { key: "time" | "risk" | "dark" | "zone" | "gear" | "minimum"; label: string; amount: number }
 export type Price = { total: number; breakdown: BreakdownRow[]; billedMinutes: number; risk: RiskLevel }
 
 const cents = (n: number) => Math.round(n * 100) / 100
@@ -62,6 +64,7 @@ export function calculatePrice({
   gear,
   startHour,
   otherRisk,
+  zone = "urban",
 }: {
   activity: ActivityId
   /** minutes covered (or used, for the receipt) */
@@ -70,20 +73,24 @@ export function calculatePrice({
   /** local start hour, for dark hours */
   startHour: number
   otherRisk?: RiskLevel | null
+  /** pricing zone from geolocation (urban ×1, park ×1.1, remote ×1.3) */
+  zone?: ZoneId
 }): Price {
   const risk = riskOf(activity, otherRisk)
   const billedMinutes = Math.max(Math.ceil(durationMin), MIN_MINUTES)
   const time = cents(pricePerMinute() * billedMinutes)
   const riskAmount = cents(time * (RISK_LEVEL_FACTOR[risk] - 1))
   const dark = cents((time + riskAmount) * (hourFactor(startHour) - 1))
+  const zoneAmount = cents((time + riskAmount + dark) * (ZONE[zone].factor - 1))
   const gearId = gear ? gearFor(activity) : null
   const gearAmount = gearId ? cents(gearFee(gearId)) : 0
-  const subtotal = cents(time + riskAmount + dark + gearAmount)
+  const subtotal = cents(time + riskAmount + dark + zoneAmount + gearAmount)
   const minimum = subtotal < MIN_SESSION_PRICE ? cents(MIN_SESSION_PRICE - subtotal) : 0
   const breakdown: BreakdownRow[] = [
     { key: "time", label: "Time", amount: time },
     { key: "risk", label: "Activity risk", amount: riskAmount },
     { key: "dark", label: "Dark hours", amount: dark },
+    { key: "zone", label: ZONE[zone].label, amount: zoneAmount },
     { key: "gear", label: "Gear", amount: gearAmount },
   ]
   if (minimum > 0) breakdown.push({ key: "minimum", label: "Minimum charge", amount: minimum })

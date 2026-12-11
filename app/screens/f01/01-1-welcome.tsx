@@ -16,7 +16,7 @@ export default function Welcome() {
       tone="accent"
       header={false}
       logo={false}
-      contentClassName="pt-11"
+      contentClassName="pt-32 sm:pt-20"
       footer={
         <>
           <CtaButton variant="inverse" href={href("01-2")}>
@@ -37,12 +37,12 @@ export default function Welcome() {
         </>
       }
     >
-      <div className="flex flex-col items-start gap-4">
-        <PulseLogo className="h-16 text-text-inverse" />
-        <ScreenTitle size={52} tone="inverse">
-            Insurance only when you train.
-          </ScreenTitle>
-        <span className="w-fit rounded-full bg-yellow-400 px-3 py-[7px] text-[12px] font-semibold text-text-primary">
+      <div className="flex flex-col items-start gap-5">
+        <PulseLogo className="h-[56px] text-text-inverse" />
+        <ScreenTitle size={36} tone="inverse">
+          Insurance only when you train.
+        </ScreenTitle>
+        <span className="w-fit rounded-full bg-yellow-400 px-2.5 py-[5px] text-[11px] font-semibold tracking-[0.04em] text-text-primary">
           COVER ON DEMAND
         </span>
       </div>

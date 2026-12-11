@@ -21,7 +21,7 @@ export default function Calculating() {
   const q = sessionPrice(session, now)
   const gear = session.gear && gearFor(session.activity) ? gearName(session.activity)! : null
   const STEPS = [
-    { title: "Activity and level", now: "Checking activity", done: `${activityLabel(session)} · ${RISK_LABEL[q.risk].toLowerCase()}` },
+    { title: "Activity and level", now: "Checking activity", done: `${activityLabel(session)}, ${RISK_LABEL[q.risk].toLowerCase()}` },
     { title: "Duration", now: "Checking duration", done: `${duration(session.durationMin)}, until ${hhmm(now + session.durationMin * 60000)}` },
     { title: "Place", now: "Checking place", done: `${session.place}, Porto` },
     { title: "Gear", now: "Checking gear", done: gear ? `${gear[0].toUpperCase()}${gear.slice(1)} covered` : "No gear" },
@@ -44,7 +44,7 @@ export default function Calculating() {
     <PhoneScreen title="Calculating" left={<span />} right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}>
       <ScreenTitle>Preparing your quote</ScreenTitle>
       <p className="text-[15px] leading-[1.32] text-text-secondary" suppressHydrationWarning>
-        {activityLabel(session)} · {duration(session.durationMin)} · {gear ? "with gear" : "no gear"}
+        {activityLabel(session)}, {duration(session.durationMin)}, {gear ? "with gear" : "no gear"}
       </p>
       <div className="flex flex-col rounded-[28px] bg-surface-card px-5 pt-[18px] pb-3.5">
         <div className="flex flex-col gap-2 pb-2.5">

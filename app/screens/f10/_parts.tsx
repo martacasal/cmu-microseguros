@@ -79,12 +79,12 @@ export function StatCard({
   className?: string
 }) {
   const brand = variant === "brand"
-  const sub = brand ? "text-text-inverse-muted" : "text-text-secondary"
+  const sub = brand ? "text-text-secondary-on-info" : "text-text-secondary"
   return (
     <div
       className={cn(
         "flex h-[120px] min-w-0 flex-1 flex-col gap-1.5 overflow-hidden rounded-[28px] p-[18px]",
-        brand ? "bg-surface-brand text-text-inverse" : "bg-surface-card text-text-primary",
+        brand ? "bg-surface-info text-text-primary" : "bg-surface-card text-text-primary",
         className
       )}
     >

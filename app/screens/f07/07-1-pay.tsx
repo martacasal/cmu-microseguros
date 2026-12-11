@@ -43,7 +43,7 @@ function PayForm() {
           {ready ? (
             <SlideToTurnOn
               label={`Slide to pay ${eur(pay.toPay)}`}
-              doneLabel={method === "MB WAY" ? "Request sent" : "Paid · cover on"}
+              doneLabel={method === "MB WAY" ? "Request sent" : "Paid, cover on"}
               className="h-16"
               onTurnOn={() => {
                 setSession({ paymentMethod: method })
@@ -87,7 +87,7 @@ function PayForm() {
         />
       )}
       <div className="rounded-[28px] bg-surface-card px-5 py-1.5">
-        <DataRow label="Session" value={`${activityLabel(session)} · ${duration(session.durationMin)}`} />
+        <DataRow label="Session" value={`${activityLabel(session)}, ${duration(session.durationMin)}`} />
         <DataRow label="Session total" value={eur(q.total)} />
         {pay.applied > 0 && <DataRow label="Your credit" value={`− ${eur(pay.applied)}`} />}
         {pay.applied > 0 && <DataRow label="To pay now" value={eur(pay.toPay)} />}

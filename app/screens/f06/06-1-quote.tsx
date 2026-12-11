@@ -50,7 +50,7 @@ export default function Quote() {
           {activityLabel(session)} at {session.place}
         </p>
         <p className="text-[13px] leading-[1.32] font-medium text-text-secondary" suppressHydrationWarning>
-          Today, {hhmm(start)} to {hhmm(end)} · {duration(session.durationMin)}
+          Today, {hhmm(start)} to {hhmm(end)}, {duration(session.durationMin)}
         </p>
       </div>
       <div className="flex flex-col gap-1.5 py-1">
@@ -66,7 +66,7 @@ export default function Quote() {
         lng={session.coords?.lng ?? -9.1498}
         note={
           session.coords
-            ? `${ZONE[session.zone].label}${session.zone === "urban" ? "" : ` · ×${ZONE[session.zone].factor}`}. Your position sets the price.`
+            ? `${ZONE[session.zone].label}${session.zone === "urban" ? "" : ` ×${ZONE[session.zone].factor}`}. Your position sets the price.`
             : "Location unavailable, so we use the urban rate."
         }
       />

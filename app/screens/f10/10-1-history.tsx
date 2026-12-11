@@ -46,7 +46,7 @@ export default function History() {
           <ListItem
             icon="alert"
             iconTone="inverse"
-            title="Claim · knee"
+            title="Knee claim"
             sub="Medical report still needed"
             trailing={<span className="text-[17px] leading-[1.32] font-medium text-text-primary">!</span>}
             href={href("11-7")}
@@ -55,8 +55,8 @@ export default function History() {
         )}
         {showSessions && (
           <>
-            <ListItem icon="ball" title="Football · Parque da Cidade" sub={`Today · 0h48 · ${eur(calculatePrice({ activity: "football", durationMin: 48, gear: true, startHour: 18 }).total)}`} href={href("10-3")} />
-            <ListItem icon="wave" title="Surf · Ericeira" sub={`2 Nov · 1h00 · ${eur(calculatePrice({ activity: "surfing", durationMin: 60, gear: false, startHour: 10 }).total)}`} href={href("10-3")} last />
+            <ListItem icon="ball" title="Football at Parque da Cidade" sub={`Today, 0h48, ${eur(calculatePrice({ activity: "football", durationMin: 48, gear: true, startHour: 18 }).total)}`} href={href("10-3")} />
+            <ListItem icon="wave" title="Surf at Ericeira" sub={`2 Nov, 1h00, ${eur(calculatePrice({ activity: "surfing", durationMin: 60, gear: false, startHour: 10 }).total)}`} href={href("10-3")} last />
           </>
         )}
       </List>

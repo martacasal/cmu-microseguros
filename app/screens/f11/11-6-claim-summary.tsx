@@ -27,7 +27,7 @@ export default function ClaimSummary() {
     >
       <ScreenTitle size={32}>I&apos;ll pass this to the team. OK?</ScreenTitle>
       <div className="flex flex-col rounded-[28px] bg-surface-card px-5 py-1.5">
-        <DataRow label="Session" value={`${activityLabel(session)} · ${when}`} />
+        <DataRow label="Session" value={`${activityLabel(session)}, ${when}`} />
         <DataRow label="What happened" value="Fall, knee" />
         <DataRow label="Emergency care" value="Not needed" />
         <DataRow label="Doctor" value="Not yet" />

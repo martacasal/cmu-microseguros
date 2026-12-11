@@ -16,14 +16,14 @@ export function SuggestionCard() {
   const now = useClock()
   const price = sessionPrice(session, now).total
   return (
-    <div className="flex flex-col gap-4 rounded-[28px] border-2 border-surface-brand bg-surface-card px-5 pt-[18px] pb-5">
+    <div className="flex flex-col gap-4 rounded-[28px] bg-surface-info px-5 pt-[18px] pb-5">
       <div className="flex flex-col gap-1.5">
-        <span className="text-[11px] font-semibold tracking-[0.06em] text-text-secondary uppercase">Same as last time?</span>
+        <span className="text-[11px] font-semibold tracking-[0.06em] text-text-secondary-on-info uppercase">Same as last time?</span>
         <span className="text-[24px] leading-[1.2] font-semibold tracking-[-0.015em] text-balance">
           {activityLabel(session)} at {session.place}
         </span>
-        <span className="text-[14px] leading-[1.32] font-medium text-text-secondary" suppressHydrationWarning>
-          {duration(session.durationMin)} · up to {eur(price)} · ends on its own
+        <span className="text-[14px] leading-[1.32] font-medium text-text-secondary-on-info" suppressHydrationWarning>
+          {duration(session.durationMin)}, up to {eur(price)}. Ends on its own.
         </span>
       </div>
       <Link
@@ -103,7 +103,7 @@ const img = (id: string) => `https://images.unsplash.com/${id}?w=560&h=320&fit=c
 const STORIES: Story[] = [
   {
     sport: "football",
-    kind: "Football · Tips",
+    kind: "Football tips",
     title: "Warm-ups that help prevent ankle sprains",
     meta: "4 min read",
     image: img("photo-1505250469679-203ad9ced0cb"),
@@ -112,7 +112,7 @@ const STORIES: Story[] = [
   },
   {
     sport: null,
-    kind: "Your cover · Guide",
+    kind: "Cover guide",
     title: "What to do if you get hurt",
     meta: "Quick guide",
     image: img("photo-1555301989-b1a6b0f1c0b0"),
@@ -130,7 +130,7 @@ const STORIES: Story[] = [
   },
   {
     sport: "surfing",
-    kind: "Surfing · Conditions",
+    kind: "Surf conditions",
     title: "Swell coming to Ericeira this weekend",
     meta: "2 min read",
     image: img("photo-1549625935-e40596ba38fb"),
@@ -148,14 +148,14 @@ export const STARTER_STORIES: Story[] = [
     sport: null,
     kind: "Getting started",
     title: "How PULSE works in 30 seconds",
-    meta: "Watch · 0:30",
+    meta: "0:30 video",
     image: img("photo-1774793152589-29e2939ac23f"),
     alt: "A man running along a park path",
     to: "13-1",
   },
   {
     sport: null,
-    kind: "Your cover · Guide",
+    kind: "Cover guide",
     title: "What’s covered, in plain English",
     meta: "Quick guide",
     image: img("photo-1505250469679-203ad9ced0cb"),
@@ -164,7 +164,7 @@ export const STARTER_STORIES: Story[] = [
   },
   {
     sport: null,
-    kind: "Your cover · Guide",
+    kind: "Cover guide",
     title: "What to do if you get hurt",
     meta: "Quick guide",
     image: img("photo-1555301989-b1a6b0f1c0b0"),
@@ -188,14 +188,14 @@ export const STARTER_STORIES: Story[] = [
  */
 export function FirstCoverCard() {
   return (
-    <div className="flex flex-col gap-4 rounded-[28px] border-2 border-surface-brand bg-surface-card px-5 pt-[18px] pb-5">
+    <div className="flex flex-col gap-4 rounded-[28px] bg-surface-info px-5 pt-[18px] pb-5">
       <div className="flex flex-col gap-1.5">
-        <span className="text-[11px] font-semibold tracking-[0.06em] text-text-secondary uppercase">Your first cover</span>
+        <span className="text-[11px] font-semibold tracking-[0.06em] text-text-secondary-on-info uppercase">Your first cover</span>
         <span className="text-[24px] leading-[1.2] font-semibold tracking-[-0.015em] text-balance">
           Pick an activity, see the price first
         </span>
-        <span className="text-[14px] leading-[1.32] font-medium text-text-secondary">
-          Billed by the minute · ends on its own
+        <span className="text-[14px] leading-[1.32] font-medium text-text-secondary-on-info">
+          Billed by the minute. Ends on its own.
         </span>
       </div>
       <Link
@@ -231,7 +231,7 @@ export function HowItWorksCard() {
             <span
               className={cn(
                 "flex size-7 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold",
-                i === 0 ? "border-2 border-surface-brand text-text-primary" : "bg-surface-muted text-text-primary"
+                i === 0 ? "bg-surface-info text-text-primary" : "bg-surface-muted text-text-primary"
               )}
             >
               {i + 1}

@@ -15,7 +15,7 @@ export default function ActiveSession() {
     <PhoneScreen header={false} logo={false} contentClassName="pt-0">
       <SessionTopBar />
       <div className="flex flex-col gap-3">
-        <TimerRing size={260} stroke={20} progress={n.progress} time={n.time} caption={`left · ends at ${n.end}`} timeSize={60} />
+        <TimerRing size={260} stroke={20} progress={n.progress} time={n.time} caption={`left, ends at ${n.end}`} timeSize={60} />
         <SmallTitle muted={`capped at ${n.paidLabel}`}>{n.spentLabel} so far</SmallTitle>
         <p className="text-[11px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary">EXTEND</p>
         <div className="flex flex-wrap gap-2">

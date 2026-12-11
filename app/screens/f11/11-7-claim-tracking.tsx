@@ -67,7 +67,7 @@ export default function ClaimTracking() {
           <Icon name="user" />
         </span>
         <span className="flex flex-1 flex-col gap-0.5 leading-[1.32]">
-          <span className="text-[15px] font-semibold">Ana · PULSE team</span>
+          <span className="text-[15px] font-semibold">Ana from the PULSE team</span>
           <span className="text-[13px] text-text-secondary">Handling your claim</span>
         </span>
       </div>

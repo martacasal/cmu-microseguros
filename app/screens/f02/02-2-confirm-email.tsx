@@ -42,7 +42,7 @@ export default function ConfirmEmail() {
       <CodeInput onValueChange={setCode} />
       <p aria-live="polite" className="flex min-h-11 items-center text-[12px] leading-[1.32] font-medium text-text-secondary">
         {left > 0 ? (
-          <>You can paste the code · resend in 0:{String(left).padStart(2, "0")}</>
+          <>You can paste the code. Resend in 0:{String(left).padStart(2, "0")}</>
         ) : (
           <button
             type="button"
@@ -55,7 +55,7 @@ export default function ConfirmEmail() {
             Resend code
           </button>
         )}
-        {resent && left > 0 && <span className="ml-1">· new code sent</span>}
+        {resent && left > 0 && <span className="ml-1">New code sent.</span>}
       </p>
     </PhoneScreen>
   )

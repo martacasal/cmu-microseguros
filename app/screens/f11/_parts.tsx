@@ -158,4 +158,4 @@ export function ChatScreen({
   )
 }
 
-export const ASSISTANT = "Automated assistant · not a person"
+export const ASSISTANT = "Automated assistant, not a person"

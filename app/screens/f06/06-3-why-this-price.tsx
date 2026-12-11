@@ -26,7 +26,7 @@ export default function WhyThisPrice() {
     >
       <ScreenTitle>Why this price?</ScreenTitle>
       <p className="text-[15px] leading-[1.32] text-text-secondary">
-        {activityLabel(session)} · {duration(session.durationMin)} · {RISK_LABEL[q.risk].toLowerCase()}
+        {activityLabel(session)}, {duration(session.durationMin)}, {RISK_LABEL[q.risk].toLowerCase()}
       </p>
       <PriceBars
         title={`Total ${eur(q.total)}`}

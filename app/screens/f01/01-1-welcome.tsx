@@ -38,7 +38,7 @@ export default function Welcome() {
       }
     >
       <div className="flex flex-col items-start gap-5">
-        <PulseLogo className="h-[56px] text-text-inverse" />
+        <PulseLogo className="h-[62px] text-text-inverse" />
         <ScreenTitle size={36} tone="inverse">
           Insurance only when you train.
         </ScreenTitle>

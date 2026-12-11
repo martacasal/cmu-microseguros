@@ -1,5 +1,6 @@
 import * as React from "react"
 import { cn } from "cn"
+import { withNumberFont } from "./title-numbers"
 
 /**
  * Screen title, 36px bold. A title that is one sentence is one colour ("Your gear", "Confirm your
@@ -31,11 +32,11 @@ function ScreenTitle({
         <p className={cn("text-[15px]", tone === "inverse" ? "text-text-inverse-muted" : "text-text-secondary")}>{eyebrow}</p>
       )}
       <h1 className="font-title leading-[1.04] font-bold tracking-[-0.005em] text-balance" style={{ fontSize: size }}>
-        <span className={tone === "inverse" ? "text-text-inverse" : "text-text-primary"}>{children}</span>
+        <span className={tone === "inverse" ? "text-text-inverse" : "text-text-primary"}>{withNumberFont(children)}</span>
         {muted && (
           <>
             {inline ? " " : <br />}
-            <span className={tone === "inverse" ? "text-periwinkle-200" : "text-text-secondary"}>{muted}</span>
+            <span className={tone === "inverse" ? "text-periwinkle-200" : "text-text-secondary"}>{withNumberFont(muted)}</span>
           </>
         )}
       </h1>

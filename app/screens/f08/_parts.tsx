@@ -6,6 +6,7 @@ import { eur } from "@/lib/price"
 import { hhmm, mmss, usedPrice, useSessionView } from "@/lib/session-store"
 import { cn } from "cn"
 import { PulseLogo, RoundButton } from "@/components/pulse"
+import { withNumberFont } from "@/components/pulse/title-numbers"
 import { href } from "../types"
 
 /** "estado · protegido" pill: periwinkle surface + covered dot. */
@@ -96,11 +97,11 @@ export function BottomSheet({ children }: { children: React.ReactNode }) {
 export function SmallTitle({ children, muted }: { children: React.ReactNode; muted?: React.ReactNode }) {
   return (
     <h2 className="w-full font-title text-[28px] leading-[1.04] font-bold tracking-[-0.005em] text-balance">
-      <span className="text-text-primary">{children}</span>
+      <span className="text-text-primary">{withNumberFont(children)}</span>
       {muted && (
         <>
           <br />
-          <span className="text-text-secondary">{muted}</span>
+          <span className="text-text-secondary">{withNumberFont(muted)}</span>
         </>
       )}
     </h2>

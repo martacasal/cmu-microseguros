@@ -6,6 +6,7 @@ import { duration, eur, RISK_LABEL } from "@/lib/price"
 import { activityLabel, sessionPrice, useClock, useStore } from "@/lib/session-store"
 import { href } from "../types"
 import { PriceBars } from "./_parts"
+import { BackButton } from "../trail"
 
 /**
  * 06.3 Why this price · Figma 254:2876 — the same breakdown as the quote; the rows add up to the total.
@@ -19,7 +20,7 @@ export default function WhyThisPrice() {
   const share = (n: number) => (q.total ? Math.min(1, n / q.total) : 0)
   return (
     <PhoneScreen
-      left={<RoundButton icon="back" href={href("06-1")} aria-label="Back" />}
+      left={<BackButton fallback={href("06-1")} />}
       title="Why this price"
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
     >

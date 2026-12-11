@@ -3,7 +3,7 @@
 import { CtaButton, DataRow, TextField, ScreenTitle } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { href } from "../types"
-import { ChatBackButton } from "../trail"
+import { BackButton } from "../trail"
 import {ChipChoice } from "../f11/_parts"
 
 const label = "text-[11px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary uppercase"
@@ -12,7 +12,7 @@ const label = "text-[11px] leading-[1.32] font-semibold tracking-[0.06em] text-t
 export default function ScheduleACall() {
   return (
     <PhoneScreen
-      left={<ChatBackButton fallback="13-1" />}
+      left={<BackButton fallback={href("13-1")} />}
       title="Call"
      
       footer={

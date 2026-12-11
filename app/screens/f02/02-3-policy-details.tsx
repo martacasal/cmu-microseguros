@@ -7,6 +7,7 @@ import { PhoneScreen } from "@/components/screen/phone-screen"
 import { setUser, useStore, withStoreSeed } from "@/lib/session-store"
 import { NOT_ELIGIBLE, dobError, maskDob, maskPhone, nameError, phoneError } from "@/lib/validate"
 import { href } from "../types"
+import { BackButton } from "../trail"
 
 /**
  * 02.3 Policy details · Figma 254:2323
@@ -31,7 +32,7 @@ function PolicyDetailsForm() {
   return (
     <PhoneScreen
       title="2 of 3"
-      left={<RoundButton icon="back" href={href("02-2")} aria-label="Back" />}
+      left={<BackButton fallback={href("02-2")} />}
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
      
       footer={

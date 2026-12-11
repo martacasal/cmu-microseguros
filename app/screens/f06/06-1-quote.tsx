@@ -7,7 +7,7 @@ import { COVER_LIMITS, duration, eur, eur0, gearCoveredValue, gearFor, gearName 
 import { activityLabel, hhmm, sessionPrice, setSession, useClock, useStore, payWithCredit } from "@/lib/session-store"
 import { useZone } from "@/lib/use-zone"
 import { ZONE } from "@/lib/price"
-import { TrailBackButton } from "../trail"
+import { BackButton } from "../trail"
 import { href } from "../types"
 import { CoverList, LocationCard, PriceBars } from "./_parts"
 
@@ -29,7 +29,7 @@ export default function Quote() {
 
   return (
     <PhoneScreen
-      left={<TrailBackButton current="06-1" fallback="05-1" />}
+      left={<BackButton fallback={href("05-1")} />}
       title="Quote"
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
      

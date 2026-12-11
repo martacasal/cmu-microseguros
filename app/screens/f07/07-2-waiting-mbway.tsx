@@ -54,7 +54,8 @@ export default function WaitingMbWay() {
             <CtaButton
               onClick={() => {
                 startSession("MB WAY")
-                router.push(href("07-3"))
+                // replace: the waiting screen is done, so it never comes back with Back
+                router.replace(href("07-3"))
               }}
               className="text-center"
             >

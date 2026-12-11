@@ -8,6 +8,7 @@ import { duration, eur } from "@/lib/price"
 import { activityLabel, sessionPrice, setSession, startSession, useClock, useStore, withStoreSeed, payWithCredit, setUser } from "@/lib/session-store"
 import { maskPhone, phoneError } from "@/lib/validate"
 import { href } from "../types"
+import { BackButton } from "../trail"
 
 /** Design note (was "[V]" on screen): Apple Pay / Google Pay availability depends on the insurer's PSP. */
 const METHODS = ["MB WAY", "Card", "Apple Pay / Google Pay"] as const
@@ -32,7 +33,7 @@ function PayForm() {
 
   return (
     <PhoneScreen
-      left={<RoundButton icon="back" href={href("06-1")} aria-label="Back" />}
+      left={<BackButton fallback={href("06-1")} />}
       title="Payment"
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
      

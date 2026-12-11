@@ -4,6 +4,7 @@ import { activityLabel, hhmm, useStore } from "@/lib/session-store"
 import { CtaButton, DataRow, RoundButton, SecondaryButton, ScreenTitle } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { href } from "../types"
+import { BackButton } from "../trail"
 
 
 /** 11.6 Claim summary · Figma 254:3517 */
@@ -12,7 +13,7 @@ export default function ClaimSummary() {
   const when = session.startTime ? `today ${hhmm(session.startTime)}` : "your last session"
   return (
     <PhoneScreen
-      left={<RoundButton icon="back" href={href("11-5")} aria-label="Back" />}
+      left={<BackButton fallback={href("11-5")} />}
       title="Assistant"
       right={<RoundButton variant="sos" href={href("11-1")} aria-label="SOS">SOS</RoundButton>}
       footer={

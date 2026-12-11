@@ -20,6 +20,7 @@ import { useRouter } from "next/navigation"
 import { hrefFrom } from "@/lib/use-from"
 import { otherReady } from "../f05/_other"
 import { href } from "../types"
+import { BackButton } from "../trail"
 
 const TILES: ActivityId[] = [...ACTIVITIES, "other"]
 const TILE_LABEL: Record<ActivityId, string> = {
@@ -54,7 +55,7 @@ export default function PriceSimulator() {
 
   return (
     <PhoneScreen
-      left={<RoundButton icon="back" href={href("01-1")} aria-label="Back" />}
+      left={<BackButton fallback={href("01-1")} />}
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
      
       footer={

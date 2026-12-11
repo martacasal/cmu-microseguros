@@ -22,6 +22,7 @@ import {
 } from "@/lib/price"
 import { activityLabel, hhmm, sessionPrice, setSession, startHourOf, useClock, useHomeId, useStore, payWithCredit } from "@/lib/session-store"
 import { href } from "../types"
+import { BackButton } from "../trail"
 
 /** What each activity risks, shown in the risk card. The level comes from lib/price. */
 const RISK_NOTE: Record<ActivityId, string> = {
@@ -75,7 +76,7 @@ export default function TurnOn() {
 
   return (
     <PhoneScreen
-      left={<RoundButton icon="back" href={href(home)} aria-label="Back" />}
+      left={<BackButton fallback={href(home)} />}
       title="Turn on"
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
      

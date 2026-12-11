@@ -3,14 +3,14 @@ import { PhoneScreen } from "@/components/screen/phone-screen"
 import { href } from "../types"
 import { FirstName, LastNames } from "../user-name"
 import { hrefFrom } from "@/lib/use-from"
-import { TrailBackButton } from "../trail"
+import { BackButton } from "../trail"
 import { HeaderTitle, List, ListItem, StatCard } from "./_parts"
 
 /** 10.4 Profile · Figma 254:3296 */
 export default function Profile() {
   return (
     <PhoneScreen
-      left={<TrailBackButton current="10-4" fallback="04-1" />}
+      left={<BackButton fallback={href("04-1")} />}
       title={<HeaderTitle>Profile</HeaderTitle>}
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
      

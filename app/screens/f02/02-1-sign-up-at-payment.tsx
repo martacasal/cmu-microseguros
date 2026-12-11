@@ -16,6 +16,7 @@ import { useRouter } from "next/navigation"
 import { duration, eur } from "@/lib/price"
 import { activityLabel, sessionPrice, setUser, useClock, useStore, withStoreSeed } from "@/lib/session-store"
 import { href } from "../types"
+import { BackButton } from "../trail"
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
@@ -60,7 +61,7 @@ function SignUpAtPaymentForm() {
   return (
     <PhoneScreen
       title="Quote"
-      left={<RoundButton icon="back" href={href("01-2")} aria-label="Back" />}
+      left={<BackButton fallback={href("01-2")} />}
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
       footer={
         !open && (

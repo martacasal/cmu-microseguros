@@ -30,7 +30,8 @@ export default function Calculating() {
 
   React.useEffect(() => {
     if (done >= STEPS.length) {
-      const t = setTimeout(() => router.push(href("06-1")), 700)
+      // replace, not push: 05.4 opens 06.1 on its own, so Back from the quote skips it (history -1 = 05.1)
+      const t = setTimeout(() => router.replace(href("06-1")), 700)
       return () => clearTimeout(t)
     }
     const t = setTimeout(() => setDone((d) => d + 1), TICK)

@@ -6,6 +6,7 @@ import { href } from "../types"
 import { useFrom } from "@/lib/use-from"
 import { setOnboarding } from "@/lib/session-store"
 import { ImagePlaceholder } from "./_parts"
+import { BackButton } from "../trail"
 
 /** 03.2 Spot reminder · Figma 254:2376 */
 export default function SpotReminder() {
@@ -15,7 +16,7 @@ export default function SpotReminder() {
   return (
     <PhoneScreen
       title="Reminders"
-      left={<RoundButton icon="back" href={from ? href(from) : href("03-1")} aria-label="Back" />}
+      left={<BackButton fallback={from ? href(from) : href("03-1")} />}
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
       footer={
         <>

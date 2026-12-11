@@ -5,6 +5,7 @@ import { MaskIcon, RoundButton, ScreenTitle, Seal, SecondaryButton } from "@/com
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { href } from "../types"
 import { useFrom } from "@/lib/use-from"
+import { BackButton } from "../trail"
 
 const ITEMS = [
   { icon: "shieldq", q: "Why am I not covered today?", a: "The law only requires it for federations, gyms and events." },
@@ -30,7 +31,7 @@ export default function Terms() {
   const [all, setAll] = React.useState(false)
   return (
     <PhoneScreen
-      left={<RoundButton icon="back" href={from ? href(from) : href("06-2")} aria-label="Back" />}
+      left={<BackButton fallback={from ? href(from) : href("06-2")} />}
       title="Terms"
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
      

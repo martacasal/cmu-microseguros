@@ -8,6 +8,7 @@ import { setOnboarding, useStore, withStoreSeed } from "@/lib/session-store"
 import { useFrom } from "@/lib/use-from"
 import { maskPhone, phoneError } from "@/lib/validate"
 import { href } from "../types"
+import { BackButton } from "../trail"
 
 const RELATIONS = ["Family", "Friend", "Partner", "Other"]
 
@@ -30,7 +31,7 @@ function EmergencyContactForm() {
   return (
     <PhoneScreen
       title="Emergency"
-      left={<RoundButton icon="back" href={from ? href(from) : href("03-2")} aria-label="Back" />}
+      left={<BackButton fallback={from ? href(from) : href("03-2")} />}
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
      
       footer={

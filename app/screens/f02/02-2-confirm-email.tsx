@@ -6,6 +6,7 @@ import { PhoneScreen } from "@/components/screen/phone-screen"
 import { useStore } from "@/lib/session-store"
 import { href } from "../types"
 import { CodeInput } from "../f01/_parts"
+import { BackButton } from "../trail"
 
 const RESEND_AFTER = 30
 
@@ -26,7 +27,7 @@ export default function ConfirmEmail() {
   return (
     <PhoneScreen
       title="1 of 3"
-      left={<RoundButton icon="back" href={href("02-1")} aria-label="Back" />}
+      left={<BackButton fallback={href("02-1")} />}
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
       footer={
         <CtaButton href={complete ? href("02-3") : undefined} disabled={!complete} className="text-center">

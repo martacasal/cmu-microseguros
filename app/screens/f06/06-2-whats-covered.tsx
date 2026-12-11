@@ -6,6 +6,7 @@ import { hhmm, useClock, useStore } from "@/lib/session-store"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { href } from "../types"
 import { CoverItem } from "./_parts"
+import { BackButton } from "../trail"
 
 /**
  * 06.2 What's covered and not · Figma 254:2844
@@ -19,7 +20,7 @@ export default function WhatsCovered() {
   const gearId = session.gear ? gearFor(session.activity) : null
   return (
     <PhoneScreen
-      left={<RoundButton icon="back" href={href("06-1")} aria-label="Back" />}
+      left={<BackButton fallback={href("06-1")} />}
       title="What's covered"
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
      

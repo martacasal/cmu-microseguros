@@ -9,6 +9,7 @@ import PaymentDeclined from "./12-7-payment-declined"
 import PricingError from "./12-8-pricing-error"
 import ExtensionFailed from "./12-9-extension-failed"
 import HealthCondition from "./12-10-health-condition"
+import NotAvailableHere from "./12-11-not-available-here"
 
 export const flow12: FlowDef = {
   id: "12",
@@ -24,5 +25,7 @@ export const flow12: FlowDef = {
     { id: "12-8", name: "12.8 Pricing error", node: "254:3745", Component: PricingError },
     { id: "12-9", name: "12.9 Extension failed", node: "254:3762", Component: ExtensionFailed },
     { id: "12-10", name: "12.10 Health condition", node: "254:3784", Component: HealthCondition },
+    // new in code, not in Figma yet
+    { id: "12-11", name: "12.11 Not available here", node: "", Component: NotAvailableHere },
   ],
 }

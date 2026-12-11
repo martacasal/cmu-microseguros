@@ -43,7 +43,7 @@ export function Tag({ children }: { children: React.ReactNode }) {
   )
 }
 
-type Action = { label: string; href: string }
+type Action = { label: string; href?: string; onClick?: () => void }
 
 /**
  * Shared layout for the 12.x exception screens: header (back · PULSE · help), state mark,
@@ -80,10 +80,12 @@ export function ExceptionScreen({
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
       footer={
         <>
-          <CtaButton href={primary.href} className="text-center">
+          <CtaButton href={primary.href} onClick={primary.onClick} className="text-center">
             {primary.label}
           </CtaButton>
-          <Secondary href={secondary.href}>{secondary.label}</Secondary>
+          <Secondary href={secondary.href} onClick={secondary.onClick}>
+            {secondary.label}
+          </Secondary>
         </>
       }
     >

@@ -9,11 +9,15 @@ import { sessionPrice, setSession, useClock, useStore } from "@/lib/session-stor
 import { useFrom } from "@/lib/use-from"
 import { href } from "../types"
 import { BackButton } from "../trail"
+import { UnusualHereSheet, usePlace } from "./_place"
+import { KIND_PHRASE, byFit, fitAt, type Fit } from "@/lib/activity-places"
+import { cn } from "cn"
 
 /**
  * Sports people do in Portugal that aren't one of the main tiles, A to Z, each with the risk
- * level that prices it. Kitesurfing
- * isn't covered yet (12.3), so it sits last.
+ * level that prices it. Kitesurfing isn't covered yet (12.3), so it sits last. The list is grouped by
+ * where the person is (lib/activity-places): what fits first, then what's less usual (asked about),
+ * then water activities far from water (12.11 Not available here).
  */
 const SPORTS: { name: string; risk?: RiskLevel; icon: string; notCovered?: boolean }[] = [
   { name: "Adapted canoeing", risk: "medium", icon: "wheelchair" },
@@ -59,6 +63,17 @@ export default function OtherActivity() {
 
   const query = q.trim().toLowerCase()
   const list = SPORTS.filter((s) => !query || s.name.toLowerCase().includes(query))
+  // what fits where the person is comes first; not-covered ones stay last
+  const place = usePlace()
+  const [unusual, setUnusual] = React.useState<(typeof SPORTS)[number] | null>(null)
+  const fitOf = (s: (typeof SPORTS)[number]): Fit | "notCovered" => (s.notCovered ? "notCovered" : fitAt(s.name, place))
+  const sorted = [...byFit(list.filter((s) => !s.notCovered), (s) => s.name, place), ...list.filter((s) => s.notCovered)]
+  const GROUP: Record<Fit | "notCovered", string> = {
+    fits: `Good ${KIND_PHRASE[place.kind]}`,
+    unusual: `Less usual ${KIND_PHRASE[place.kind]}`,
+    unavailable: `Not available at ${place.name}`,
+    notCovered: "Not covered yet",
+  }
   const exact = SPORTS.some((s) => s.name.toLowerCase() === query)
   const price = custom ? sessionPrice({ ...session, activity: "other", otherName: custom.name, otherRisk: risk, gear: false }, now) : null
   const RANK: Record<RiskLevel, number> = { low: 0, medium: 1, high: 2 }
@@ -68,10 +83,16 @@ export default function OtherActivity() {
   // "Skate", not "skate": a name typed in lowercase still reads as a name
   const typed = q.trim().replace(/^\p{L}/u, (c) => c.toUpperCase())
 
-  const pick = (s: (typeof SPORTS)[number]) => {
-    if (s.notCovered) return router.push(href("12-3"))
+  const choose = (s: (typeof SPORTS)[number]) => {
     setSession({ activity: "other", otherName: s.name, otherRisk: s.risk!, gear: false })
     router.push(done)
+  }
+  const pick = (s: (typeof SPORTS)[number]) => {
+    if (s.notCovered) return router.push(href("12-3"))
+    const fit = fitAt(s.name, place)
+    if (fit === "unavailable") return router.push(`${href("12-11")}?activity=${encodeURIComponent(s.name)}`)
+    if (fit === "unusual") return setUnusual(s)
+    choose(s)
   }
 
   return (
@@ -136,27 +157,46 @@ export default function OtherActivity() {
             onChange={(e) => setQ(e.target.value)}
           />
           <div className="flex flex-col rounded-[28px] bg-surface-card px-4 py-1.5">
-            {list.map((s) => (
+            {sorted.map((s, i) => {
+              const fit = fitOf(s)
+              // group headers only on the full list, not while searching
+              const header = !query && (i === 0 || fitOf(sorted[i - 1]) !== fit)
+              return (
+                <React.Fragment key={s.name}>
+                  {header && (
+                    <p className="pt-3 pb-1 text-[13px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary uppercase">{GROUP[fit]}</p>
+                  )}
               <button
-                key={s.name}
                 type="button"
                 onClick={() => pick(s)}
-                className="flex min-h-14 w-full items-center gap-3 border-b border-border-subtle py-3 text-left last:border-b-0"
+                className={cn(
+                  "flex min-h-14 w-full items-center gap-3 border-b border-border-subtle py-3 text-left last:border-b-0",
+                  fit === "unavailable" && "opacity-60"
+                )}
               >
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-muted text-text-primary">
+                <span
+                  className={cn(
+                    "flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-muted text-text-primary",
+                    fit !== "fits" && "border-[1.5px] border-dashed border-border-strong/40 bg-transparent text-text-secondary"
+                  )}
+                >
                   <MaskIcon src={`/icons/f05/${s.icon}.svg`} width={20} height={20} box={20} />
                 </span>
                 <span className="flex flex-1 flex-col gap-0.5 leading-[1.32]">
-                  <span className="text-[15px] font-semibold text-text-primary">{s.name}</span>
-                  <span className="text-[13px] text-text-secondary">{s.notCovered ? "Not covered yet" : RISK_LABEL[s.risk!]}</span>
+                  <span className={cn("text-[15px] font-semibold", fit === "fits" ? "text-text-primary" : "text-text-secondary")}>{s.name}</span>
+                  <span className="text-[13px] text-text-secondary">
+                    {s.notCovered ? "Not covered yet" : fit === "unavailable" ? "No water nearby" : RISK_LABEL[s.risk!]}
+                  </span>
                 </span>
-                {s.notCovered ? (
+                {s.notCovered || fit === "unavailable" ? (
                   <span className="text-[17px] leading-[1.32] font-medium text-text-secondary">×</span>
                 ) : (
                   <MaskIcon src="/icons/f05/chevron.svg" width={18} height={18} box={18} className="text-text-primary" />
                 )}
               </button>
-            ))}
+                </React.Fragment>
+              )
+            })}
             {query.length >= 2 && list.length > 0 && !exact && (
               <p className="order-first border-b border-border-subtle py-3 text-[14px] font-semibold text-text-primary">
                 Did you mean {list[0].name}?
@@ -182,6 +222,17 @@ export default function OtherActivity() {
             )}
           </div>
         </>
+      )}
+      {unusual && (
+        <UnusualHereSheet
+          activity={unusual.name}
+          place={place}
+          onClose={() => setUnusual(null)}
+          onContinue={() => {
+            setUnusual(null)
+            choose(unusual)
+          }}
+        />
       )}
     </PhoneScreen>
   )

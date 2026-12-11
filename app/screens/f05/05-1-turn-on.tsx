@@ -23,6 +23,8 @@ import { activityLabel, hhmm, sessionMinimum, sessionPrice, setSession, startHou
 import { href } from "../types"
 import { BackButton } from "../trail"
 import { EstimateCard } from "../estimate-card"
+import { UnusualHereSheet, usePlace } from "./_place"
+import { KIND_PHRASE, byFit, fitAt } from "@/lib/activity-places"
 
 /** What each activity risks, shown in the risk card. The level comes from lib/price. */
 const RISK_NOTE: Record<ActivityId, string> = {
@@ -54,6 +56,9 @@ export default function TurnOn() {
   const now = useClock()
   const home = useHomeId()
   const { activity, durationMin: minutes } = session
+  // what fits where the person is comes first; an unusual pick asks before it's set
+  const place = usePlace()
+  const [unusual, setUnusual] = React.useState<(typeof ACTIVITIES)[number] | null>(null)
   const gearOn = session.gear
   const gearId = gearFor(activity)
   const q = sessionPrice(session, now)
@@ -80,12 +85,14 @@ export default function TurnOn() {
         {activityLabel(session)}
       </ScreenTitle>
       <div className="grid grid-cols-3 gap-1.5">
-        {ACTIVITIES.map((a) => (
+        {byFit(ACTIVITIES, (a) => a, place).map((a) => (
           <ActivityTile
             key={a}
             sport={a as SportName}
             selected={activity === a}
-            onClick={() => setSession({ activity: a, gear: false })}
+            ghost={fitAt(a, place) !== "fits"}
+            aria-description={fitAt(a, place) !== "fits" ? `Not usual ${KIND_PHRASE[place.kind]}` : undefined}
+            onClick={() => (activity === a || fitAt(a, place) === "fits" ? setSession({ activity: a, gear: false }) : setUnusual(a))}
             className="h-[84px] rounded-[20px] px-3.5 py-3 [&>span:first-child]:size-[22px]"
           >
             {TILE_LABEL[a]}
@@ -104,6 +111,9 @@ export default function TurnOn() {
           <span className="truncate">{activity === "other" ? activityLabel(session) : "+ Other"}</span>
         </Link>
       </div>
+      {ACTIVITIES.some((a) => fitAt(a, place) !== "fits") && (
+        <p className="-mt-2 text-[13px] leading-[1.32] text-text-secondary">Dashed ones aren&apos;t usual at {place.name}.</p>
+      )}
       <RiskBanner
         aria-live="polite"
         tone={risk === "low" ? "info" : "alert"}
@@ -183,6 +193,17 @@ export default function TurnOn() {
         label={rule.label}
         tags={[...(credit > 0 ? [`${eur(payWithCredit(q.total, credit).applied)} credit applied`] : []), rule.tag]}
       />
+      {unusual && (
+        <UnusualHereSheet
+          activity={TILE_LABEL[unusual]}
+          place={place}
+          onClose={() => setUnusual(null)}
+          onContinue={() => {
+            setSession({ activity: unusual, gear: false })
+            setUnusual(null)
+          }}
+        />
+      )}
     </PhoneScreen>
   )
 }

@@ -6,6 +6,8 @@ import { cn } from "cn"
 /**
  * Bento / carousel card from the screens (04.x "STEP 1 · Pick", "GETTING STARTED"...).
  * Wireframe black → navy brand, white → white, light grey → sand.
+ * Filled brand blue means "you can act on this": a brand card with no href shows as the light
+ * blue info card instead.
  */
 const infoCardVariants = cva("flex flex-col gap-1.5 overflow-hidden rounded-[28px] p-[18px] text-left", {
   variants: {
@@ -55,7 +57,8 @@ function InfoCard({
   className,
   children,
 }: InfoCardProps) {
-  const sub = subText(variant)
+  const v = variant === "brand" && !href ? "info" : variant
+  const sub = subText(v)
   const body = (
     <>
       {overline && <span className={cn("text-[11px] font-semibold tracking-[0.06em] uppercase", sub)}>{overline}</span>}
@@ -69,7 +72,7 @@ function InfoCard({
       {footer && <span className={cn("mt-auto text-[12px] font-medium", sub)}>{footer}</span>}
     </>
   )
-  const cls = cn(infoCardVariants({ variant }), href && "transition-opacity hover:opacity-90", className)
+  const cls = cn(infoCardVariants({ variant: v }), href && "transition-opacity hover:opacity-90", className)
   return href ? (
     <Link href={href} className={cls}>
       {body}

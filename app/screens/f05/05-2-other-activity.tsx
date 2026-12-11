@@ -89,7 +89,7 @@ export default function OtherActivity() {
           <RiskPicker risk={risk} onRisk={setRisk} />
           {price && (
             <p aria-live="polite" className="text-[13px] leading-[1.32] font-medium text-text-secondary">
-              {custom} · {duration(session.durationMin)} · {RISK_LABEL[risk!].toLowerCase()} · estimate {eur(price.total)}
+              {custom}, {duration(session.durationMin)}, {RISK_LABEL[risk!].toLowerCase()}. Estimate {eur(price.total)}
             </p>
           )}
         </>

@@ -39,12 +39,12 @@ export default function LockScreen() {
 
       {!n.active && (
         <div className="flex flex-col gap-1.5 rounded-[28px] bg-surface-inverse-raised p-[18px]">
-          <p className={overline}>PULSE · AT YOUR SPOT</p>
-          <div className="flex flex-col gap-1.5 rounded-[28px] bg-surface-brand p-[18px] leading-[1.32]">
+          <p className={overline}>PULSE AT YOUR SPOT</p>
+          <div className="flex flex-col gap-1.5 rounded-[28px] bg-surface-info p-[18px] leading-[1.32] text-text-primary">
             <p className="text-[17px] font-semibold">
               <PlanSummary part="activity" />, as usual?
             </p>
-            <p className="text-[14px] font-medium text-text-inverse-muted">
+            <p className="text-[14px] font-medium text-text-secondary-on-info">
               <PlanSummary part="footer" />
             </p>
           </div>
@@ -71,13 +71,13 @@ export default function LockScreen() {
             href={href("08-1")}
             className="flex flex-col gap-1.5 rounded-[28px] bg-surface-brand p-[18px] transition-opacity hover:opacity-90"
           >
-            <p className={overline}>PULSE · LIVE ACTIVITY</p>
+            <p className={overline}>PULSE LIVE ACTIVITY</p>
             <p className="text-[40px] leading-[1.04] font-bold tracking-[-0.03em] text-text-inverse tabular-nums">
               {n.time}
             </p>
             <p className="flex items-center gap-1.5 text-[14px] leading-[1.32] font-medium text-text-inverse-muted">
               <span className="size-2 rounded-full bg-periwinkle-200" />
-              Covered · {n.spentLabel} so far · SOS in 1 tap
+              Covered, {n.spentLabel} so far. SOS in 1 tap.
             </p>
           </Link>
 
@@ -85,7 +85,7 @@ export default function LockScreen() {
             href={href("08-2")}
             className="flex flex-col gap-1.5 rounded-[28px] bg-surface-inverse-raised p-[18px] leading-[1.32] transition-opacity hover:opacity-90"
           >
-            <p className={overline}>PULSE · IN 15 MIN</p>
+            <p className={overline}>PULSE IN 15 MIN</p>
             <p className="text-[14px] font-medium">
               Your cover ends at {n.end}. Want to extend?
             </p>

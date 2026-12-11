@@ -19,7 +19,7 @@ export default function CoverOn() {
     ["Duration", duration(session.durationMin)],
     ...(gearFor(session.activity) ? ([["Gear", session.gear ? "Covered" : "Not covered"]] as [string, string][]) : []),
     ["Started", start ? hhmm(start) : "—"],
-    ["Paid", `${eur(Math.round((session.price - session.creditUsed) * 100) / 100)} · ${session.paymentMethod}`],
+    ["Paid", `${eur(Math.round((session.price - session.creditUsed) * 100) / 100)} with ${session.paymentMethod}`],
     ...(session.creditUsed > 0 ? ([["Credit used", eur(session.creditUsed)]] as [string, string][]) : []),
   ]
   return (
@@ -35,7 +35,7 @@ export default function CoverOn() {
           </CtaButton>
         ) : (
           <CtaButton variant="inverse" href={href("03-1")}>
-            Set up your profile · 2 min
+            Set up your profile in 2 min
           </CtaButton>
         )
       }

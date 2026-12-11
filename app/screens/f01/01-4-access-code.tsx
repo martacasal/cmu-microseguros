@@ -24,7 +24,7 @@ export default function AccessCode() {
       <div className="my-auto flex flex-col gap-3 py-6">
         <CodeInput defaultValue="472" nextHref={href("04-1")} />
         <p className="text-center text-[12px] leading-[1.32] font-medium text-text-secondary">
-          You can paste the code · resend in 0:30
+          You can paste the code. Resend in 0:30
         </p>
       </div>
     </PhoneScreen>

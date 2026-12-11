@@ -76,8 +76,8 @@ function SignUpAtPaymentForm() {
       }
     >
       <p className="text-[11px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary">
-        {activityLabel(session).toUpperCase()} · {duration(session.durationMin).toUpperCase()}
-        {session.gear && q.breakdown.find((r) => r.key === "gear")!.amount > 0 ? " · WITH GEAR" : ""}
+        {activityLabel(session).toUpperCase()}, {duration(session.durationMin).toUpperCase()}
+        {session.gear && q.breakdown.find((r) => r.key === "gear")!.amount > 0 ? ", WITH GEAR" : ""}
       </p>
       <p className="text-[72px] leading-[1.04] font-bold tracking-[-0.03em]" suppressHydrationWarning>
         {eur(q.total)}

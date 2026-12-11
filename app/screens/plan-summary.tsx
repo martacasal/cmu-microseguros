@@ -9,7 +9,7 @@ export function PlanSummary({ part }: { part: "activity" | "footer" }) {
   if (part === "activity") return <>{activityLabel(session)}</>
   return (
     <span suppressHydrationWarning>
-      {duration(session.durationMin)} · up to {eur(sessionPrice(session, now).total)}
+      {duration(session.durationMin)}, up to {eur(sessionPrice(session, now).total)}
     </span>
   )
 }

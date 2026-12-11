@@ -69,7 +69,7 @@ export default async function QuotePage({ params }: PageProps<"/quote/[sport]/[m
           <Link href="/quote" className={link}>
             PULSE price list
           </Link>{" "}
-          · quote
+          / quote
         </p>
         <h1 className="type-display-l">
           {durationLabel(minutes)} of {label.toLowerCase()}: {eur(q.total)}

@@ -31,7 +31,7 @@ export default function PriceList() {
   return (
     <main className="mx-auto flex max-w-3xl flex-col gap-10 px-4 py-10 sm:px-8">
       <header className="flex flex-col gap-3">
-        <p className="type-overline text-text-secondary">PULSE · accident insurance for sport</p>
+        <p className="type-overline text-text-secondary">PULSE, accident insurance for sport</p>
         <h1 className="type-display-l">Price list</h1>
         <p className="type-body-l text-text-secondary">
           Turn cover on for one session, pay only for the minutes you&apos;re covered. Prices below are for a

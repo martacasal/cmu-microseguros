@@ -116,14 +116,14 @@ export default function TurnOn() {
           RISK_TONE[risk]
         )}
       >
-        {RISK_LABEL[risk]} · {RISK_NOTE[activity]}
+        {RISK_LABEL[risk]}: {RISK_NOTE[activity]}
       </RiskBanner>
       <div className="flex flex-col gap-3.5 rounded-[28px] bg-surface-card px-5 py-[18px]">
         <div className="flex items-center gap-2">
           <div className="flex flex-1 flex-col gap-0.5">
             <p className="text-[44px] leading-[1.04] font-bold tracking-[-0.03em] tabular-nums">{duration(minutes)}</p>
             <p className="text-[13px] leading-[1.32] font-medium text-text-secondary">
-              until {hhmm(now + minutes * 60000)} · {SLOT_MINUTES}-min slots · max. {duration(MAX_MINUTES)}
+              until {hhmm(now + minutes * 60000)}, in {SLOT_MINUTES}-min slots, up to {duration(MAX_MINUTES)}
             </p>
           </div>
           <RoundButton
@@ -156,7 +156,7 @@ export default function TurnOn() {
           <div className="flex flex-1 flex-col gap-0.5 leading-[1.32]">
             <p className="text-[15px] font-semibold">Cover my gear</p>
             <p className="text-[12px] font-medium text-text-secondary">
-              + {eur(gearFee)} · {gearName(activity)}
+              + {eur(gearFee)} for your {gearName(activity)}
             </p>
           </div>
           <button
@@ -184,11 +184,11 @@ export default function TurnOn() {
         <p className="text-[32px] leading-[1.04] font-bold tracking-[-0.03em] tabular-nums">{eur(q.total)}</p>
         {credit > 0 && (
           <p className="text-[13px] font-semibold text-text-secondary-on-info">
-            − {eur(payWithCredit(q.total, credit).applied)} credit · you pay {eur(payWithCredit(q.total, credit).toPay)}
+            − {eur(payWithCredit(q.total, credit).applied)} credit, you pay {eur(payWithCredit(q.total, credit).toPay)}
           </p>
         )}
         <p className="text-[13px] font-medium text-text-secondary-on-info">
-          {duration(minutes)} · {why.join(" · ")}. {floor}
+          {duration(minutes)}, {why.join(", ")}. {floor}
         </p>
       </div>
     </PhoneScreen>

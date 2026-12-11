@@ -51,7 +51,7 @@ export default function GetHelp() {
             {n.active ? "Your cover stays on." : "112 works whether you're covered or not."}
           </p>
           <CtaButton variant="danger" className="text-center" onClick={() => setStep("112")}>
-            Call 112 · emergency
+            Call 112 for an emergency
           </CtaButton>
           <p className="w-full text-[12px] leading-[1.32] font-medium text-text-secondary">
             Serious injury or immediate danger. Works without mobile data.
@@ -83,7 +83,7 @@ export default function GetHelp() {
       {step === "24h" && (
         <div role="dialog" aria-label="Calling the 24h line" className={SHEET}>
           <span className="h-[5px] w-10 rounded-[3px] bg-border-subtle" />
-          <span className="flex size-20 items-center justify-center rounded-full bg-surface-brand text-[13px] font-bold text-text-inverse">
+          <span className="flex size-20 items-center justify-center rounded-full bg-surface-info text-[13px] font-bold text-surface-brand">
             24h
           </span>
           <p className="font-title text-[28px] leading-[1.04] font-bold tracking-[-0.005em] text-balance">PULSE assistance line</p>

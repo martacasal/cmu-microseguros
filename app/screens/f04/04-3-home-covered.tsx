@@ -25,12 +25,12 @@ export default function HomeCovered() {
     >
       <p className="flex items-center gap-2 text-[11px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary uppercase">
         <span className="size-2 rounded-full bg-status-covered" aria-hidden />
-        {activityLabel(n.session)} · {n.session.place}
+        {activityLabel(n.session)} at {n.session.place}
       </p>
       <ScreenTitle>You&apos;re covered</ScreenTitle>
       <InfoCard variant="brand" overline={<LiveOverline>Time left</LiveOverline>}>
-        <span className="text-[72px] leading-[1.04] font-bold tracking-[-0.03em] text-text-inverse tabular-nums">{n.time}</span>
-        <span className="text-[14px] leading-[1.32] font-medium text-text-inverse-muted">Until {n.end} · {n.spentLabel} so far</span>
+        <span className="text-[72px] leading-[1.04] font-bold tracking-[-0.03em] tabular-nums">{n.time}</span>
+        <span className="text-[14px] leading-[1.32] font-medium text-text-secondary-on-info">Until {n.end}, {n.spentLabel} so far</span>
       </InfoCard>
       <div className="flex gap-2">
         <Link

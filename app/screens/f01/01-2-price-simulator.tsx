@@ -48,10 +48,10 @@ export default function PriceSimulator() {
   const riskText = `${RISK_LABEL[q.risk]} ×${RISK_LEVEL_FACTOR[q.risk]}`
   const note =
     q.breakdown.some((r) => r.key === "minimum")
-      ? `${riskText} · includes the ${eur(2.5)} minimum.`
+      ? `${riskText}. Includes the ${eur(2.5)} minimum.`
       : q.billedMinutes > minutes
-        ? `${riskText} · billed for at least ${duration(MIN_MINUTES)}.`
-        : `${riskText} · billed by the minute; unused minutes stay as credit.`
+        ? `${riskText}. Billed for at least ${duration(MIN_MINUTES)}.`
+        : `${riskText}. Billed by the minute; unused minutes stay as credit.`
 
   return (
     <PhoneScreen
@@ -93,7 +93,7 @@ export default function PriceSimulator() {
           <div className="flex flex-1 flex-col gap-0.5">
             <p className="text-[44px] leading-[1.04] font-bold tracking-[-0.03em]">{duration(minutes)}</p>
             <p className="text-[13px] leading-[1.32] font-medium text-text-secondary" suppressHydrationWarning>
-              until {hhmm(now + minutes * 60000)} · {SLOT_MINUTES}-min slots · max. {duration(MAX_MINUTES)}
+              until {hhmm(now + minutes * 60000)}, in {SLOT_MINUTES}-min slots, up to {duration(MAX_MINUTES)}
             </p>
           </div>
           <RoundButton
@@ -126,11 +126,11 @@ export default function PriceSimulator() {
         <div aria-live="polite">
           <InfoCard
             variant="info"
-            overline={`Estimate · ${activityLabel(session)}`}
+            overline={`${activityLabel(session)} estimate`}
             title={
               <span className="text-[40px] leading-[1.04] font-bold tracking-[-0.03em] tabular-nums">{eur(q.total)}</span>
             }
-            description={`${duration(minutes)} · ${note}`}
+            description={`${duration(minutes)}, ${note}`}
           />
         </div>
       )}

@@ -11,10 +11,10 @@ export default function Watch() {
   return (
     <PhoneScreen header={false} logo={false} className="bg-surface-muted" contentClassName="pt-3">
       <div aria-hidden className="h-[30px] shrink-0" />
-      <div className="flex flex-col gap-1.5 rounded-[28px] bg-surface-brand p-[18px] text-text-inverse">
-        <p className="text-[11px] leading-[1.32] font-semibold tracking-[0.06em] text-text-inverse-muted">PULSE · WATCH</p>
-        <p className="text-[72px] leading-[1.04] font-bold tracking-[-0.03em] text-text-inverse tabular-nums">{n.time}</p>
-        <p className="text-[14px] leading-[1.32] font-medium text-text-inverse-muted">Covered until {n.end} · hold for SOS</p>
+      <div className="flex flex-col gap-1.5 rounded-[28px] bg-surface-info p-[18px] text-text-primary">
+        <p className="text-[11px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary-on-info">PULSE WATCH</p>
+        <p className="text-[72px] leading-[1.04] font-bold tracking-[-0.03em] text-text-primary tabular-nums">{n.time}</p>
+        <p className="text-[14px] leading-[1.32] font-medium text-text-secondary-on-info">Covered until {n.end}. Hold for SOS.</p>
       </div>
       <div className="flex flex-col gap-1.5 rounded-[28px] bg-surface-warning p-[18px] leading-[1.32]">
         <p className="text-[11px] font-semibold tracking-[0.06em] text-gray-700">FALL DETECTED?</p>

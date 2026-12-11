@@ -8,7 +8,7 @@ import { HoldToStop } from "./hold-to-stop"
 import { historyId, useHomeId, useStore } from "@/lib/session-store"
 
 /**
- * v2/Nav · floating navy bar: Home · Turn on (empty shield) or Covered (shield ✓, hold to stop) · History.
+ * v2/Nav · floating navy bar: Home · Turn on (shield ✓, blue) or Covered (shield ✓, light blue, hold to stop) · History.
  * Every item has a visible label, not only an icon.
  * The main action is a 92px button raised above the bar; an empty slot keeps it clear of the side buttons.
  * Home goes to the covered home (04.3) during a session and to 04.1 otherwise, unless homeHref is given.
@@ -59,7 +59,7 @@ function BottomNav({
           aria-label="Turn on cover"
           className="absolute top-1/2 left-1/2 flex size-[92px] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center gap-1 rounded-full bg-surface-accent text-text-on-accent ring-[6px] ring-surface-page transition-colors hover:bg-indigo-600"
         >
-          <Icon name="shield-empty" box={34} />
+          <Icon name="shield" box={34} />
           <span className="text-[13px] leading-none font-semibold">Turn on</span>
         </Link>
       )}

@@ -16,7 +16,6 @@ const ICONS = {
   history: [15.9849, 16.0006],
   shield: [18.1567, 21.4067],
   "shield-x": [18.1567, 21.4067],
-  "shield-empty": [18.1567, 21.4067],
   check: [11.9333, 8.93333],
   mic: [14, 19],
 } as const

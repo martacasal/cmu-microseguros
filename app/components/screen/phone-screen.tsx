@@ -27,6 +27,15 @@ const toneBg: Record<Tone, string> = {
 }
 
 /** Gradient above a pinned footer, in the screen's background, so content fades out under it. */
+/** Tint under the blur behind the floating nav, in the screen's background. */
+const toneTint: Record<Tone, string> = {
+  default: "from-surface-page/85",
+  inverse: "from-surface-inverse/85",
+  brand: "from-surface-brand/85",
+  accent: "from-surface-accent/85",
+  info: "from-surface-info/85",
+}
+
 const toneFade: Record<Tone, string> = {
   default: "before:from-surface-page",
   inverse: "before:from-surface-inverse",
@@ -124,6 +133,18 @@ function PhoneScreen({
         >
           {footer}
         </footer>
+      )}
+      {nav && (
+        // Content scrolling under the floating nav goes soft instead of colliding with it: a blur that
+        // fades in towards the bottom, tinted with the screen's own background.
+        <div
+          aria-hidden
+          className={cn(
+            "pointer-events-none fixed inset-x-0 bottom-0 z-20 h-[190px] bg-linear-to-t to-transparent backdrop-blur-md",
+            "[mask-image:linear-gradient(to_top,black_45%,transparent)] [-webkit-mask-image:linear-gradient(to_top,black_45%,transparent)]",
+            toneTint[tone]
+          )}
+        />
       )}
       {nav && (
         <div className="pointer-events-none fixed inset-x-0 bottom-[54px] z-30 flex justify-center *:pointer-events-auto">

@@ -28,10 +28,10 @@ export default function WhatsCovered() {
     >
       <ScreenTitle size={32}>Covered this session</ScreenTitle>
       <div className="flex gap-2">
-        <CoverItem covered title="Medical treatment" className="h-[120px] flex-1">
+        <CoverItem covered title="Medical treatment" className="min-h-[120px] flex-1">
           appointments, tests, up to {eur0(COVER_LIMITS.treatment)}
         </CoverItem>
-        <CoverItem covered title="Disability" className="h-[120px] flex-1">
+        <CoverItem covered title="Disability" className="min-h-[120px] flex-1">
           lump sum up to {eur0(COVER_LIMITS.disability)} if there are lasting effects
         </CoverItem>
       </div>
@@ -42,10 +42,10 @@ export default function WhatsCovered() {
       )}
       <p className="text-[11px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary uppercase">Not covered</p>
       <div className="flex gap-2">
-        <CoverItem covered={false} title="Outside your slot" className="h-[120px] flex-1">
+        <CoverItem covered={false} title="Outside your slot" className="min-h-[120px] flex-1">
           <span suppressHydrationWarning>before {hhmm(start)} or after {hhmm(end)}</span>
         </CoverItem>
-        <CoverItem covered={false} title="Federation" className="h-[120px] flex-1">
+        <CoverItem covered={false} title="Federation" className="min-h-[120px] flex-1">
           federation events and training
         </CoverItem>
       </div>

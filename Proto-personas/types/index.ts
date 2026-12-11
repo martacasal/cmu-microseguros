@@ -44,6 +44,15 @@ export interface ResearchFoundation {
   screenerQuestions: string[];
 }
 
+/** What the survey (data/research_basis/survey.json) says about this persona's hypotheses, in order. */
+export type SurveyStatus = "confirmada" | "parcial" | "refutada" | "sem-dados";
+
+export interface SurveyEvidence {
+  summary: string;
+  hypotheses: { status: SurveyStatus; evidence: string }[];
+  updates: string[];
+}
+
 export interface Persona {
   id: string;
   name: string;
@@ -63,6 +72,7 @@ export interface Persona {
   goalsAndMotivations: string[];
   pulsoFit: PulsoFit;
   researchFoundation: ResearchFoundation;
+  surveyEvidence?: SurveyEvidence;
 }
 
 export interface JourneyStage {

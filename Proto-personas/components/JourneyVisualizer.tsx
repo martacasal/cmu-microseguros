@@ -104,7 +104,7 @@ export const JourneyVisualizer: React.FC<JourneyVisualizerProps> = ({
       {/* Persona Journey Switcher & Export Actions */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-slate-400 mr-2">
+          <span className="text-xs font-bold text-slate-400 mr-2">
             Jornada de:
           </span>
           {Object.entries(personaMeta).map(([id, meta]) => {
@@ -118,7 +118,7 @@ export const JourneyVisualizer: React.FC<JourneyVisualizerProps> = ({
                 }}
                 className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full text-sm font-semibold transition-all ${
                   isSelected
-                    ? "bg-slate-900 text-white shadow-md ring-2 ring-teal-500/50"
+                    ? "bg-slate-900 text-white ring-2 ring-teal-500/50"
                     : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"
                 }`}
               >
@@ -134,7 +134,7 @@ export const JourneyVisualizer: React.FC<JourneyVisualizerProps> = ({
         <div className="flex items-center gap-2">
           <button
             onClick={handleCopyMarkdown}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 shadow-2xs transition-all"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-all"
           >
             {copied ? (
               <>
@@ -150,7 +150,7 @@ export const JourneyVisualizer: React.FC<JourneyVisualizerProps> = ({
           </button>
           <button
             onClick={handleDownloadMarkdown}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 shadow-2xs transition-all"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-all"
           >
             <Download className="w-3.5 h-3.5 text-slate-500" />
             <span>Descarregar .md</span>
@@ -159,12 +159,12 @@ export const JourneyVisualizer: React.FC<JourneyVisualizerProps> = ({
       </div>
 
       {/* Scenario Overview */}
-      <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs flex items-start gap-4">
+      <div className="bg-white p-5 rounded-2xl flex items-start gap-4">
         <div className="w-10 h-10 rounded-xl bg-teal-50 border border-teal-200 flex items-center justify-center text-teal-700 shrink-0">
           <Compass className="w-5 h-5" />
         </div>
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-teal-700">
+          <span className="text-xs font-bold text-teal-700">
             Cenário do Consumidor
           </span>
           <h3 className="text-base font-bold text-slate-900">{journey.scenario}</h3>
@@ -172,15 +172,15 @@ export const JourneyVisualizer: React.FC<JourneyVisualizerProps> = ({
       </div>
 
       {/* NOVO: Curva Emocional Interativa (Padrão de Ouro NN/g) */}
-      <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+      <div className="bg-white p-5 rounded-2xl space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <TrendingUp className="w-4 h-4 text-teal-600" />
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700">
+            <h4 className="text-xs font-bold text-slate-700">
               Curva Emocional ao Longo da Experiência (NN/g Sentiment Curve)
             </h4>
           </div>
-          <span className="text-[11px] text-slate-400">
+          <span className="text-xs text-slate-400">
             Altos e baixos emocionais em cada fase da jornada
           </span>
         </div>
@@ -215,27 +215,27 @@ export const JourneyVisualizer: React.FC<JourneyVisualizerProps> = ({
                   onClick={() => setActiveStageNumber(st.stageNumber)}
                   className={`p-3 rounded-xl border text-center transition-all flex flex-col items-center justify-between min-h-[110px] ${
                     isSelected
-                      ? "ring-2 ring-teal-500 shadow-md " + sentimentBg
+                      ? "ring-2 ring-teal-500 " + sentimentBg
                       : "bg-slate-50 hover:bg-white border-slate-200"
                   }`}
                 >
-                  <span className="text-[10px] font-extrabold uppercase text-slate-400">
+                  <span className="text-xs font-extrabold text-slate-400">
                     Fase {st.stageNumber}
                   </span>
 
                   <div className="my-1 flex flex-col items-center">
                     <div
-                      className={`w-7 h-7 rounded-full flex items-center justify-center font-bold text-xs shadow-xs ${sentimentColor}`}
+                      className={`w-7 h-7 rounded-full flex items-center justify-center font-bold text-xs ${sentimentColor}`}
                     >
                       <SentimentIcon className="w-4 h-4" />
                     </div>
-                    <span className="text-[10px] font-bold text-slate-700 mt-1 line-clamp-1">
+                    <span className="text-xs font-bold text-slate-700 mt-1 line-clamp-1">
                       {st.emotions.split(",")[0]}
                     </span>
                   </div>
 
                   <span
-                    className={`text-[9px] font-semibold px-1.5 py-0.5 rounded-md ${
+                    className={`text-xs font-semibold px-1.5 py-0.5 rounded-md ${
                       score > 0
                         ? "text-emerald-700 bg-emerald-100"
                         : score < 0
@@ -262,14 +262,14 @@ export const JourneyVisualizer: React.FC<JourneyVisualizerProps> = ({
               onClick={() => setActiveStageNumber(stage.stageNumber)}
               className={`p-3 rounded-xl border text-left transition-all relative overflow-hidden ${
                 isActive
-                  ? "bg-slate-900 text-white border-slate-900 shadow-md ring-2 ring-teal-500/50"
+                  ? "bg-slate-900 text-white border-slate-900 ring-2 ring-teal-500/50"
                   : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50 hover:border-slate-300"
               }`}
             >
               <div className="flex items-center justify-between mb-1">
                 <span
-                  className={`text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded-md ${
-                    isActive ? "bg-teal-500 text-slate-950" : "bg-slate-100 text-slate-600"
+                  className={`text-xs font-extrabold px-1.5 py-0.5 rounded-md ${
+                    isActive ? "bg-teal-500 text-white" : "bg-slate-100 text-slate-600"
                   }`}
                 >
                   Fase {stage.stageNumber}
@@ -285,7 +285,7 @@ export const JourneyVisualizer: React.FC<JourneyVisualizerProps> = ({
       </div>
 
       {/* Current Stage Deep Dive Card */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+      <div className="bg-white rounded-2xl p-6 sm:p-8 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
           <div>
             <div className="flex items-center gap-2 mb-1">
@@ -300,18 +300,18 @@ export const JourneyVisualizer: React.FC<JourneyVisualizerProps> = ({
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-slate-400 uppercase">Estado Emocional:</span>
-            <span className="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-800 border border-slate-200">
+            <span className="text-xs font-bold text-slate-400">Estado Emocional:</span>
+            <span className="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-800">
               {currentStage.emotions}
             </span>
           </div>
         </div>
 
         {/* User Thoughts & Speech Bubble */}
-        <div className="bg-slate-50 border border-slate-200 p-4 rounded-xl flex items-start gap-3">
+        <div className="bg-slate-50 p-4 rounded-xl flex items-start gap-3">
           <MessageCircle className="w-5 h-5 text-teal-600 shrink-0 mt-0.5" />
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-0.5">
+            <span className="text-xs font-bold text-slate-400 block mb-0.5">
               O que passa pela mente do utilizador (Mindset & Citação)
             </span>
             <p className="text-sm font-serif italic text-slate-800">{currentStage.thoughts}</p>
@@ -321,7 +321,7 @@ export const JourneyVisualizer: React.FC<JourneyVisualizerProps> = ({
         {/* User Actions & Touchpoints Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+            <h4 className="text-xs font-bold text-slate-500 flex items-center gap-1.5">
               <CheckCircle className="w-4 h-4 text-teal-600" />
               Ações Concretas do Utilizador
             </h4>
@@ -329,7 +329,7 @@ export const JourneyVisualizer: React.FC<JourneyVisualizerProps> = ({
               {currentStage.userActions.map((action, i) => (
                 <li
                   key={i}
-                  className="text-xs text-slate-700 bg-slate-50 p-3 rounded-lg border border-slate-100 flex items-start gap-2"
+                  className="text-xs text-slate-700 bg-slate-50 p-3 rounded-lg flex items-start gap-2"
                 >
                   <ChevronRight className="w-3.5 h-3.5 text-teal-600 shrink-0 mt-0.5" />
                   <span>{action}</span>
@@ -339,7 +339,7 @@ export const JourneyVisualizer: React.FC<JourneyVisualizerProps> = ({
           </div>
 
           <div className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+            <h4 className="text-xs font-bold text-slate-500 flex items-center gap-1.5">
               <MapPin className="w-4 h-4 text-teal-600" />
               Touchpoints (Pontos de Contacto)
             </h4>
@@ -347,7 +347,7 @@ export const JourneyVisualizer: React.FC<JourneyVisualizerProps> = ({
               {currentStage.touchpoints.map((tp, i) => (
                 <span
                   key={i}
-                  className="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 font-semibold text-xs border border-slate-200"
+                  className="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 font-semibold text-xs"
                 >
                   {tp}
                 </span>
@@ -359,7 +359,7 @@ export const JourneyVisualizer: React.FC<JourneyVisualizerProps> = ({
         {/* Pain Points vs Pulso Opportunities at this Stage */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-slate-100">
           <div className="bg-rose-50/50 border border-rose-200/60 p-5 rounded-xl space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-rose-900 flex items-center gap-1.5">
+            <h4 className="text-xs font-bold text-rose-900 flex items-center gap-1.5">
               <AlertCircle className="w-4 h-4 text-rose-600" />
               Dores & Fricções nesta Fase
             </h4>
@@ -373,7 +373,7 @@ export const JourneyVisualizer: React.FC<JourneyVisualizerProps> = ({
           </div>
 
           <div className="bg-teal-50/50 border border-teal-200/60 p-5 rounded-xl space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-teal-900 flex items-center gap-1.5">
+            <h4 className="text-xs font-bold text-teal-900 flex items-center gap-1.5">
               <Lightbulb className="w-4 h-4 text-teal-600" />
               Oportunidades de Produto Pulso
             </h4>

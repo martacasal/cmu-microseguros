@@ -22,7 +22,25 @@ O projeto implementa **3 Personas Alvo** e **1 Anti-Persona**, fundamentadas nas
 | **Tiago Ferreira** | **Alvo Core** | 31 anos, Lisboa | Surf na Ericeira, corrida urbana | Decisão espontânea (< 2h), ativação em 45s, aversão a fidelização anual de 25€/mês. |
 | **Rita Magalhães** | **Secundária** | 42 anos, Braga | BTT e trail em serra, com o filho | Proteção familiar/dependentes, agendamento prévio, cobertura de salvamento e resgate. |
 | **Joana Vasconcelos** | **Secundária** | 36 anos, Porto | Handbike e canoagem adaptada | Acessibilidade digital (WCAG AAA), não-discriminação e seguro agnóstico a lesões prévias. |
-| **Maria do Carmo Santos** | **ANTI-PERSONA** | 64 anos, Sintra | Caminhadas de grupo lentas | Fora do público-alvo (18-40), recusa de pagamentos móveis, exigência de balcão e saída graciosa (*graceful off-ramp*). |
+| **Maria do Carmo Santos** | **ANTI-PERSONA** | 64 anos, Sintra | Caminhadas de grupo lentas | Recusa pagamentos móveis e exige balcão: a fronteira é o canal, não a idade (o survey mostra interesse igual dos 25 aos 64). Saída graciosa (*graceful off-ramp*). |
+
+---
+
+## 📊 Survey (primária, out–nov 2026)
+
+**34 respostas completas** (38 começaram) ao survey *Pulso: respostas do survey*. Os números agregados estão em `data/research_basis/survey.json` (sem respostas individuais) e o resumo em `artifacts/survey/resultados_survey.md`. No site, a aba **Survey** mostra os resultados e cada persona mostra o que o survey confirma ou contraria nas suas hipóteses.
+
+Principais conclusões:
+- **O dia a dia domina, não o desporto radical.** A atividade principal é ginásio ou treino ao ar livre (10) e caminhada ou trilho (10). Surf aparece em 2. O produto deve abrir com caminhada, corrida e treino, e tratar o surf como caso de alto risco.
+- **Falsa sensação de cobertura.** 24 de 34 têm seguro de saúde, mas a certeza de que cobre um acidente na atividade é de 2,6 em 5. Das 21 pessoas a quem perguntámos, 9 não sabem se o seguro de saúde paga.
+- **O risco não está na cabeça das pessoas.** A probabilidade de se magoar nos próximos 12 meses é avaliada em 2,0 em 5, e 22 de 34 nunca pensaram no que aconteceria. Quem pensou, fê-lo antes de uma viagem (7) ou depois de alguém se magoar (4).
+- **O conceito percebe-se à primeira.** 85% acertam quando o seguro fica ativo (29 de 34) e 88% o que cobre (30 de 34). A explicação curta funciona.
+- **Interesse alto, uso concreto baixo.** Só 5 de 34 lembram uma atividade em que teriam usado algo assim: surf numa viagem, aulas de surf, o Caminho de Santiago sem guia, bicicleta e bricolage.
+- **Preço é a primeira hesitação.** 20 de 34 hesitariam pelo preço. O valor mais escolhido para um dia de cobertura é 1 a 2 € (12); 6 não fazem ideia. Os 25–34 aceitam mais: 5 de 10 escolhem 5 a 10 €.
+- **Confiança no momento de pedir ajuda.** Depois do preço vêm não perceber o que cobre (13), não achar que precisa (12) e medo de que o pedido de ajuda não funcione (9). O comentário mais longo diz que a qualidade de um seguro se vê quando é preciso acioná-lo.
+- **A idade não separa quem quer de quem não quer.** O maior grupo tem 45 a 54 anos (14) e o interesse é parecido em todas as idades: 3,5 a 4,0 em 5. O único sinal de rejeição forte vem da pessoa com 65 a 74 anos (conforto na app 1 em 5).
+
+> Amostra de conveniência: 10 das 34 pessoas trabalham em Design ou UX e 26 vivem na Área Metropolitana de Lisboa. Os números indicam tendências, não representam a população portuguesa.
 
 ---
 

@@ -64,13 +64,13 @@ export const AntiPersonaStudio: React.FC<AntiPersonaStudioProps> = ({
   return (
     <div className="space-y-6">
       {/* Introduction Banner: The Power of Anti-Personas (NN/g) */}
-      <div className="bg-slate-900 text-white p-6 sm:p-8 rounded-2xl relative overflow-hidden shadow-sm">
+      <div className="bg-slate-900 text-white p-6 sm:p-8 rounded-2xl relative overflow-hidden">
         <div className="max-w-3xl space-y-3 relative z-10">
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-rose-500 text-white font-extrabold text-[10px] tracking-wider uppercase">
+            <span className="px-2.5 py-0.5 rounded-full bg-rose-500 text-white font-extrabold text-xs">
               Normas NN/g
             </span>
-            <span className="text-teal-400 font-semibold text-xs uppercase tracking-wider">
+            <span className="text-teal-400 font-semibold text-xs">
               Análise de Fronteira e Exclusão Estratégica
             </span>
           </div>
@@ -84,14 +84,14 @@ export const AntiPersonaStudio: React.FC<AntiPersonaStudioProps> = ({
           <div className="pt-2 flex flex-wrap gap-3">
             <button
               onClick={onOpenChatWithAntiPersona}
-              className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-2 shadow-md"
+              className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs transition-all flex items-center gap-2"
             >
               <span>Interagir com a Maria</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
             <button
               onClick={onOpenChatWithAnalyst}
-              className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-300 border border-slate-700 font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-2"
+              className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-300 border border-slate-700 font-bold text-xs transition-all flex items-center gap-2"
             >
               <span>Perguntar ao Investigador UX</span>
               <HelpCircle className="w-3.5 h-3.5" />
@@ -101,11 +101,11 @@ export const AntiPersonaStudio: React.FC<AntiPersonaStudioProps> = ({
       </div>
 
       {/* NOVO: Simulador Interativo de Screener de Qualificação */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+      <div className="bg-white rounded-2xl p-6 sm:p-8 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="px-2 py-0.5 rounded-md bg-teal-100 text-teal-800 text-[10px] font-extrabold uppercase">
+              <span className="px-2 py-0.5 rounded-md bg-teal-100 text-teal-800 text-xs font-extrabold">
                 Simulador Interativo
               </span>
               <h3 className="text-lg font-bold text-slate-900">
@@ -137,7 +137,7 @@ export const AntiPersonaStudio: React.FC<AntiPersonaStudioProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* Question 1: Idade */}
           <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
-            <label className="text-xs font-bold text-slate-800 uppercase block">
+            <label className="text-xs font-bold text-slate-800 block">
               1. Qual é a sua idade?
             </label>
             <select
@@ -146,21 +146,21 @@ export const AntiPersonaStudio: React.FC<AntiPersonaStudioProps> = ({
                 setScreenerAge(e.target.value);
                 setScreenerResult(null);
               }}
-              className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs bg-white text-slate-900 focus:ring-2 focus:ring-teal-500"
+              className="w-full px-3 py-2 rounded-lg text-xs bg-slate-50 text-slate-900 focus:ring-2 focus:ring-teal-500"
             >
               <option value="16">Menos de 18 anos</option>
               <option value="31">18 a 40 anos (ex: 31 anos)</option>
               <option value="42">41 a 55 anos (ex: 42 anos)</option>
               <option value="64">Mais de 55 anos (ex: 64 anos)</option>
             </select>
-            <span className="text-[10px] text-slate-400 block">
+            <span className="text-xs text-slate-400 block">
               Critério: 18 a 40 anos (foco desportivo v1)
             </span>
           </div>
 
           {/* Question 2: Prática Desportiva */}
           <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
-            <label className="text-xs font-bold text-slate-800 uppercase block">
+            <label className="text-xs font-bold text-slate-800 block">
               2. Modalidade & Contexto
             </label>
             <select
@@ -169,21 +169,21 @@ export const AntiPersonaStudio: React.FC<AntiPersonaStudioProps> = ({
                 setScreenerSport(e.target.value);
                 setScreenerResult(null);
               }}
-              className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs bg-white text-slate-900 focus:ring-2 focus:ring-teal-500"
+              className="w-full px-3 py-2 rounded-lg text-xs bg-slate-50 text-slate-900 focus:ring-2 focus:ring-teal-500"
             >
               <option value="surf">Desporto individual ao ar livre (Surf, Corrida, BTT)</option>
               <option value="caminhada">Caminhada recreativa lenta informal</option>
               <option value="ginasio">Apenas ginásio / espaço fechado</option>
               <option value="federado">Atleta federado em competição</option>
             </select>
-            <span className="text-[10px] text-slate-400 block">
+            <span className="text-xs text-slate-400 block">
               Critério: Não federado e outdoor
             </span>
           </div>
 
           {/* Question 3: Pagamento & Gestão */}
           <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
-            <label className="text-xs font-bold text-slate-800 uppercase block">
+            <label className="text-xs font-bold text-slate-800 block">
               3. Preferência de Contratação
             </label>
             <select
@@ -192,12 +192,12 @@ export const AntiPersonaStudio: React.FC<AntiPersonaStudioProps> = ({
                 setScreenerPayment(e.target.value);
                 setScreenerResult(null);
               }}
-              className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs bg-white text-slate-900 focus:ring-2 focus:ring-teal-500"
+              className="w-full px-3 py-2 rounded-lg text-xs bg-slate-50 text-slate-900 focus:ring-2 focus:ring-teal-500"
             >
               <option value="mobile">100% digital na app (MB Way / Apple Pay em &lt; 60s)</option>
               <option value="balcao">Balcão físico com dinheiro ou talão de Multibanco</option>
             </select>
-            <span className="text-[10px] text-slate-400 block">
+            <span className="text-xs text-slate-400 block">
               Critério: Checkout instantâneo móvel
             </span>
           </div>
@@ -207,7 +207,7 @@ export const AntiPersonaStudio: React.FC<AntiPersonaStudioProps> = ({
         <div className="flex justify-center">
           <button
             onClick={handleRunScreener}
-            className="px-6 py-2.5 rounded-xl bg-slate-900 text-white font-bold text-xs uppercase tracking-wider hover:bg-slate-800 transition-all shadow-sm flex items-center gap-2"
+            className="px-6 py-2.5 rounded-xl bg-slate-900 text-white font-bold text-xs hover:bg-slate-800 transition-all flex items-center gap-2"
           >
             <Sparkles className="w-4 h-4 text-teal-400" />
             <span>Processar Triagem no Algoritmo</span>
@@ -236,8 +236,8 @@ export const AntiPersonaStudio: React.FC<AntiPersonaStudioProps> = ({
               <div className="space-y-1">
                 <h4 className="font-bold text-sm">
                   {screenerResult === "pass"
-                    ? "✅ Perfil Aprovado: Target Core do Pulso"
-                    : "❌ Perfil Desqualificado: Encaminhado para Saída Graciosa (Off-Ramp)"}
+                    ? "Perfil Aprovado: Target Core do Pulso"
+                    : "Perfil Desqualificado: Encaminhado para Saída Graciosa (Off-Ramp)"}
                 </h4>
                 <p className="text-xs">
                   {screenerResult === "pass"
@@ -252,7 +252,7 @@ export const AntiPersonaStudio: React.FC<AntiPersonaStudioProps> = ({
 
       {/* The 4 Disqualifiers Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-xl border border-rose-200 shadow-2xs space-y-2">
+        <div className="bg-white p-5 rounded-xl border border-rose-200 space-y-2">
           <div className="w-8 h-8 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-sm">
             1
           </div>
@@ -262,7 +262,7 @@ export const AntiPersonaStudio: React.FC<AntiPersonaStudioProps> = ({
           </p>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-rose-200 shadow-2xs space-y-2">
+        <div className="bg-white p-5 rounded-xl border border-rose-200 space-y-2">
           <div className="w-8 h-8 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-sm">
             2
           </div>
@@ -272,7 +272,7 @@ export const AntiPersonaStudio: React.FC<AntiPersonaStudioProps> = ({
           </p>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-rose-200 shadow-2xs space-y-2">
+        <div className="bg-white p-5 rounded-xl border border-rose-200 space-y-2">
           <div className="w-8 h-8 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-sm">
             3
           </div>
@@ -282,7 +282,7 @@ export const AntiPersonaStudio: React.FC<AntiPersonaStudioProps> = ({
           </p>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-rose-200 shadow-2xs space-y-2">
+        <div className="bg-white p-5 rounded-xl border border-rose-200 space-y-2">
           <div className="w-8 h-8 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-sm">
             4
           </div>
@@ -294,7 +294,7 @@ export const AntiPersonaStudio: React.FC<AntiPersonaStudioProps> = ({
       </div>
 
       {/* Side-by-Side Comparison: What happens if we try to serve Maria? */}
-      <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-6">
+      <div className="bg-white p-6 sm:p-8 rounded-2xl space-y-6">
         <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
           <AlertOctagon className="w-5 h-5 text-rose-600" />
           O Que Aconteceria se o Pulso Tentasse Adaptar o Produto à Maria?
@@ -302,8 +302,8 @@ export const AntiPersonaStudio: React.FC<AntiPersonaStudioProps> = ({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="p-5 rounded-xl bg-rose-50 border border-rose-200 space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-rose-900">
-              ❌ Consequências Destrutivas para o Negócio
+            <h4 className="text-xs font-bold text-rose-900">
+              Consequências Destrutivas para o Negócio
             </h4>
             <ul className="space-y-2 text-xs text-rose-950">
               <li className="flex items-start gap-2">
@@ -322,8 +322,8 @@ export const AntiPersonaStudio: React.FC<AntiPersonaStudioProps> = ({
           </div>
 
           <div className="p-5 rounded-xl bg-teal-50 border border-teal-200 space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-teal-900">
-              ✅ A Decisão de Design Correta (Norma NN/g)
+            <h4 className="text-xs font-bold text-teal-900">
+              A Decisão de Design Correta (Norma NN/g)
             </h4>
             <ul className="space-y-2 text-xs text-teal-950">
               <li className="flex items-start gap-2">
@@ -372,7 +372,7 @@ export const AntiPersonaStudio: React.FC<AntiPersonaStudioProps> = ({
                   Obrigado pelo seu interesse no Pulso
                 </h5>
                 <p className="text-xs text-slate-300 leading-relaxed">
-                  A aplicação Pulso foi especificamente concebida para sessões desportivas pontuais de curta duração para desportistas entre os 18 e os 40 anos.
+                  A aplicação Pulso foi concebida para quem prefere tratar tudo no telemóvel, em sessões desportivas pontuais de curta duração.
                 </p>
               </div>
 
@@ -385,7 +385,7 @@ export const AntiPersonaStudio: React.FC<AntiPersonaStudioProps> = ({
                 </p>
               </div>
 
-              <button className="w-full py-2.5 rounded-xl bg-teal-500 text-slate-950 font-bold text-xs uppercase tracking-wider hover:bg-teal-400 transition-all">
+              <button className="w-full py-2.5 rounded-xl bg-teal-500 text-white font-bold text-xs hover:bg-teal-600 transition-all">
                 Conhecer Seguros Tradicionais Recomendados
               </button>
             </div>

@@ -16,19 +16,19 @@ export function SuggestionCard() {
   const now = useClock()
   const price = sessionPrice(session, now).total
   return (
-    <div className="flex flex-col gap-4 rounded-[28px] bg-surface-brand px-5 pt-[18px] pb-5 text-text-inverse">
+    <div className="flex flex-col gap-4 rounded-[28px] border-2 border-surface-brand bg-surface-card px-5 pt-[18px] pb-5">
       <div className="flex flex-col gap-1.5">
-        <span className="text-[11px] font-semibold tracking-[0.06em] text-text-inverse-muted uppercase">Same as last time?</span>
+        <span className="text-[11px] font-semibold tracking-[0.06em] text-text-secondary uppercase">Same as last time?</span>
         <span className="text-[24px] leading-[1.2] font-semibold tracking-[-0.015em] text-balance">
           {activityLabel(session)} at {session.place}
         </span>
-        <span className="text-[14px] leading-[1.32] font-medium text-text-inverse-muted" suppressHydrationWarning>
+        <span className="text-[14px] leading-[1.32] font-medium text-text-secondary" suppressHydrationWarning>
           {duration(session.durationMin)} · up to {eur(price)} · ends on its own
         </span>
       </div>
       <Link
         href={href("05-1")}
-        className="inline-flex h-12 items-center justify-center rounded-full bg-surface-card text-[16px] font-semibold text-text-primary transition-colors hover:bg-surface-subtle"
+        className="inline-flex h-12 items-center justify-center rounded-full bg-surface-brand text-[16px] font-semibold text-text-inverse transition-colors hover:bg-surface-brand/90"
       >
         Turn on cover
       </Link>
@@ -188,19 +188,19 @@ export const STARTER_STORIES: Story[] = [
  */
 export function FirstCoverCard() {
   return (
-    <div className="flex flex-col gap-4 rounded-[28px] bg-surface-brand px-5 pt-[18px] pb-5 text-text-inverse">
+    <div className="flex flex-col gap-4 rounded-[28px] border-2 border-surface-brand bg-surface-card px-5 pt-[18px] pb-5">
       <div className="flex flex-col gap-1.5">
-        <span className="text-[11px] font-semibold tracking-[0.06em] text-text-inverse-muted uppercase">Your first cover</span>
+        <span className="text-[11px] font-semibold tracking-[0.06em] text-text-secondary uppercase">Your first cover</span>
         <span className="text-[24px] leading-[1.2] font-semibold tracking-[-0.015em] text-balance">
           Pick an activity, see the price first
         </span>
-        <span className="text-[14px] leading-[1.32] font-medium text-text-inverse-muted">
+        <span className="text-[14px] leading-[1.32] font-medium text-text-secondary">
           Billed by the minute · ends on its own
         </span>
       </div>
       <Link
         href={href("05-1")}
-        className="inline-flex h-12 items-center justify-center rounded-full bg-surface-card text-[16px] font-semibold text-text-primary transition-colors hover:bg-surface-subtle"
+        className="inline-flex h-12 items-center justify-center rounded-full bg-surface-brand text-[16px] font-semibold text-text-inverse transition-colors hover:bg-surface-brand/90"
       >
         Turn on cover
       </Link>
@@ -231,7 +231,7 @@ export function HowItWorksCard() {
             <span
               className={cn(
                 "flex size-7 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold",
-                i === 0 ? "bg-progress-fill text-text-inverse" : "bg-surface-muted text-text-primary"
+                i === 0 ? "border-2 border-surface-brand text-text-primary" : "bg-surface-muted text-text-primary"
               )}
             >
               {i + 1}

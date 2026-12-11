@@ -42,10 +42,13 @@ export default function ActiveSession() {
       {/* three blocks with room between them: time left, what it costs, how much longer */}
       <div className="flex flex-col gap-9 pt-4">
         <TimerRing size={260} stroke={20} progress={n.progress} time={n.time} caption={`left, ends at ${n.end}`} timeSize={n.time.length > 5 ? 48 : 60} />
-        <SmallTitle muted={`capped at ${n.paidLabel}`}>{n.spentLabel} so far</SmallTitle>
-        <div className="flex flex-col gap-3">
+        {/* centred under the ring, on its axis */}
+        <div className="text-center">
+          <SmallTitle muted={`capped at ${n.paidLabel}`}>{n.spentLabel} so far</SmallTitle>
+        </div>
+        <div className="flex flex-col items-center gap-3">
           <p className="text-[11px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary">EXTEND BY</p>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap justify-center gap-2">
             {EXTEND_OPTIONS.map((o) => (
               <Chip key={o.label} selected={extend === o.minutes} onClick={() => setExtend(o.minutes)}>
                 {o.label}

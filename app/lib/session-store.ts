@@ -8,7 +8,8 @@
  * screen agrees ("until 20:00", "52:14 left") and the dark-hours factor is the same on every screen.
  */
 import * as React from "react"
-import { calculatePrice, clampDuration, minimumPrice, type ActivityId, type Price, type RiskLevel, type ZoneId } from "./price"
+import { ACTIVITIES, calculatePrice, clampDuration, minimumPrice, type ActivityId, type Price, type RiskLevel, type ZoneId } from "./price"
+import { SPORT } from "./pricing"
 
 export type User = { name: string; email: string; dob: string; phone: string }
 export type SessionStatus = "none" | "quoted" | "active" | "ended"
@@ -104,6 +105,16 @@ const SERVER_STATE = defaults(0)
 let state: State | null = null
 const listeners = new Set<() => void>()
 
+/**
+ * A saved activity that is no longer a main tile (Handbike and Surfing moved to Other) comes back as a custom
+ * activity with the same name and risk, so an old session still reads right.
+ */
+function migrateActivity(sess: Session): Session {
+  if (sess.activity === "other" || (ACTIVITIES as readonly string[]).includes(sess.activity)) return sess
+  const known = SPORT[sess.activity as string]
+  return { ...sess, activity: "other", otherName: known?.label ?? "Other activity", otherRisk: known?.risk ?? "medium" }
+}
+
 function load(): State {
   if (state) return state
   try {
@@ -115,7 +126,7 @@ function load(): State {
         ...base,
         ...saved,
         user: { ...base.user, ...saved.user },
-        session: { ...base.session, ...saved.session },
+        session: migrateActivity({ ...base.session, ...saved.session }),
         onboarding: { ...base.onboarding, ...saved.onboarding },
       }
       return state
@@ -225,9 +236,7 @@ const LABEL: Record<Exclude<ActivityId, "other">, string> = {
   running: "Running",
   football: "Football",
   cycling: "Cycling",
-  surfing: "Surfing",
   hiking: "Hiking",
-  handbike: "Handbike",
 }
 export const activityLabel = (s: Session) =>
   s.activity === "other" ? s.otherName.trim() || "Other activity" : LABEL[s.activity]

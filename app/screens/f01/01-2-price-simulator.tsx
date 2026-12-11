@@ -27,9 +27,7 @@ const TILE_LABEL: Record<ActivityId, string> = {
   running: "Running",
   football: "Football",
   cycling: "Cycling",
-  surfing: "Surfing",
   hiking: "Hiking",
-  handbike: "Handbike",
   other: "+ Other",
 }
 

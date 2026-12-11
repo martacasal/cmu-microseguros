@@ -3,7 +3,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { cn } from "cn"
-import { duration, eur, type ActivityId } from "@/lib/price"
+import { duration, eur } from "@/lib/price"
 import { activityLabel, sessionPrice, useClock, useStore } from "@/lib/session-store"
 import { href } from "../types"
 
@@ -88,7 +88,8 @@ export function MonthCard() {
 }
 
 type Story = {
-  sport: ActivityId | null
+  /** the activity this story is about, by name ("football", "surfing"), shown first to who does it */
+  sport: string | null
   kind: string
   title: string
   meta: string
@@ -253,7 +254,7 @@ export function HowItWorksCard() {
  */
 export function ForYou({ stories: given }: { stories?: Story[] } = {}) {
   const { session } = useStore()
-  const mine = (s: Story) => !given && s.sport !== null && s.sport === session.activity
+  const mine = (s: Story) => !given && s.sport !== null && s.sport === activityLabel(session).toLowerCase()
   const stories = given ?? [...STORIES.filter(mine), ...STORIES.filter((s) => !mine(s))]
   return (
     <section aria-labelledby="for-you" className="flex flex-col gap-3">

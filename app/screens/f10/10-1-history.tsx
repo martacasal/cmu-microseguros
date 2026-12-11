@@ -56,7 +56,7 @@ export default function History() {
         {showSessions && (
           <>
             <ListItem icon="ball" title="Football at Parque da Cidade" sub={`Today, 0h48, ${eur(calculatePrice({ activity: "football", durationMin: 48, gear: true, startHour: 18 }).total)}`} href={href("10-3")} />
-            <ListItem icon="wave" title="Surf at Ericeira" sub={`2 Nov, 1h00, ${eur(calculatePrice({ activity: "surfing", durationMin: 60, gear: false, startHour: 10 }).total)}`} href={href("10-3")} last />
+            <ListItem icon="wave" title="Surf at Ericeira" sub={`2 Nov, 1h00, ${eur(calculatePrice({ activity: "other", otherRisk: "high", durationMin: 60, gear: false, startHour: 10 }).total)}`} href={href("10-3")} last />
           </>
         )}
       </List>

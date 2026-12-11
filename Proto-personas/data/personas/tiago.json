@@ -83,5 +83,26 @@
       "Que tipo de seguro de acidentes pessoais possui atualmente que cubra a sua prática desportiva individual?",
       "Alguma vez deixou de contratar um seguro por achar o processo de subscrição demasiado burocrático?"
     ]
+  },
+  "surveyEvidence": {
+    "summary": "O survey confirma o interesse da faixa 25–34 e o caso do surf, mas o surf é raro na amostra e o preço é a primeira hesitação.",
+    "hypotheses": [
+      {
+        "status": "sem-dados",
+        "evidence": "O survey não perguntou onde a pessoa ativaria o seguro. Validar em teste de usabilidade."
+      },
+      {
+        "status": "parcial",
+        "evidence": "A clareza conta: 13 de 34 hesitariam por não perceber o que cobre. Mas a primeira hesitação é o preço (20 de 34)."
+      },
+      {
+        "status": "parcial",
+        "evidence": "Na faixa do Tiago (25–34), 5 de 10 acham razoável 5 a 10 € por dia, por isso 2,90 € por sessão passa. Na amostra toda, o mais escolhido é 1 a 2 € por dia."
+      }
+    ],
+    "updates": [
+      "Surf é a atividade principal de só 2 pessoas, mas com o interesse mais alto (4,5 em 5) e 2 dos 5 usos concretos (uma viagem de surf e aulas de surf).",
+      "Na faixa 25–34, 3 de 10 contrataram algo numa app nos últimos 12 meses, contra 2 de 14 na faixa 45–54."
+    ]
   }
 }

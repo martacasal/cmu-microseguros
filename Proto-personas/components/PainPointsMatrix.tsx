@@ -12,15 +12,15 @@ export const PainPointsMatrixComponent: React.FC<PainPointsMatrixProps> = ({ mat
   return (
     <div className="space-y-6">
       {/* Header Info Banner */}
-      <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-2xs space-y-2">
+      <div className="bg-white p-6 rounded-2xl space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-teal-700">
+            <span className="text-xs font-bold text-teal-700">
               Matriz Estratégica
             </span>
             <h2 className="text-xl font-bold text-slate-900">{matrix.project}</h2>
           </div>
-          <div className="flex items-center gap-2 text-xs text-slate-500 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200">
+          <div className="flex items-center gap-2 text-xs text-slate-500 bg-slate-50 px-3 py-1.5 rounded-lg">
             <span>Metodologia:</span>
             <strong className="text-slate-800">{matrix.methodology}</strong>
           </div>
@@ -35,7 +35,7 @@ export const PainPointsMatrixComponent: React.FC<PainPointsMatrixProps> = ({ mat
         {matrix.categories.map((cat, idx) => (
           <div
             key={idx}
-            className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden"
+            className="bg-white rounded-2xl overflow-hidden"
           >
             {/* Category Header */}
             <div className="bg-slate-900 text-white p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -50,7 +50,7 @@ export const PainPointsMatrixComponent: React.FC<PainPointsMatrixProps> = ({ mat
                   {cat.affectedPersonas.map((p, i) => (
                     <span
                       key={i}
-                      className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-md ${
+                      className={`text-xs font-bold px-2 py-0.5 rounded-md ${
                         p === "maria"
                           ? "bg-rose-500 text-white"
                           : "bg-teal-500/20 text-teal-300 border border-teal-500/30"
@@ -67,13 +67,13 @@ export const PainPointsMatrixComponent: React.FC<PainPointsMatrixProps> = ({ mat
             <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Pain Points */}
               <div className="bg-rose-50/50 border border-rose-200/60 p-5 rounded-xl space-y-3">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-rose-900 flex items-center gap-2">
+                <h4 className="text-xs font-bold text-rose-900 flex items-center gap-2">
                   <AlertTriangle className="w-4 h-4 text-rose-600" />
                   Dores da Indústria Tradicional
                 </h4>
                 <ul className="space-y-2.5 text-xs text-rose-950">
                   {cat.painPoints.map((pain, i) => (
-                    <li key={i} className="bg-white p-3 rounded-lg border border-rose-200/50 flex items-start gap-2 shadow-2xs">
+                    <li key={i} className="bg-white p-3 rounded-lg border border-rose-200/50 flex items-start gap-2">
                       <span className="text-rose-500 font-bold shrink-0">•</span>
                       <span>{pain}</span>
                     </li>
@@ -83,13 +83,13 @@ export const PainPointsMatrixComponent: React.FC<PainPointsMatrixProps> = ({ mat
 
               {/* Opportunities */}
               <div className="bg-teal-50/50 border border-teal-200/60 p-5 rounded-xl space-y-3">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-teal-900 flex items-center gap-2">
+                <h4 className="text-xs font-bold text-teal-900 flex items-center gap-2">
                   <Lightbulb className="w-4 h-4 text-teal-600" />
                   Solução & Oportunidade Pulso
                 </h4>
                 <ul className="space-y-2.5 text-xs text-teal-950">
                   {cat.opportunities.map((opp, i) => (
-                    <li key={i} className="bg-white p-3 rounded-lg border border-teal-200/50 flex items-start gap-2 shadow-2xs">
+                    <li key={i} className="bg-white p-3 rounded-lg border border-teal-200/50 flex items-start gap-2">
                       <CheckCircle className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
                       <span>{opp}</span>
                     </li>

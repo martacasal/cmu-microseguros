@@ -1,10 +1,25 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 
+/** Titles font (GCMOX, demo), as in the PULSE prototype: used with Geist, never instead of it. */
+const gcmox = localFont({
+  variable: "--font-title",
+  src: [
+    { path: "./fonts/GCMOXDemo-Regular.ttf", weight: "400" },
+    { path: "./fonts/GCMOXDemo-Medium.ttf", weight: "500" },
+    { path: "./fonts/GCMOXDemo-SemiBold.ttf", weight: "600" },
+    { path: "./fonts/GCMOXDemo-Bold.ttf", weight: "700" },
+    { path: "./fonts/GCMOXDemo-ExtraBold.ttf", weight: "800" },
+  ],
+});
+
 export const metadata: Metadata = {
-  title: "Pulso — Personas Sintéticas & Consumer Journey (NN/g)",
+  title: "PULSE · Personas, jornadas e survey",
   description:
-    "Plataforma de modelação de personas, jornadas do consumidor e análise de anti-persona segundo padrões da Nielsen Norman Group para o projeto de microsseguro Pulso.",
+    "Personas, jornadas do consumidor, anti-persona e resultados do survey para o PULSE (Pulso), microsseguro de acidentes para desporto ao ar livre.",
 };
 
 export default function RootLayout({
@@ -13,8 +28,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="pt">
-      <body className="min-h-screen bg-slate-50 text-slate-900 antialiased selection:bg-teal-500 selection:text-white">
+    <html lang="pt" className={`${GeistSans.variable} ${GeistMono.variable} ${gcmox.variable}`}>
+      <body className="min-h-screen bg-page font-sans text-ink antialiased selection:bg-accent selection:text-white">
         {children}
       </body>
     </html>

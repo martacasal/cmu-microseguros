@@ -3,14 +3,22 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 15, 23, 42;
-  --background-rgb: 248, 250, 252;
+  /* PULSE Ink & Coral: ink navy on sand */
+  --foreground-rgb: 0, 15, 61;
+  --background-rgb: 240, 238, 233;
 }
 
 body {
   color: rgb(var(--foreground-rgb));
   background-color: rgb(var(--background-rgb));
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Titles use GCMOX like the prototype; it has no digits, so numbers fall back to Geist. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-title), var(--font-geist-sans), sans-serif;
+  letter-spacing: -0.005em;
 }
 
 /* Custom scrollbar */
@@ -20,14 +28,14 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #f0eee9;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #e3e1dc;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #82848a;
 }

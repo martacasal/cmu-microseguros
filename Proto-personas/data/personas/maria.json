@@ -75,5 +75,25 @@
       "Sente-se confortável a efetuar pagamentos e gerir seguros exclusivamente através de uma app móvel sem apoio telefónico?",
       "Prefere apólices anuais contínuas com mediação bancária ou seguros pontuais ativados por sessão?"
     ]
+  },
+  "surveyEvidence": {
+    "summary": "O survey contraria a fronteira por idade: o maior grupo tem 45 a 54 anos e o interesse é parecido em todas as idades. A fronteira real é a confiança no canal digital.",
+    "hypotheses": [
+      {
+        "status": "refutada",
+        "evidence": "Na faixa 45–54 (14 pessoas), o interesse é 3,5 e o conforto na app 3,4 em 5; na 55–64, o interesse é 4,0. Filtrar por mais de 40 ou mais de 55 afastaria o maior grupo interessado."
+      },
+      {
+        "status": "parcial",
+        "evidence": "Faz sentido para quem não quer a app: a única pessoa com 65 a 74 anos deu 1 em 5 ao conforto na app. Encaminhar pela preferência de canal, não pela idade."
+      },
+      {
+        "status": "sem-dados",
+        "evidence": "O survey não testou interfaces alternativas."
+      }
+    ],
+    "updates": [
+      "A Maria continua válida como anti-persona pelo comportamento (recusa pagamentos móveis, quer balcão), não pela idade."
+    ]
   }
 }

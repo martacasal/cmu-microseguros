@@ -83,5 +83,25 @@
       "Que tecnologias de apoio ou definições de acessibilidade utiliza habitualmente no seu smartphone?",
       "Que garantias de transparência procura antes de confiar numa aplicação financeira ou de seguros?"
     ]
+  },
+  "surveyEvidence": {
+    "summary": "Ninguém na amostra pratica desporto adaptado, por isso o survey não valida nem refuta a Joana. É preciso recrutamento dirigido.",
+    "hypotheses": [
+      {
+        "status": "parcial",
+        "evidence": "6 de 34 hesitariam por ter de dar dados pessoais. Pedir poucos dados ajuda, mas o valor de 85% não tem suporte."
+      },
+      {
+        "status": "sem-dados",
+        "evidence": "Sem participantes com deficiência na amostra."
+      },
+      {
+        "status": "sem-dados",
+        "evidence": "A responsabilidade civil não foi testada no survey."
+      }
+    ],
+    "updates": [
+      "Recrutar através de associações de desporto adaptado para testar a acessibilidade e o preço igual para todos."
+    ]
   }
 }

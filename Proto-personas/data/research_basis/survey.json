@@ -1,0 +1,847 @@
+{
+  "source": "Pulso: respostas do survey (Google Forms), 17 out – nov 2026",
+  "started": 38,
+  "complete": 34,
+  "note": "Amostra de conveniência: 10 das 34 pessoas trabalham em Design ou UX e 26 vivem na Área Metropolitana de Lisboa. Os números indicam tendências, não representam a população portuguesa.",
+  "profile": {
+    "age": [
+      {
+        "label": "18 a 24",
+        "n": 1
+      },
+      {
+        "label": "25 a 34",
+        "n": 10
+      },
+      {
+        "label": "35 a 44",
+        "n": 4
+      },
+      {
+        "label": "45 a 54",
+        "n": 14
+      },
+      {
+        "label": "55 a 64",
+        "n": 4
+      },
+      {
+        "label": "65 a 74",
+        "n": 1
+      }
+    ],
+    "gender": [
+      {
+        "label": "Mulher",
+        "n": 24
+      },
+      {
+        "label": "Homem",
+        "n": 10
+      }
+    ],
+    "region": [
+      {
+        "label": "Área Metropolitana de Lisboa",
+        "n": 26
+      },
+      {
+        "label": "Centro",
+        "n": 5
+      },
+      {
+        "label": "Fora de Portugal",
+        "n": 2
+      },
+      {
+        "label": "Norte",
+        "n": 1
+      }
+    ],
+    "work": [
+      {
+        "label": "Tecnologia",
+        "n": 7
+      },
+      {
+        "label": "Design ou UX",
+        "n": 7
+      },
+      {
+        "label": "Comércio ou serviços",
+        "n": 4
+      },
+      {
+        "label": "Educação",
+        "n": 4
+      },
+      {
+        "label": "Indústria ou construção",
+        "n": 4
+      },
+      {
+        "label": "Administração pública",
+        "n": 3
+      },
+      {
+        "label": "Outra",
+        "n": 2
+      },
+      {
+        "label": "Estudante",
+        "n": 1
+      },
+      {
+        "label": "Saúde",
+        "n": 1
+      },
+      {
+        "label": "Reformado(a)",
+        "n": 1
+      }
+    ]
+  },
+  "activity": {
+    "last3months": [
+      {
+        "label": "Caminhada ou trilho",
+        "n": 18
+      },
+      {
+        "label": "Corrida",
+        "n": 14
+      },
+      {
+        "label": "Bicicleta (lazer, estrada ou BTT)",
+        "n": 9
+      },
+      {
+        "label": "Padel, ténis ou outro desporto de raquete",
+        "n": 8
+      },
+      {
+        "label": "Natação (piscina ou mar)",
+        "n": 6
+      },
+      {
+        "label": "Treino ao ar livre",
+        "n": 6
+      },
+      {
+        "label": "Nenhuma destas",
+        "n": 5
+      },
+      {
+        "label": "Surf, bodyboard ou outro desporto de ondas",
+        "n": 4
+      }
+    ],
+    "main": [
+      {
+        "label": "Ginásio ou treino ao ar livre",
+        "n": 10
+      },
+      {
+        "label": "Caminhada ou trilho",
+        "n": 10
+      },
+      {
+        "label": "Padel, ténis ou outro desporto de raquete",
+        "n": 3
+      },
+      {
+        "label": "Corrida",
+        "n": 3
+      },
+      {
+        "label": "Surf, bodyboard ou outro desporto de ondas",
+        "n": 2
+      },
+      {
+        "label": "Natação (piscina ou mar)",
+        "n": 2
+      },
+      {
+        "label": "Bicicleta (lazer, estrada ou BTT)",
+        "n": 2
+      },
+      {
+        "label": "Futebol ou outro desporto de equipa",
+        "n": 1
+      },
+      {
+        "label": "Dança",
+        "n": 1
+      }
+    ],
+    "frequency": [
+      {
+        "label": "Várias vezes por semana",
+        "n": 19
+      },
+      {
+        "label": "1 vez por semana",
+        "n": 5
+      },
+      {
+        "label": "2 a 3 vezes por mês",
+        "n": 6
+      },
+      {
+        "label": "1 vez por mês",
+        "n": 2
+      },
+      {
+        "label": "Menos de 1 vez por mês",
+        "n": 2
+      }
+    ],
+    "alone": 20,
+    "federated": 1
+  },
+  "risk": {
+    "incident2y": [
+      {
+        "label": "Nenhuma destas",
+        "n": 23
+      },
+      {
+        "label": "Uma lesão",
+        "n": 9
+      },
+      {
+        "label": "Uma queda ou susto sem lesão",
+        "n": 3
+      }
+    ],
+    "care": [
+      {
+        "label": "Não",
+        "n": 7
+      },
+      {
+        "label": "Sim, tratamento prolongado (por exemplo, fisioterapia)",
+        "n": 5
+      },
+      {
+        "label": "Sim, urgência ou consulta",
+        "n": 1
+      },
+      {
+        "label": "Sim, primeiros socorros no local",
+        "n": 1
+      }
+    ],
+    "whoPaid": [
+      {
+        "label": "Um seguro",
+        "n": 5
+      },
+      {
+        "label": "Eu",
+        "n": 5
+      },
+      {
+        "label": "Não houve custos",
+        "n": 2
+      },
+      {
+        "label": "Não sei",
+        "n": 1
+      }
+    ],
+    "impact": [
+      {
+        "label": "Deixei a atividade durante um tempo",
+        "n": 8
+      },
+      {
+        "label": "Nenhum impacto relevante",
+        "n": 2
+      },
+      {
+        "label": "Faltei ao trabalho ou às aulas",
+        "n": 2
+      },
+      {
+        "label": "Perdi rendimento",
+        "n": 2
+      }
+    ],
+    "perceivedLikelihood": {
+      "n": 34,
+      "mean": 2.0,
+      "dist": [
+        {
+          "label": "1",
+          "n": 15
+        },
+        {
+          "label": "2",
+          "n": 7
+        },
+        {
+          "label": "3",
+          "n": 10
+        },
+        {
+          "label": "4",
+          "n": 2
+        },
+        {
+          "label": "5",
+          "n": 0
+        }
+      ],
+      "top2": 2
+    },
+    "thoughtAboutIt": [
+      {
+        "label": "Nunca",
+        "n": 22
+      },
+      {
+        "label": "Uma ou duas vezes",
+        "n": 9
+      },
+      {
+        "label": "Várias vezes",
+        "n": 3
+      }
+    ],
+    "when": [
+      {
+        "label": "Antes de uma viagem",
+        "n": 7
+      },
+      {
+        "label": "Depois de alguém se magoar",
+        "n": 4
+      },
+      {
+        "label": "Quando me perguntaram se tinha seguro",
+        "n": 2
+      },
+      {
+        "label": "Com más condições (mar, vento, calor, neve)",
+        "n": 2
+      },
+      {
+        "label": "Num local isolado",
+        "n": 2
+      },
+      {
+        "label": "Com filhos ou outras pessoas a meu cargo",
+        "n": 1
+      }
+    ]
+  },
+  "protection": {
+    "today": [
+      {
+        "label": "Seguro de saúde",
+        "n": 24
+      },
+      {
+        "label": "Nenhum",
+        "n": 8
+      },
+      {
+        "label": "Seguro do clube, ginásio ou escola",
+        "n": 7
+      },
+      {
+        "label": "Seguro de viagem",
+        "n": 2
+      },
+      {
+        "label": "Seguro de acidentes pessoais",
+        "n": 2
+      }
+    ],
+    "certainty": {
+      "n": 29,
+      "mean": 2.6,
+      "dist": [
+        {
+          "label": "1",
+          "n": 9
+        },
+        {
+          "label": "2",
+          "n": 5
+        },
+        {
+          "label": "3",
+          "n": 6
+        },
+        {
+          "label": "4",
+          "n": 7
+        },
+        {
+          "label": "5",
+          "n": 2
+        }
+      ],
+      "top2": 9
+    },
+    "healthPays": [
+      {
+        "label": "Não sei",
+        "n": 9
+      },
+      {
+        "label": "Sim, paga",
+        "n": 8
+      },
+      {
+        "label": "Não tenho seguro de saúde",
+        "n": 2
+      },
+      {
+        "label": "Não paga",
+        "n": 2
+      }
+    ],
+    "firstAction": [
+      {
+        "label": "Ativava um seguro",
+        "n": 12
+      },
+      {
+        "label": "Ia ao SNS",
+        "n": 11
+      },
+      {
+        "label": "Ia a um serviço privado e pagava",
+        "n": 6
+      },
+      {
+        "label": "Não sei",
+        "n": 5
+      }
+    ]
+  },
+  "concept": {
+    "whenActive": [
+      {
+        "label": "Quando confirmo a proposta",
+        "n": 29
+      },
+      {
+        "label": "Não sei",
+        "n": 3
+      },
+      {
+        "label": "Logo que abro a app",
+        "n": 1
+      },
+      {
+        "label": "Fica ativo o ano inteiro",
+        "n": 1
+      }
+    ],
+    "whatCovers": [
+      {
+        "label": "Acidentes durante a atividade e o período que indiquei",
+        "n": 30
+      },
+      {
+        "label": "Qualquer problema de saúde durante o ano",
+        "n": 2
+      },
+      {
+        "label": "Não sei",
+        "n": 2
+      }
+    ],
+    "interest": {
+      "n": 34,
+      "mean": 3.6,
+      "dist": [
+        {
+          "label": "1",
+          "n": 1
+        },
+        {
+          "label": "2",
+          "n": 3
+        },
+        {
+          "label": "3",
+          "n": 9
+        },
+        {
+          "label": "4",
+          "n": 16
+        },
+        {
+          "label": "5",
+          "n": 5
+        }
+      ],
+      "top2": 21
+    },
+    "interestByAge": [
+      {
+        "label": "25 a 34",
+        "n": 10,
+        "mean": 3.7,
+        "top2": 7
+      },
+      {
+        "label": "35 a 44",
+        "n": 4,
+        "mean": 4.0,
+        "top2": 3
+      },
+      {
+        "label": "45 a 54",
+        "n": 14,
+        "mean": 3.5,
+        "top2": 9
+      },
+      {
+        "label": "55 a 64",
+        "n": 4,
+        "mean": 4.0,
+        "top2": 2
+      }
+    ],
+    "wouldHaveUsed": [
+      {
+        "label": "Sim",
+        "n": 5
+      },
+      {
+        "label": "Não",
+        "n": 25
+      },
+      {
+        "label": "Não sei",
+        "n": 4
+      }
+    ],
+    "appComfort": {
+      "n": 34,
+      "mean": 3.5,
+      "dist": [
+        {
+          "label": "1",
+          "n": 2
+        },
+        {
+          "label": "2",
+          "n": 4
+        },
+        {
+          "label": "3",
+          "n": 8
+        },
+        {
+          "label": "4",
+          "n": 14
+        },
+        {
+          "label": "5",
+          "n": 6
+        }
+      ],
+      "top2": 20
+    },
+    "appComfortByAge": [
+      {
+        "label": "25 a 34",
+        "n": 10,
+        "mean": 3.8,
+        "top2": 6
+      },
+      {
+        "label": "35 a 44",
+        "n": 4,
+        "mean": 4.0,
+        "top2": 3
+      },
+      {
+        "label": "45 a 54",
+        "n": 14,
+        "mean": 3.4,
+        "top2": 9
+      },
+      {
+        "label": "55 a 64",
+        "n": 4,
+        "mean": 3.8,
+        "top2": 2
+      }
+    ],
+    "aiComfort": {
+      "n": 34,
+      "mean": 3.2,
+      "dist": [
+        {
+          "label": "1",
+          "n": 2
+        },
+        {
+          "label": "2",
+          "n": 5
+        },
+        {
+          "label": "3",
+          "n": 15
+        },
+        {
+          "label": "4",
+          "n": 9
+        },
+        {
+          "label": "5",
+          "n": 3
+        }
+      ],
+      "top2": 12
+    },
+    "hesitations": [
+      {
+        "label": "O preço",
+        "n": 20
+      },
+      {
+        "label": "Não perceber o que cobre",
+        "n": 13
+      },
+      {
+        "label": "Não achar que preciso",
+        "n": 12
+      },
+      {
+        "label": "Medo de que o pedido de ajuda não funcione",
+        "n": 9
+      },
+      {
+        "label": "Não confiar na proposta feita por IA",
+        "n": 9
+      },
+      {
+        "label": "Ter de dar dados pessoais",
+        "n": 6
+      },
+      {
+        "label": "Demorar demasiado no momento",
+        "n": 6
+      },
+      {
+        "label": "Achar que já estou coberto(a)",
+        "n": 3
+      },
+      {
+        "label": "Não confiar numa app para seguros",
+        "n": 3
+      }
+    ],
+    "pricePerDay": [
+      {
+        "label": "Menos de 1 €",
+        "n": 3
+      },
+      {
+        "label": "1 a 2 €",
+        "n": 12
+      },
+      {
+        "label": "2 a 5 €",
+        "n": 5
+      },
+      {
+        "label": "5 a 10 €",
+        "n": 7
+      },
+      {
+        "label": "Mais de 10 €",
+        "n": 1
+      },
+      {
+        "label": "Não faço ideia",
+        "n": 6
+      }
+    ],
+    "pricePerDayByAge": {
+      "25 a 34": [
+        {
+          "label": "Menos de 1 €",
+          "n": 1
+        },
+        {
+          "label": "1 a 2 €",
+          "n": 2
+        },
+        {
+          "label": "2 a 5 €",
+          "n": 1
+        },
+        {
+          "label": "5 a 10 €",
+          "n": 5
+        },
+        {
+          "label": "Mais de 10 €",
+          "n": 0
+        },
+        {
+          "label": "Não faço ideia",
+          "n": 1
+        }
+      ],
+      "35 a 44": [
+        {
+          "label": "Menos de 1 €",
+          "n": 1
+        },
+        {
+          "label": "1 a 2 €",
+          "n": 2
+        },
+        {
+          "label": "2 a 5 €",
+          "n": 1
+        },
+        {
+          "label": "5 a 10 €",
+          "n": 0
+        },
+        {
+          "label": "Mais de 10 €",
+          "n": 0
+        },
+        {
+          "label": "Não faço ideia",
+          "n": 0
+        }
+      ],
+      "45 a 54": [
+        {
+          "label": "Menos de 1 €",
+          "n": 0
+        },
+        {
+          "label": "1 a 2 €",
+          "n": 6
+        },
+        {
+          "label": "2 a 5 €",
+          "n": 2
+        },
+        {
+          "label": "5 a 10 €",
+          "n": 2
+        },
+        {
+          "label": "Mais de 10 €",
+          "n": 0
+        },
+        {
+          "label": "Não faço ideia",
+          "n": 4
+        }
+      ],
+      "55 a 64": [
+        {
+          "label": "Menos de 1 €",
+          "n": 1
+        },
+        {
+          "label": "1 a 2 €",
+          "n": 2
+        },
+        {
+          "label": "2 a 5 €",
+          "n": 1
+        },
+        {
+          "label": "5 a 10 €",
+          "n": 0
+        },
+        {
+          "label": "Mais de 10 €",
+          "n": 0
+        },
+        {
+          "label": "Não faço ideia",
+          "n": 0
+        }
+      ]
+    },
+    "boughtInApp12m": [
+      {
+        "label": "Sim",
+        "n": 7
+      },
+      {
+        "label": "Não",
+        "n": 25
+      },
+      {
+        "label": "Não sei",
+        "n": 2
+      }
+    ]
+  },
+  "insights": [
+    {
+      "title": "O dia a dia domina, não o desporto radical",
+      "body": "A atividade principal é ginásio ou treino ao ar livre (10) e caminhada ou trilho (10). Surf aparece em 2. O produto deve abrir com caminhada, corrida e treino, e tratar o surf como caso de alto risco.",
+      "evidence": "20 de 34 fazem a atividade sozinhos; 19 de 34 várias vezes por semana."
+    },
+    {
+      "title": "Falsa sensação de cobertura",
+      "body": "24 de 34 têm seguro de saúde, mas a certeza de que cobre um acidente na atividade é de 2,6 em 5. Das 21 pessoas a quem perguntámos, 9 não sabem se o seguro de saúde paga.",
+      "evidence": "Só 8 de 34 dizem não ter nenhuma proteção."
+    },
+    {
+      "title": "O risco não está na cabeça das pessoas",
+      "body": "A probabilidade de se magoar nos próximos 12 meses é avaliada em 2,0 em 5, e 22 de 34 nunca pensaram no que aconteceria. Quem pensou, fê-lo antes de uma viagem (7) ou depois de alguém se magoar (4).",
+      "evidence": "Mas 9 de 34 tiveram uma lesão nos últimos 2 anos, e 8 das 12 pessoas que descreveram o impacto deixaram a atividade durante um tempo."
+    },
+    {
+      "title": "O conceito percebe-se à primeira",
+      "body": "85% acertam quando o seguro fica ativo (29 de 34) e 88% o que cobre (30 de 34). A explicação curta funciona.",
+      "evidence": "Interesse médio de 3,6 em 5; 21 de 34 dão 4 ou 5."
+    },
+    {
+      "title": "Interesse alto, uso concreto baixo",
+      "body": "Só 5 de 34 lembram uma atividade em que teriam usado algo assim: surf numa viagem, aulas de surf, o Caminho de Santiago sem guia, bicicleta e bricolage.",
+      "evidence": "O gatilho é o contexto (viagem, aula, local isolado), não a rotina."
+    },
+    {
+      "title": "Preço é a primeira hesitação",
+      "body": "20 de 34 hesitariam pelo preço. O valor mais escolhido para um dia de cobertura é 1 a 2 € (12); 6 não fazem ideia. Os 25–34 aceitam mais: 5 de 10 escolhem 5 a 10 €.",
+      "evidence": "Mediana entre quem respondeu com valor: 1 a 2 € por dia."
+    },
+    {
+      "title": "Confiança no momento de pedir ajuda",
+      "body": "Depois do preço vêm não perceber o que cobre (13), não achar que precisa (12) e medo de que o pedido de ajuda não funcione (9). O comentário mais longo diz que a qualidade de um seguro se vê quando é preciso acioná-lo.",
+      "evidence": "A IA é a maior fricção da app: conforto 3,2 em 5, contra 3,5 para contratar na app; 9 não confiariam na proposta da IA."
+    },
+    {
+      "title": "A idade não separa quem quer de quem não quer",
+      "body": "O maior grupo tem 45 a 54 anos (14) e o interesse é parecido em todas as idades: 3,5 a 4,0 em 5. O único sinal de rejeição forte vem da pessoa com 65 a 74 anos (conforto na app 1 em 5).",
+      "evidence": "Conforto na app: 3,8 (25–34), 4,0 (35–44), 3,4 (45–54), 3,8 (55–64)."
+    }
+  ],
+  "implications": [
+    "Mostrar logo o que o seguro de saúde costuma não cobrir, para quebrar a falsa sensação de cobertura.",
+    "Ancorar o preço por dia nas atividades de baixo risco perto de 1 a 2 €; justificar o mínimo de 2,50 € ou revê-lo.",
+    "Pôr o pedido de ajuda (SOS, quem liga, o que acontece) tão visível como o botão de ativar.",
+    "Tornar a proposta da IA opcional e explicada: dizer porquê aquele preço e aquele risco.",
+    "Usar viagens, aulas e locais isolados como momentos de comunicação, não a rotina.",
+    "Não usar a idade como fronteira: filtrar pela preferência de canal (app ou pessoa), não pelos anos."
+  ],
+  "comments": [
+    "A ideia parece-me interessante, sobretudo pela simplicidade, flexibilidade e possibilidade de contratar cobertura apenas para os dias em que é necessária.",
+    "A minha principal reserva seria a confiança: perceber exatamente o que está coberto, quais são as exclusões e, sobretudo, como funciona o seguro quando é necessário acioná-lo.",
+    "Surf, porque fui de viagem ao Panamá fazer uma viagem de surf e tive de pagar imenso dinheiro.",
+    "Caminhada, nas rotas de Santiago, sem guia."
+  ]
+}

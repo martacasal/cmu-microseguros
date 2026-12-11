@@ -83,5 +83,27 @@
       "Sabia que o seguro de acidentes do ginásio ou do cartão de crédito habitualmente não cobre resgates na serra?",
       "Com que antecedência prefere tratar da segurança e logística dos seus passeios de fim de semana?"
     ]
+  },
+  "surveyEvidence": {
+    "summary": "O survey não tem dados sobre famílias. Confirma a bicicleta como atividade frequente, mas raramente como a principal.",
+    "hypotheses": [
+      {
+        "status": "sem-dados",
+        "evidence": "O survey não perguntou quando a pessoa contrataria (véspera ou no local)."
+      },
+      {
+        "status": "sem-dados",
+        "evidence": "A responsabilidade civil não foi testada no survey."
+      },
+      {
+        "status": "sem-dados",
+        "evidence": "Só 1 pessoa refere filhos ou pessoas a cargo como momento em que pensou no risco. Não chega para validar o suplemento familiar."
+      }
+    ],
+    "updates": [
+      "12 de 34 andaram de bicicleta nos últimos 3 meses, mas só 2 a têm como atividade principal.",
+      "Na faixa 35–44 (4 pessoas), o interesse médio é 4,0 em 5.",
+      "Locais isolados (2) e más condições (2) aparecem como momentos em que se pensa no risco, o que reforça a cobertura de resgate."
+    ]
   }
 }

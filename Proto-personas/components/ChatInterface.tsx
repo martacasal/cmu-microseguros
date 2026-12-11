@@ -236,17 +236,17 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col h-[750px]">
+    <div className="bg-white rounded-2xl overflow-hidden flex flex-col h-[750px]">
       {/* Chat Header */}
       <div className="p-4 sm:px-6 bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-2xl shadow-inner shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-2xl shrink-0">
             {activePersonaMeta.avatar}
           </div>
           <div>
             <div className="flex items-center gap-2">
               <h3 className="font-bold text-base text-white">{activePersonaMeta.name}</h3>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-500/20 text-teal-300 border border-teal-500/30">
+              <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-500/20 text-teal-300 border border-teal-500/30">
                 {activePersonaMeta.role}
               </span>
             </div>
@@ -266,7 +266,7 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
                 onClick={() => setActivePersonaId(p.id)}
                 className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   isCurrent
-                    ? "bg-teal-500 text-slate-950 font-bold shadow-xs"
+                    ? "bg-teal-500 text-white font-bold"
                     : "bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white"
                 }`}
               >
@@ -287,7 +287,7 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
       {/* Suggested Starter Prompts Pill Bar */}
       <div className="bg-slate-50 border-b border-slate-200 px-4 py-2.5 flex items-center gap-2 overflow-x-auto text-xs">
-        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 shrink-0 flex items-center gap-1">
+        <span className="text-xs font-bold text-slate-400 shrink-0 flex items-center gap-1">
           <Sparkles className="w-3 h-3 text-teal-600" />
           Sugestões:
         </span>
@@ -296,7 +296,7 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
             <button
               key={i}
               onClick={() => handleSendMessage(prompt)}
-              className="px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-teal-500 hover:text-teal-700 text-slate-700 font-medium whitespace-nowrap text-xs transition-all shadow-2xs"
+              className="px-2.5 py-1 rounded-full bg-white hover:border-teal-500 hover:text-teal-700 text-slate-700 font-medium whitespace-nowrap text-xs transition-all"
             >
               {prompt}
             </button>
@@ -315,7 +315,7 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
             >
               {/* Avatar */}
               <div
-                className={`w-8 h-8 rounded-xl flex items-center justify-center text-sm shrink-0 shadow-2xs ${
+                className={`w-8 h-8 rounded-xl flex items-center justify-center text-sm shrink-0 ${
                   isUser
                     ? "bg-slate-900 text-white"
                     : "bg-white border border-slate-200 text-base"
@@ -326,7 +326,7 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
               {/* Message Bubble */}
               <div
-                className={`max-w-[85%] sm:max-w-[75%] rounded-2xl p-4 shadow-2xs text-sm ${
+                className={`max-w-[85%] sm:max-w-[75%] rounded-2xl p-4 text-sm ${
                   isUser
                     ? "bg-slate-900 text-white rounded-tr-xs"
                     : "bg-white border border-slate-200 text-slate-800 rounded-tl-xs"
@@ -334,14 +334,14 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
               >
                 <div className="flex items-center justify-between gap-3 mb-1">
                   <span
-                    className={`text-[10px] font-bold uppercase ${
+                    className={`text-xs font-bold ${
                       isUser ? "text-teal-300" : "text-slate-500"
                     }`}
                   >
                     {msg.senderName}
                   </span>
                   {msg.provider && (
-                    <span className="text-[9px] px-1.5 py-0.2 rounded-md bg-teal-50 text-teal-700 font-mono border border-teal-200">
+                    <span className="text-xs px-1.5 py-0.2 rounded-md bg-teal-50 text-teal-700 font-mono border border-teal-200">
                       {msg.provider}
                     </span>
                   )}
@@ -357,14 +357,14 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
         {isLoading && (
           <div className="flex items-start gap-3">
-            <div className="w-8 h-8 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-base shadow-2xs">
+            <div className="w-8 h-8 rounded-xl bg-slate-50 flex items-center justify-center text-base">
               {activePersonaMeta.avatar}
             </div>
-            <div className="bg-white border border-slate-200 rounded-2xl rounded-tl-xs p-4 shadow-2xs flex items-center gap-2 text-xs text-slate-500">
+            <div className="bg-white rounded-2xl rounded-tl-xs p-4 flex items-center gap-2 text-xs text-slate-500">
               <div className="w-2 h-2 rounded-full bg-teal-500 animate-bounce" />
               <div className="w-2 h-2 rounded-full bg-teal-500 animate-bounce [animation-delay:0.2s]" />
               <div className="w-2 h-2 rounded-full bg-teal-500 animate-bounce [animation-delay:0.4s]" />
-              <span className="ml-1 text-[11px] text-slate-400">
+              <span className="ml-1 text-xs text-slate-400">
                 {activePersonaMeta.name} está a responder...
               </span>
             </div>
@@ -389,19 +389,19 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
             onChange={(e) => setInputMessage(e.target.value)}
             placeholder={`Faça uma pergunta a ${activePersonaMeta.name}...`}
             disabled={isLoading}
-            className="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-hidden focus:ring-2 focus:ring-teal-500/50 focus:border-teal-500 bg-slate-50 text-slate-900 placeholder:text-slate-400"
+            className="flex-1 px-4 py-2.5 rounded-xl text-sm focus:outline-hidden focus:ring-2 focus:ring-teal-500/50 focus:border-teal-500 bg-slate-50 text-slate-900 placeholder:text-slate-400"
           />
           <button
             type="submit"
             disabled={isLoading || !inputMessage.trim()}
-            className="px-4 py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-xs flex items-center gap-1.5 shrink-0"
+            className="px-4 py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center gap-1.5 shrink-0"
           >
             <span>Enviar</span>
             <Send className="w-4 h-4 text-teal-400" />
           </button>
         </form>
-        <p className="text-[11px] text-slate-400 mt-2 text-center">
-          💡 Compatível com GitHub Pages e partilha pública. As respostas utilizam os dados científicos da desk research do Pulso.
+        <p className="text-xs text-slate-400 mt-2 text-center">
+          Compatível com GitHub Pages e partilha pública. As respostas utilizam os dados científicos da desk research do Pulso.
         </p>
       </div>
     </div>

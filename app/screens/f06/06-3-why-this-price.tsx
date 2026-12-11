@@ -2,10 +2,10 @@
 
 import { InfoCard, RoundButton, ScreenTitle } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
-import { duration, eur, RISK_LABEL } from "@/lib/price"
-import { activityLabel, sessionPrice, useClock, useStore } from "@/lib/session-store"
+import { duration, priceRule, RISK_LABEL } from "@/lib/price"
+import { activityLabel, sessionMinimum, sessionPrice, useClock, useStore } from "@/lib/session-store"
 import { href } from "../types"
-import { PriceBars } from "./_parts"
+import { PriceSum, visibleRows } from "./_parts"
 import { BackButton } from "../trail"
 
 /**
@@ -16,8 +16,6 @@ export default function WhyThisPrice() {
   const { session } = useStore()
   const now = useClock()
   const q = sessionPrice(session, now)
-  const rows = q.breakdown.filter((r) => r.key !== "minimum" || r.amount > 0)
-  const share = (n: number) => (q.total ? Math.min(1, n / q.total) : 0)
   return (
     <PhoneScreen
       left={<BackButton fallback={href("06-1")} />}
@@ -28,12 +26,10 @@ export default function WhyThisPrice() {
       <p className="text-[15px] leading-[1.32] text-text-secondary">
         {activityLabel(session)}, {duration(session.durationMin)}, {RISK_LABEL[q.risk].toLowerCase()}
       </p>
-      <PriceBars
-        title={`Total ${eur(q.total)}`}
-        rows={rows.map((r) => ({ label: r.label, fill: r.amount ? Math.max(share(r.amount), 0.04) : 0, value: eur(r.amount) }))}
-      />
+      <PriceSum title="How it adds up" total={q.total} rows={visibleRows(q.breakdown)} />
+      <p className="text-[15px] leading-[1.32] text-text-secondary">{priceRule(q.total, sessionMinimum(session, now)).sentence}</p>
       <InfoCard variant="brand" title="What doesn't count" description="Your age and fitness don't change the price." />
-      <p className="text-[12px] leading-[1.32] font-medium text-text-secondary">
+      <p className="text-[13px] leading-[1.32] font-medium text-text-secondary">
         Explanation generated automatically from the insurer&apos;s rules.
       </p>
     </PhoneScreen>

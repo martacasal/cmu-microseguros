@@ -26,7 +26,7 @@ export default function SessionDetails() {
         </>
       }
     >
-      <p className="text-[11px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary">TODAY, 18:00 TO 18:48</p>
+      <p className="text-[13px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary">TODAY, 18:00 TO 18:48</p>
       <ScreenTitle size={32} muted="Parque da Cidade">
         Football
       </ScreenTitle>

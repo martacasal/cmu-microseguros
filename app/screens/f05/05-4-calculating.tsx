@@ -86,7 +86,7 @@ export default function Calculating() {
                   "flex size-[26px] shrink-0 items-center justify-center rounded-full transition-colors duration-300",
                   state === "done" && "bg-surface-inverse text-text-inverse",
                   state === "now" && "border-2 border-surface-inverse",
-                  state === "next" && "bg-surface-muted text-[12px] font-semibold text-text-secondary"
+                  state === "next" && "bg-surface-muted text-[13px] font-semibold text-text-secondary"
                 )}
               >
                 {state === "done" && <Icon name="check" box={16} />}
@@ -104,11 +104,11 @@ export default function Calculating() {
                 >
                   {s.title}
                 </p>
-                <p className="text-[12px] text-text-secondary">{state === "done" ? s.done : state === "now" ? s.now : (s.next ?? "Waiting")}</p>
+                <p className="text-[13px] text-text-secondary">{state === "done" ? s.done : state === "now" ? s.now : (s.next ?? "Waiting")}</p>
               </div>
               <Badge
                 variant={state === "now" ? "now" : "done"}
-                className={cn("h-auto rounded-full px-2.5 py-1 text-[12px] leading-[1.32]", state === "done" && "text-text-primary")}
+                className={cn("h-auto rounded-full px-2.5 py-1 text-[13px] leading-[1.32]", state === "done" && "text-text-primary")}
               >
                 {state === "done" ? "Done" : state === "now" ? "Now" : "Next"}
               </Badge>
@@ -116,7 +116,7 @@ export default function Calculating() {
           )
         })}
       </div>
-      <p className="text-[12px] leading-[1.32] font-medium text-text-secondary">Your age and fitness don&apos;t affect the price.</p>
+      <p className="text-[13px] leading-[1.32] font-medium text-text-secondary">Your age and fitness don&apos;t affect the price.</p>
     </PhoneScreen>
   )
 }

@@ -7,18 +7,17 @@ import { PhoneScreen } from "@/components/screen/phone-screen"
 import {
   ACTIVITIES,
   MAX_MINUTES,
-  MIN_MINUTES,
   SLOT_MINUTES,
   duration,
-  eur,
+  priceRule,
   type ActivityId,
 } from "@/lib/price"
-import { activityLabel, hhmm, sessionPrice, setSession, useClock, useStore } from "@/lib/session-store"
+import { activityLabel, hhmm, sessionMinimum, sessionPrice, setSession, useClock, useStore } from "@/lib/session-store"
 import { useRouter } from "next/navigation"
 import { hrefFrom } from "@/lib/use-from"
 import { otherReady } from "../f05/_other"
 import { href } from "../types"
-import { EstimateCard, billingTag } from "../estimate-card"
+import { EstimateCard } from "../estimate-card"
 import { BackButton } from "../trail"
 import { AccountMode } from "../account-mode"
 
@@ -46,6 +45,7 @@ export default function PriceSimulator() {
   // The simulator has no gear choice: it shows the activity and time only.
   const plan = { ...session, gear: false }
   const q = sessionPrice(plan, now)
+  const rule = priceRule(q.total, sessionMinimum(plan, now))
   const filled = minutes / SLOT_MINUTES
 
   return (
@@ -123,7 +123,8 @@ export default function PriceSimulator() {
           title={activityLabel(session)}
           when={`${duration(minutes)}, until ${hhmm(now + minutes * 60000)}`}
           total={q.total}
-          tags={[billingTag(q, minutes, eur(2.5), duration(MIN_MINUTES))]}
+          label={rule.label}
+          tags={[rule.tag]}
         />
       )}
     </PhoneScreen>

@@ -27,7 +27,7 @@ function ScreenTitle({
   className?: string
 }) {
   return (
-    <div className={cn("flex flex-col gap-3.5", className)}>
+    <div data-slot="screen-title" className={cn("flex flex-col gap-3.5", className)}>
       {eyebrow && (
         <p className={cn("text-[15px]", tone === "inverse" ? "text-text-inverse-muted" : "text-text-secondary")}>{eyebrow}</p>
       )}

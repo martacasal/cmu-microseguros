@@ -18,7 +18,7 @@ export function SuggestionCard() {
   return (
     <div className="flex flex-col gap-4 rounded-[28px] bg-surface-info px-5 pt-[18px] pb-5">
       <div className="flex flex-col gap-1.5">
-        <span className="text-[11px] font-semibold tracking-[0.06em] text-text-secondary-on-info uppercase">Same as last time?</span>
+        <span className="text-[13px] font-semibold tracking-[0.06em] text-text-secondary-on-info uppercase">Same as last time?</span>
         <span className="text-[24px] leading-[1.2] font-semibold tracking-[-0.015em] text-balance">
           {activityLabel(session)} at {session.place}
         </span>
@@ -62,7 +62,7 @@ export function MonthCard() {
       <div className="flex h-[92px] items-end gap-2.5" aria-hidden>
         {WEEKS.map((w, i) => (
           <div key={w.label} className="flex flex-1 flex-col items-center gap-1.5">
-            <span className="text-[12px] font-semibold text-text-secondary">{w.min ? duration(w.min) : "–"}</span>
+            <span className="text-[13px] font-semibold text-text-secondary">{w.min ? duration(w.min) : "–"}</span>
             <span
               className={cn(
                 "w-full rounded-[8px]",
@@ -73,7 +73,7 @@ export function MonthCard() {
           </div>
         ))}
       </div>
-      <div className="-mt-2 flex gap-2.5 text-center text-[11px] font-semibold text-text-secondary" aria-hidden>
+      <div className="-mt-2 flex gap-2.5 text-center text-[13px] font-semibold text-text-secondary" aria-hidden>
         {WEEKS.map((w, i) => (
           <span key={w.label} className="flex-1">
             {i === WEEKS.length - 1 ? "This week" : w.label}
@@ -190,7 +190,7 @@ export function FirstCoverCard() {
   return (
     <div className="flex flex-col gap-4 rounded-[28px] bg-surface-info px-5 pt-[18px] pb-5">
       <div className="flex flex-col gap-1.5">
-        <span className="text-[11px] font-semibold tracking-[0.06em] text-text-secondary-on-info uppercase">Your first cover</span>
+        <span className="text-[13px] font-semibold tracking-[0.06em] text-text-secondary-on-info uppercase">Your first cover</span>
         <span className="text-[24px] leading-[1.2] font-semibold tracking-[-0.015em] text-balance">
           Pick an activity, see the price first
         </span>
@@ -270,15 +270,15 @@ export function ForYou({ stories: given }: { stories?: Story[] } = {}) {
             <div className="relative h-[132px] w-full bg-surface-muted">
               <Image src={s.image} alt={s.alt} fill sizes="236px" className="object-cover" />
               {mine(s) && (
-                <span className="absolute top-3 left-3 rounded-full bg-surface-card px-2.5 py-1 text-[11px] font-semibold text-text-primary">
+                <span className="absolute top-3 left-3 rounded-full bg-surface-card px-2.5 py-1 text-[13px] font-semibold text-text-primary">
                   Picked for you
                 </span>
               )}
             </div>
             <div className="flex flex-1 flex-col gap-1.5 px-4 pt-3 pb-4">
-              <span className="text-[11px] font-semibold tracking-[0.06em] text-text-secondary uppercase">{s.kind}</span>
+              <span className="text-[13px] font-semibold tracking-[0.06em] text-text-secondary uppercase">{s.kind}</span>
               <span className="text-[17px] leading-[1.2] font-semibold tracking-[-0.015em] text-balance">{s.title}</span>
-              <span className="mt-auto pt-1 text-[12px] font-medium text-text-secondary">{s.meta}</span>
+              <span className="mt-auto pt-1 text-[13px] font-medium text-text-secondary">{s.meta}</span>
             </div>
           </Link>
         ))}

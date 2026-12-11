@@ -59,7 +59,7 @@ export default function AddGear() {
         type="button"
         className="flex h-20 shrink-0 items-center justify-center rounded-[28px] bg-surface-muted transition-opacity hover:opacity-90"
       >
-        <span className="rounded-full bg-surface-card px-3.5 py-2 text-[12px] leading-[1.32] font-medium text-text-secondary">
+        <span className="rounded-full bg-surface-card px-3.5 py-2 text-[13px] leading-[1.32] font-medium text-text-secondary">
           + invoice and photos (optional)
         </span>
       </button>

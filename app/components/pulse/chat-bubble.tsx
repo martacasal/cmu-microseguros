@@ -24,7 +24,7 @@ function ChatBubble({
       )}
     >
       {who && (
-        <span className={cn("text-[11px] font-semibold", from === "you" ? "text-text-inverse-muted" : "text-text-secondary")}>
+        <span className={cn("text-[13px] font-semibold", from === "you" ? "text-text-inverse-muted" : "text-text-secondary")}>
           {who}
         </span>
       )}

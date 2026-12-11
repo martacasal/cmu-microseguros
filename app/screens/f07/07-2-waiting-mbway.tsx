@@ -12,9 +12,11 @@ import { TimerRing } from "../f08/_parts"
 const EXPIRES_IN = 4 * 60
 
 /**
- * 07.2 Waiting for MB WAY · Figma 254:2986 — the request lasts 4:00. The prototype can't hear back
- * from MB WAY, so the person confirms they approved it; at 0:00 the request expires.
+ * 07.2 Waiting for MB WAY · Figma 254:2986 — the request lasts 4:00. The app picks up the approval
+ * by itself (simulated: a few seconds after the request); "I approved it and nothing happened" is
+ * only the fallback. At 0:00 the request expires.
  */
+const APPROVED_AFTER = 8
 export default function WaitingMbWay() {
   const router = useRouter()
   const { session, credit, user } = useStore()
@@ -35,6 +37,18 @@ export default function WaitingMbWay() {
     return () => clearTimeout(t)
   }, [left])
 
+  const approve = React.useCallback(() => {
+    startSession("MB WAY")
+    // replace: the waiting screen is done, so it never comes back with Back
+    router.replace(href("07-3"))
+  }, [router])
+
+  // Simulated MB WAY callback: the approval arrives on its own.
+  React.useEffect(() => {
+    const t = setTimeout(approve, APPROVED_AFTER * 1000)
+    return () => clearTimeout(t)
+  }, [approve])
+
   const expired = left <= 0
   return (
     <PhoneScreen
@@ -51,16 +65,7 @@ export default function WaitingMbWay() {
           </>
         ) : (
           <>
-            <CtaButton
-              onClick={() => {
-                startSession("MB WAY")
-                // replace: the waiting screen is done, so it never comes back with Back
-                router.replace(href("07-3"))
-              }}
-              className="text-center"
-            >
-              I&apos;ve approved it in MB WAY
-            </CtaButton>
+            <TextButton onClick={approve}>I approved it and nothing happened</TextButton>
             <TextButton href={href("07-1")} className="text-text-danger hover:bg-surface-danger-subtle/60">
               Cancel request
             </TextButton>
@@ -79,7 +84,7 @@ export default function WaitingMbWay() {
         ) : (
           <>
             We sent a <span className="font-semibold text-text-primary">{eur(payWithCredit(q.total, credit).toPay)}</span> request to{" "}
-            {user.phone || "your MB WAY number"}. Cover starts once you approve it.
+            {user.phone || "your MB WAY number"}. Cover starts on its own once you approve it.
           </>
         )}
       </p>

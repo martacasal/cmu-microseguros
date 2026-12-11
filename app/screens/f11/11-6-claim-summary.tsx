@@ -32,7 +32,7 @@ export default function ClaimSummary() {
         <DataRow label="Emergency care" value="Not needed" />
         <DataRow label="Doctor" value="Not yet" />
       </div>
-      <p className="text-[12px] leading-[1.32] font-medium text-text-secondary">
+      <p className="text-[13px] leading-[1.32] font-medium text-text-secondary">
         You can send photos and documents later. Nothing is sent without your OK.
       </p>
     </PhoneScreen>

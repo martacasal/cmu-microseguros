@@ -11,6 +11,7 @@ export function EstimateCard({
   total,
   toPay,
   tags,
+  label,
 }: {
   title: string
   when: string
@@ -18,6 +19,8 @@ export function EstimateCard({
   /** what is left to pay after credit; leave out when there is no credit */
   toPay?: number
   tags: string[]
+  /** caption under the price: "most you pay" or "minimum price" (lib/price priceRule) */
+  label?: string
 }) {
   const discounted = toPay !== undefined && toPay < total
   return (
@@ -29,7 +32,7 @@ export function EstimateCard({
         </p>
         <div className="mt-1 flex flex-wrap gap-1.5">
           {tags.map((t) => (
-            <span key={t} className="rounded-full bg-surface-card px-2.5 py-1 text-[12px] font-semibold">
+            <span key={t} className="rounded-full bg-surface-card px-2.5 py-1 text-[13px] font-semibold">
               {t}
             </span>
           ))}
@@ -43,14 +46,8 @@ export function EstimateCard({
             {eur(total)}
           </p>
         )}
+        {label && <p className="text-[13px] font-medium text-text-secondary-on-info">{label}</p>}
       </div>
     </div>
   )
-}
-
-/** The one billing rule that applies to this estimate, in a few words. */
-export function billingTag(q: { breakdown: { key: string }[]; billedMinutes: number }, minutes: number, minimum: string, minDuration: string) {
-  if (q.breakdown.some((r) => r.key === "minimum")) return `${minimum} minimum`
-  if (q.billedMinutes > minutes) return `${minDuration} minimum`
-  return "1h00 minimum, then by the minute"
 }

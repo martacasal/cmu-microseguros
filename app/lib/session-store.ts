@@ -8,7 +8,7 @@
  * screen agrees ("until 20:00", "52:14 left") and the dark-hours factor is the same on every screen.
  */
 import * as React from "react"
-import { calculatePrice, clampDuration, type ActivityId, type Price, type RiskLevel, type ZoneId } from "./price"
+import { calculatePrice, clampDuration, minimumPrice, type ActivityId, type Price, type RiskLevel, type ZoneId } from "./price"
 
 export type User = { name: string; email: string; dob: string; phone: string }
 export type SessionStatus = "none" | "quoted" | "active" | "ended"
@@ -247,6 +247,11 @@ export function sessionPrice(s: Session, now: number): Price {
     otherRisk: s.otherRisk,
     zone: s.zone,
   })
+}
+
+/** The session's minimum (what ending early costs at least), same rule as sessionPrice. */
+export function sessionMinimum(s: Session, now: number): number {
+  return minimumPrice({ activity: s.activity, gear: s.gear, startHour: startHourOf(s, now), otherRisk: s.otherRisk, zone: s.zone })
 }
 
 /** Price for the minutes actually used (what an early end costs). Never more than what was paid. */

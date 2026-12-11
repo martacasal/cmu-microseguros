@@ -27,14 +27,12 @@ export default function ActiveSession() {
             </LinkOrButton>
             <LinkOrButton
               href={href("08-3")}
-              className="flex h-14 flex-1 items-center justify-center rounded-full bg-surface-warning text-[16px] font-semibold text-text-primary transition-colors hover:bg-surface-warning/85"
+              className="flex h-14 flex-1 items-center justify-center rounded-full border-[1.5px] border-indigo-950 text-[16px] font-semibold text-text-primary transition-colors hover:bg-surface-muted"
             >
               End
             </LinkOrButton>
           </div>
-          <p className="mt-3 text-center text-[12px] leading-[1.32] font-medium text-text-secondary">
-            Every session counts at least 1h00. After that you pay by the minute, and unused minutes stay as credit.
-          </p>
+          <p className="mt-3 text-center text-[13px] leading-[1.32] font-medium text-text-secondary">{n.rule.sentence}</p>
         </>
       }
     >
@@ -47,7 +45,7 @@ export default function ActiveSession() {
           <SmallTitle muted={`of ${n.paidLabel} paid`}>{n.endNowLabel} if you end now</SmallTitle>
         </div>
         <div className="flex flex-col items-center gap-3">
-          <p className="text-[11px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary">EXTEND BY</p>
+          <p className="text-[13px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary">EXTEND BY</p>
           <div className="flex flex-wrap justify-center gap-2">
             {EXTEND_OPTIONS.map((o) => (
               <Chip key={o.label} selected={extend === o.minutes} onClick={() => setExtend(o.minutes)}>

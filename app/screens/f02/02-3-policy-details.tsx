@@ -37,8 +37,9 @@ function PolicyDetailsForm() {
      
       footer={
         <CtaButton
-          disabled={!valid}
           onClick={() => {
+            // always tappable: too early, it points at what's missing instead of sitting greyed out
+            if (!valid) return setTouched({ name: true, dob: true, phone: true })
             setUser({ name: name.trim(), dob, phone })
             router.push(href(under18 ? "12-1" : "02-4"))
           }}

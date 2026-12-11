@@ -28,7 +28,7 @@ export default function GetHelp() {
     <PhoneScreen header={false} logo={false} contentClassName="pt-0">
       {/* screen behind the sheet: the session, if one is on (same top row as 08.1) */}
       <div className="mt-[30px] grid h-14 shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-3 md:mt-8">
-        <span className="inline-flex justify-self-start items-center gap-2 rounded-[20px] bg-surface-card px-3.5 py-[9px] text-[14px] leading-[1.32] font-semibold">
+        <span className="inline-flex justify-self-start items-center gap-2 whitespace-nowrap rounded-[20px] bg-surface-card px-3.5 py-[9px] text-[14px] leading-[1.32] font-semibold">
           <span className="size-2.5 rounded-full bg-status-covered" />
           {n.active ? "Covered" : "Not covered"}
         </span>
@@ -53,14 +53,12 @@ export default function GetHelp() {
           <CtaButton variant="danger" className="text-center" onClick={() => setStep("112")}>
             Call 112 for an emergency
           </CtaButton>
-          <p className="w-full text-[12px] leading-[1.32] font-medium text-text-secondary">
+          <p className="w-full text-[13px] leading-[1.32] font-medium text-text-secondary">
             Serious injury or immediate danger. Works without mobile data.
           </p>
           <SecondaryButton onClick={() => setStep("24h")}>Call the 24h line</SecondaryButton>
           <SecondaryButton href={href("11-2")}>Chat with the assistant</SecondaryButton>
-          <CtaButton variant="end" className="text-center" href={href(home)}>
-            Close
-          </CtaButton>
+          <TextButton href={href(home)}>Close</TextButton>
         </div>
       )}
 

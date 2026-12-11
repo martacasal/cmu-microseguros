@@ -2,8 +2,8 @@
 
 import * as React from "react"
 import { useRouter } from "next/navigation"
-import { eur } from "@/lib/price"
-import { hhmm, mmss, usedPrice, useSessionView } from "@/lib/session-store"
+import { eur, priceRule } from "@/lib/price"
+import { hhmm, mmss, sessionMinimum, usedPrice, useSessionView } from "@/lib/session-store"
 import { cn } from "cn"
 import { PulseLogo, RoundButton } from "@/components/pulse"
 import { withNumberFont } from "@/components/pulse/title-numbers"
@@ -68,7 +68,7 @@ export function TimerRing({
         <p className="leading-[1.04] font-bold tracking-[-0.03em] tabular-nums" style={{ fontSize: timeSize }}>
           {time}
         </p>
-        <p className="text-[12px] leading-[1.32] font-medium text-text-secondary">{caption}</p>
+        <p className="text-[13px] leading-[1.32] font-medium text-text-secondary">{caption}</p>
       </div>
     </div>
   )
@@ -92,7 +92,7 @@ export function BottomSheet({ children }: { children: React.ReactNode }) {
 
 /**
  * 28px title for the sheets and the "so far" block, same type as the screen titles. A sentence is one
- * colour ("Extend your session"); `muted` is only for context data ("€1.20 so far / capped at €6.40").
+ * colour ("Extend your session"); `muted` is only for context data ("€1.20 so far / at most €6.40").
  */
 export function SmallTitle({ children, muted }: { children: React.ReactNode; muted?: React.ReactNode }) {
   return (
@@ -123,6 +123,7 @@ export function useSessionNumbers() {
   const spent = v.session.durationMin ? Math.round(((v.session.price * v.usedMin) / v.session.durationMin) * 100) / 100 : 0
   // Ending now: billed for the minutes used, with the 1 h minimum (what the receipt charges).
   const endNow = usedPrice(v.session, v.usedMin).total
+  const minimum = Math.min(sessionMinimum(v.session, v.session.startTime ?? v.now), v.session.price || Infinity)
   return {
     ...v,
     time: mmss(v.leftSec),
@@ -132,6 +133,9 @@ export function useSessionNumbers() {
     endNow,
     endNowLabel: eur(endNow),
     paidLabel: eur(v.session.price),
+    /** the pricing rule for this session, same words as the quote */
+    rule: priceRule(v.session.price, minimum),
+    minimum,
   }
 }
 

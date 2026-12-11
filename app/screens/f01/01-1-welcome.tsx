@@ -42,7 +42,7 @@ export default function Welcome() {
         <ScreenTitle size={36} tone="inverse">
           Insurance only while you&apos;re active.
         </ScreenTitle>
-        <span className="w-fit rounded-full bg-yellow-400 px-2.5 py-[5px] text-[11px] font-semibold tracking-[0.04em] text-text-primary">
+        <span className="w-fit rounded-full bg-yellow-400 px-2.5 py-[5px] text-[13px] font-semibold tracking-[0.04em] text-text-primary">
           COVER ON DEMAND
         </span>
       </div>

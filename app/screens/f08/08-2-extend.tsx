@@ -41,7 +41,7 @@ export default function Extend() {
       <BottomSheet>
         <SmallTitle>Extend your session</SmallTitle>
         <p className="w-full text-[15px] leading-[1.32] text-text-secondary">
-          {room > 0 ? "No gap in cover. Same price per minute." : "You've reached the 4h00 maximum for one session."}
+          {room > 0 ? "No gap in cover." : "You've reached the 4h00 maximum for one session."}
         </p>
         <div className="flex w-full flex-wrap gap-2">
           {options.map((o) => (
@@ -53,13 +53,21 @@ export default function Extend() {
         {valid && (
           <div className="flex w-full flex-col rounded-[28px] bg-surface-card px-5 py-1.5">
             <DataRow label="New end time" value={newEnd} />
-            <DataRow label="Extra cost" value={`+ ${eur(extra)}`} />
+            <DataRow label="Extra cost" value={extra > 0 ? `+ ${eur(extra)}` : "Free"} />
+            <DataRow label="Most you pay" value={eur(n.session.price + extra)} />
           </div>
+        )}
+        {valid && (
+          <p className="w-full text-[14px] leading-[1.32] text-text-secondary">
+            {extra > 0
+              ? "Same price per minute. Unused minutes still come back as credit."
+              : `The longer session still costs the ${n.paidLabel} minimum, so the extra time is free.`}
+          </p>
         )}
         <CtaButton
           variant="accent"
           disabled={!valid}
-          price={valid ? `+ ${eur(extra)}` : undefined}
+          price={valid ? (extra > 0 ? `+ ${eur(extra)}` : "Free") : undefined}
           onClick={() => {
             extendSession(minutes)
             router.push(href("08-1"))

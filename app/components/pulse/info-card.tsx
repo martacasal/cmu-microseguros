@@ -61,7 +61,7 @@ function InfoCard({
   const sub = subText(v)
   const body = (
     <>
-      {overline && <span className={cn("text-[11px] font-semibold tracking-[0.06em] uppercase", sub)}>{overline}</span>}
+      {overline && <span className={cn("text-[13px] font-semibold tracking-[0.06em] uppercase", sub)}>{overline}</span>}
       {title && (
         <span className="leading-[1.2] font-semibold tracking-[-0.015em]" style={{ fontSize: titleSize }}>
           {title}
@@ -69,7 +69,7 @@ function InfoCard({
       )}
       {description && <span className={cn("text-[14px] leading-[1.32] font-medium", sub)}>{description}</span>}
       {children}
-      {footer && <span className={cn("mt-auto text-[12px] font-medium", sub)}>{footer}</span>}
+      {footer && <span className={cn("mt-auto text-[13px] font-medium", sub)}>{footer}</span>}
     </>
   )
   const cls = cn(infoCardVariants({ variant: v }), href && "transition-opacity hover:opacity-90", className)

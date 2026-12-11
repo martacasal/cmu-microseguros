@@ -8,7 +8,6 @@ import { PhoneScreen } from "@/components/screen/phone-screen"
 import {
   ACTIVITIES,
   MAX_MINUTES,
-  MIN_MINUTES,
   RISK_LABEL,
   SLOT_MINUTES,
   calculatePrice,
@@ -16,13 +15,14 @@ import {
   eur,
   gearFor,
   gearName,
+  priceRule,
   type ActivityId,
   type RiskLevel,
 } from "@/lib/price"
-import { activityLabel, hhmm, sessionPrice, setSession, startHourOf, useClock, useHomeId, useStore, payWithCredit } from "@/lib/session-store"
+import { activityLabel, hhmm, sessionMinimum, sessionPrice, setSession, startHourOf, useClock, useHomeId, useStore, payWithCredit } from "@/lib/session-store"
 import { href } from "../types"
 import { BackButton } from "../trail"
-import { EstimateCard, billingTag } from "../estimate-card"
+import { EstimateCard } from "../estimate-card"
 
 /** What each activity risks, shown in the risk card. The level comes from lib/price. */
 const RISK_NOTE: Record<ActivityId, string> = {
@@ -33,7 +33,7 @@ const RISK_NOTE: Record<ActivityId, string> = {
   cycling: "falls and collisions",
   surfing: "water, board and reef",
   hiking: "terrain, ankle and falls",
-  other: "as you described it",
+  other: "our rating, reviewed by us",
 }
 const TILE_LABEL: Record<Exclude<ActivityId, "other">, string> = {
   walking: "Walking",
@@ -66,7 +66,7 @@ export default function TurnOn() {
   const gearFee = calculatePrice({ activity, durationMin: minutes, gear: true, startHour: hour, otherRisk: session.otherRisk })
     .breakdown.find((r) => r.key === "gear")!.amount
 
-  const minTotal = calculatePrice({ activity, durationMin: 0, gear: false, startHour: hour, otherRisk: session.otherRisk }).total
+  const rule = priceRule(q.total, sessionMinimum(session, now))
 
   return (
     <PhoneScreen
@@ -95,16 +95,22 @@ export default function TurnOn() {
             {TILE_LABEL[a]}
           </ActivityTile>
         ))}
+        {/* selected only while the session is a custom activity, named as typed ("Skate"); otherwise a plain "+ Other" */}
         <Link
           href={href("05-2")}
           aria-current={activity === "other" ? "true" : undefined}
-          className="flex h-[84px] flex-col justify-between rounded-[20px] bg-surface-card px-3.5 py-3 text-[14px] font-semibold text-text-primary transition-colors hover:bg-surface-subtle"
+          className={cn(
+            "flex h-[84px] flex-col justify-between rounded-[20px] px-3.5 py-3 text-[14px] font-semibold transition-colors",
+            activity === "other" ? "bg-surface-accent text-text-on-accent hover:bg-indigo-600" : "bg-surface-card text-text-primary hover:bg-surface-subtle"
+          )}
         >
-          <SportIcon name="other" className="size-[22px]" />+ Other
+          <SportIcon name="other" className="size-[22px]" />
+          <span className="truncate">{activity === "other" ? activityLabel(session) : "+ Other"}</span>
         </Link>
       </div>
       <RiskBanner
         aria-live="polite"
+        tone={risk === "low" ? "info" : "alert"}
         className={cn(
           "flex w-full rounded-[20px] py-2.5 pr-4 pl-2.5 text-[13px] font-semibold [&>span:first-child]:size-[22px]",
           RISK_TONE[risk]
@@ -117,7 +123,7 @@ export default function TurnOn() {
           <div className="flex flex-1 flex-col gap-0.5">
             <p className="text-[44px] leading-[1.04] font-bold tracking-[-0.03em] tabular-nums">{duration(minutes)}</p>
             <p className="text-[13px] leading-[1.32] font-medium text-text-secondary">
-              until {hhmm(now + minutes * 60000)}, in {SLOT_MINUTES}-min slots, up to {duration(MAX_MINUTES)}
+              until {hhmm(now + minutes * 60000)}, max {duration(MAX_MINUTES)}
             </p>
           </div>
           <RoundButton
@@ -149,7 +155,7 @@ export default function TurnOn() {
         <div className="flex items-center gap-3 rounded-[28px] bg-surface-card px-5 py-3.5">
           <div className="flex flex-1 flex-col gap-0.5 leading-[1.32]">
             <p className="text-[15px] font-semibold">Cover my gear</p>
-            <p className="text-[12px] font-medium text-text-secondary">
+            <p className="text-[13px] font-medium text-text-secondary">
               + {eur(gearFee)} for your {gearName(activity)}
             </p>
           </div>
@@ -178,10 +184,8 @@ export default function TurnOn() {
         when={`${duration(minutes)}, until ${hhmm(now + minutes * 60000)}`}
         total={q.total}
         toPay={credit > 0 ? payWithCredit(q.total, credit).toPay : undefined}
-        tags={[
-          ...(credit > 0 ? [`${eur(payWithCredit(q.total, credit).applied)} credit applied`] : []),
-          billingTag(q, minutes, eur(minTotal), duration(MIN_MINUTES)),
-        ]}
+        label={rule.label}
+        tags={[...(credit > 0 ? [`${eur(payWithCredit(q.total, credit).applied)} credit applied`] : []), rule.tag]}
       />
     </PhoneScreen>
   )

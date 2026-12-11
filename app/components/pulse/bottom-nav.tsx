@@ -8,7 +8,8 @@ import { HoldToStop } from "./hold-to-stop"
 import { historyId, useHomeId, useStore } from "@/lib/session-store"
 
 /**
- * v2/Nav · floating navy bar: Home · Turn on (shield ✓, or shield ✕ when covered) · History.
+ * v2/Nav · floating navy bar: Home · Turn on (empty shield) or Covered (shield ✓, hold to stop) · History.
+ * Every item has a visible label, not only an icon.
  * The main action is a 92px button raised above the bar; an empty slot keeps it clear of the side buttons.
  * Home goes to the covered home (04.3) during a session and to 04.1 otherwise, unless homeHref is given.
  */
@@ -35,34 +36,38 @@ function BottomNav({
   const actionHref = actionProp ?? (covered ? "/s/08-1" : "/s/05-1")
   const homeLink = homeHref ?? `/s/${home}`
   const side = (active: boolean) =>
-    cn(
-      "flex size-11 items-center justify-center rounded-full transition-colors",
-      "bg-white",
-      active ? "text-indigo-950" : "text-indigo-500 hover:text-indigo-950"
-    )
+    cn("group/nav flex w-16 flex-col items-center gap-1 text-[13px] leading-none font-semibold transition-colors", active ? "text-text-inverse" : "text-text-inverse-muted hover:text-text-inverse")
+  const dot = (active: boolean) =>
+    cn("flex size-10 items-center justify-center rounded-full bg-white transition-colors", active ? "text-indigo-950" : "text-indigo-500 group-hover/nav:text-indigo-950")
   return (
     <nav
       aria-label="Main"
-      className={cn("relative flex items-center rounded-full bg-surface-inverse px-2 py-[7px]", className)}
+      className={cn("relative flex items-center rounded-full bg-surface-inverse px-3 py-2", className)}
     >
-      <Link href={homeLink} aria-label="Home" title="Home" aria-current={tab === "home" ? "page" : undefined} className={side(tab === "home")}>
-        <Icon name="home" />
+      <Link href={homeLink} aria-current={tab === "home" ? "page" : undefined} className={side(tab === "home")}>
+        <span className={dot(tab === "home")}>
+          <Icon name="home" />
+        </span>
+        Home
       </Link>
-      <span aria-hidden className="w-[116px] shrink-0" />
+      <span aria-hidden className="w-[108px] shrink-0" />
       {covered ? (
         <HoldToStop href={actionHref} />
       ) : (
         <Link
           href={actionHref}
           aria-label="Turn on cover"
-          title="Turn on cover"
-          className="absolute top-1/2 left-1/2 flex size-[92px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-surface-accent text-text-on-accent ring-[6px] ring-surface-page transition-colors hover:bg-indigo-600"
+          className="absolute top-1/2 left-1/2 flex size-[92px] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center gap-1 rounded-full bg-surface-accent text-text-on-accent ring-[6px] ring-surface-page transition-colors hover:bg-indigo-600"
         >
-          <Icon name="shield" box={40} />
+          <Icon name="shield-empty" box={34} />
+          <span className="text-[13px] leading-none font-semibold">Turn on</span>
         </Link>
       )}
-      <Link href={historyLink} aria-label="History" title="History" aria-current={tab === "history" ? "page" : undefined} className={side(tab === "history")}>
-        <Icon name="history" />
+      <Link href={historyLink} aria-current={tab === "history" ? "page" : undefined} className={side(tab === "history")}>
+        <span className={dot(tab === "history")}>
+          <Icon name="history" />
+        </span>
+        History
       </Link>
     </nav>
   )

@@ -10,7 +10,6 @@ import {
   MAX_MINUTES,
   MIN_MINUTES,
   RISK_LABEL,
-  RISK_LEVEL_FACTOR,
   SLOT_MINUTES,
   calculatePrice,
   duration,
@@ -23,6 +22,7 @@ import {
 import { activityLabel, hhmm, sessionPrice, setSession, startHourOf, useClock, useHomeId, useStore, payWithCredit } from "@/lib/session-store"
 import { href } from "../types"
 import { BackButton } from "../trail"
+import { EstimateCard, billingTag } from "../estimate-card"
 
 /** What each activity risks, shown in the risk card. The level comes from lib/price. */
 const RISK_NOTE: Record<ActivityId, string> = {
@@ -59,20 +59,10 @@ export default function TurnOn() {
   const q = sessionPrice(session, now)
   const risk = q.risk
   const hour = startHourOf(session, now)
-  const dark = q.breakdown.find((r) => r.key === "dark")!.amount > 0
   const gearFee = calculatePrice({ activity, durationMin: minutes, gear: true, startHour: hour, otherRisk: session.otherRisk })
     .breakdown.find((r) => r.key === "gear")!.amount
 
-  const why = [
-    `${RISK_LABEL[risk].toLowerCase()} ×${RISK_LEVEL_FACTOR[risk]}`,
-    dark && "evening",
-    gearId && gearOn && `${gearName(activity)} covered`,
-  ].filter(Boolean)
-  const floor = q.breakdown.some((r) => r.key === "minimum")
-    ? `Includes the ${eur(calculatePrice({ activity, durationMin: 0, gear: false, startHour: hour, otherRisk: session.otherRisk }).total)} minimum.`
-    : q.billedMinutes > minutes
-      ? `Billed for at least ${duration(MIN_MINUTES)}.`
-      : "Billed by the minute; unused minutes stay as credit."
+  const minTotal = calculatePrice({ activity, durationMin: 0, gear: false, startHour: hour, otherRisk: session.otherRisk }).total
 
   return (
     <PhoneScreen
@@ -179,18 +169,16 @@ export default function TurnOn() {
           </button>
         </div>
       )}
-      <div aria-live="polite" className="flex flex-col gap-1 rounded-[28px] bg-surface-info px-5 py-4 leading-[1.32]">
-        <p className="text-[11px] font-semibold tracking-[0.06em] text-text-secondary-on-info uppercase">Estimate</p>
-        <p className="text-[32px] leading-[1.04] font-bold tracking-[-0.03em] tabular-nums">{eur(q.total)}</p>
-        {credit > 0 && (
-          <p className="text-[13px] font-semibold text-text-secondary-on-info">
-            − {eur(payWithCredit(q.total, credit).applied)} credit, you pay {eur(payWithCredit(q.total, credit).toPay)}
-          </p>
-        )}
-        <p className="text-[13px] font-medium text-text-secondary-on-info">
-          {duration(minutes)}, {why.join(", ")}. {floor}
-        </p>
-      </div>
+      <EstimateCard
+        title={activityLabel(session)}
+        when={`${duration(minutes)}, until ${hhmm(now + minutes * 60000)}`}
+        total={q.total}
+        toPay={credit > 0 ? payWithCredit(q.total, credit).toPay : undefined}
+        tags={[
+          ...(credit > 0 ? [`${eur(payWithCredit(q.total, credit).applied)} credit applied`] : []),
+          billingTag(q, minutes, eur(minTotal), duration(MIN_MINUTES)),
+        ]}
+      />
     </PhoneScreen>
   )
 }

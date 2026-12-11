@@ -2,14 +2,12 @@
 
 import * as React from "react"
 import { cn } from "cn"
-import { type SportName, ActivityTile, CtaButton, InfoCard, RoundButton, ScreenTitle } from "@/components/pulse"
+import { type SportName, ActivityTile, CtaButton, RoundButton, ScreenTitle } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import {
   ACTIVITIES,
   MAX_MINUTES,
   MIN_MINUTES,
-  RISK_LABEL,
-  RISK_LEVEL_FACTOR,
   SLOT_MINUTES,
   duration,
   eur,
@@ -20,6 +18,7 @@ import { useRouter } from "next/navigation"
 import { hrefFrom } from "@/lib/use-from"
 import { otherReady } from "../f05/_other"
 import { href } from "../types"
+import { EstimateCard, billingTag } from "../estimate-card"
 import { BackButton } from "../trail"
 
 const TILES: ActivityId[] = [...ACTIVITIES, "other"]
@@ -45,13 +44,6 @@ export default function PriceSimulator() {
   const plan = { ...session, gear: false }
   const q = sessionPrice(plan, now)
   const filled = minutes / SLOT_MINUTES
-  const riskText = `${RISK_LABEL[q.risk]} ×${RISK_LEVEL_FACTOR[q.risk]}`
-  const note =
-    q.breakdown.some((r) => r.key === "minimum")
-      ? `${riskText}. Includes the ${eur(2.5)} minimum.`
-      : q.billedMinutes > minutes
-        ? `${riskText}. Billed for at least ${duration(MIN_MINUTES)}.`
-        : `${riskText}. Billed by the minute; unused minutes stay as credit.`
 
   return (
     <PhoneScreen
@@ -123,16 +115,12 @@ export default function PriceSimulator() {
       </div>
 
       {ready && (
-        <div aria-live="polite">
-          <InfoCard
-            variant="info"
-            overline={`${activityLabel(session)} estimate`}
-            title={
-              <span className="text-[40px] leading-[1.04] font-bold tracking-[-0.03em] tabular-nums">{eur(q.total)}</span>
-            }
-            description={`${duration(minutes)}, ${note}`}
-          />
-        </div>
+        <EstimateCard
+          title={activityLabel(session)}
+          when={`${duration(minutes)}, until ${hhmm(now + minutes * 60000)}`}
+          total={q.total}
+          tags={[billingTag(q, minutes, eur(2.5), duration(MIN_MINUTES))]}
+        />
       )}
     </PhoneScreen>
   )

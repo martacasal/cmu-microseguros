@@ -25,7 +25,7 @@ total          = max(withConditions + sum(fixed gear fee), minimumSessionPrice)
 | `margin` | 50% | Always applied when converting the daily rate to hours/minutes. |
 | `minimumMinutes` | 60 | Minimum charge of 1 hour of cover. |
 | `minimumSessionPrice` | EUR 2.50 | Floor for any session. |
-| Sport risk | low 1 / medium 3 / high 9 (each level is 3x the previous) | **Placeholder.** Running, padel = low. Cycling, football = medium. Rugby, skiing = high. |
+| Sport risk | low 1 / medium 3 / high 9 (each level is 3x the previous) | **Placeholder.** Walking, hiking, running, padel = low. Cycling, football, handbike, adapted canoeing = medium. Surfing, rugby, skiing = high. Risk depends only on the activity, never on the person (age, fitness, disability). |
 | Hour factor (local start hour) | 08:00 to 18:00 = 1.0 / 06:00 to 08:00 and 18:00 to 22:00 = 1.25 / 22:00 to 06:00 = 1.5 | Darkness and early hours. |
 | Zone factor (geolocation) | urban 1.0 / park or trail 1.1 / remote 1.3 | Resolved in the browser (`app/lib/use-zone.ts`): geolocation, then OpenStreetMap reverse geocoding (leisure/natural = park, no built-up address = remote). Falls back to urban if denied. |
 | Gear covered value | 50% of the price of a new item | Football: new ball EUR 12 (Decathlon PT, Kipsta F500 size 5) gives EUR 6.00 covered. |
@@ -87,3 +87,4 @@ Amounts are shown rounded to cents, so displayed rows can differ from the total 
 | 2026-11-28 | v1.3 | Risk factors now triple per level: low 1, medium 3, high 9 (were 0.8 / 1 / 1.5). |
 | 2026-11-28 | v2 | Base EUR 15/day, EUR 2.50 minimum per session, risk per sport (3x per level), adverse-conditions factor from hour of day and geolocation zone. |
 | 2026-11-28 | v2 (UI) | Quote shows a low-detail vector map card (MapLibre + OpenFreeMap, no labels) to justify the location-based factor; Covered / Not covered cards moved under the price. |
+| 2026-12-11 | v2.1 | Walking, handbike and adapted canoeing added. Gear is off by default. Billing copy aligned on every screen: at least 1h00, then by the minute; the rest stays as credit. |

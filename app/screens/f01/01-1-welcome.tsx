@@ -40,7 +40,7 @@ export default function Welcome() {
       <div className="flex flex-col items-start gap-5">
         <PulseLogo className="h-[62px] text-text-inverse" />
         <ScreenTitle size={36} tone="inverse">
-          Insurance only when you train.
+          Insurance only while you&apos;re active.
         </ScreenTitle>
         <span className="w-fit rounded-full bg-yellow-400 px-2.5 py-[5px] text-[11px] font-semibold tracking-[0.04em] text-text-primary">
           COVER ON DEMAND

@@ -17,6 +17,7 @@ import { BackButton } from "../trail"
  * isn't covered yet (12.3), so it sits last.
  */
 const SPORTS: { name: string; risk?: RiskLevel; icon: string; surfing?: boolean; notCovered?: boolean }[] = [
+  { name: "Adapted canoeing", risk: "medium", icon: "wheelchair" },
   { name: "Basketball", risk: "medium", icon: "basket" },
   { name: "Beach volleyball", risk: "low", icon: "volley" },
   { name: "Bodyboarding", risk: "medium", icon: "bodyboard" },
@@ -86,7 +87,7 @@ export default function OtherActivity() {
         ) : undefined
       }
     >
-      <ScreenTitle>Which sport are you doing?</ScreenTitle>
+      <ScreenTitle>What are you doing?</ScreenTitle>
       {custom ? (
         <>
           <div className="flex items-center justify-between gap-3 rounded-[20px] bg-surface-card px-[18px] py-3.5">

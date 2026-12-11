@@ -12,7 +12,7 @@ export default function AgeNotEligible() {
       muted="cover you yet"
       body="For now, cover is for people aged 18 to 50. You haven't been charged."
       primary={{ label: "Let me know when it's available", href: href("04-1") }}
-      secondary={{ label: "Back", href: href("04-1") }}
+      secondary={{ label: "Check my date of birth", href: href("02-3") }}
     />
   )
 }

@@ -67,7 +67,7 @@ function PolicyDetailsForm() {
         onChange={(e) => setDob(maskDob(e.target.value))}
         onBlur={() => touch("dob")}
         error={show("dob")}
-        helper="Confirms we can cover you. It doesn't change the price."
+        helper="Cover is for ages 18 to 50. Your age doesn't change the price."
       />
       <TextField
         label="Mobile"

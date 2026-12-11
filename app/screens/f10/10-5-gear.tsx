@@ -18,10 +18,13 @@ export default function Gear() {
       }
     >
       <ScreenTitle>Your gear</ScreenTitle>
-      <p className="text-[15px] leading-[1.32] text-text-secondary">Saved once, covered in 1 tap.</p>
+      <p className="text-[15px] leading-[1.32] text-text-secondary">
+        Keep your gear details ready. For now, only a football can be covered during a session, up to half its new
+        price. Bikes and boards aren&apos;t covered yet.
+      </p>
       <div className="flex gap-2">
-        <StatCard variant="brand" className="h-[150px]" overline="Bike" value="€850" caption="invoice and 2 photos ✓" />
-        <StatCard className="h-[150px]" overline="Surfboard" value="€420" caption="invoice missing" />
+        <StatCard className="h-[150px]" overline="Bike" value="€850" caption="not covered yet · invoice ✓" />
+        <StatCard className="h-[150px]" overline="Surfboard" value="€420" caption="not covered yet · no invoice" />
       </div>
     </PhoneScreen>
   )

@@ -30,7 +30,7 @@ export default function Location() {
       }
     >
       <ImagePlaceholder label="map of nearby spots" />
-      <ScreenTitle>Where do you usually train?</ScreenTitle>
+      <ScreenTitle>Where do you usually go?</ScreenTitle>
       <p className="text-[15px] leading-[1.32] text-text-secondary">
         We use your location to confirm where you train. Only while you&apos;re covered.
       </p>

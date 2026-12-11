@@ -33,7 +33,7 @@ export default function ActiveSession() {
             </LinkOrButton>
           </div>
           <p className="mt-3 text-center text-[12px] leading-[1.32] font-medium text-text-secondary">
-            You only pay for the minutes you use. Unused minutes stay as credit.
+            Every session counts at least 1h00. After that you pay by the minute, and unused minutes stay as credit.
           </p>
         </>
       }
@@ -44,7 +44,7 @@ export default function ActiveSession() {
         <TimerRing size={260} stroke={20} progress={n.progress} time={n.time} caption={`left, ends at ${n.end}`} timeSize={n.time.length > 5 ? 48 : 60} />
         {/* centred under the ring, on its axis */}
         <div className="text-center">
-          <SmallTitle muted={`capped at ${n.paidLabel}`}>{n.spentLabel} so far</SmallTitle>
+          <SmallTitle muted={`of ${n.paidLabel} paid`}>{n.endNowLabel} if you end now</SmallTitle>
         </div>
         <div className="flex flex-col items-center gap-3">
           <p className="text-[11px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary">EXTEND BY</p>

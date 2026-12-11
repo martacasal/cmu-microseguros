@@ -24,11 +24,13 @@ import { AccountMode } from "../account-mode"
 
 const TILES: ActivityId[] = [...ACTIVITIES, "other"]
 const TILE_LABEL: Record<ActivityId, string> = {
+  walking: "Walking",
   running: "Running",
   football: "Football",
   cycling: "Cycling",
   surfing: "Surfing",
   hiking: "Hiking",
+  handbike: "Handbike",
   other: "+ Other",
 }
 
@@ -62,7 +64,7 @@ export default function PriceSimulator() {
       }
     >
       <AccountMode kind="new" />
-      <ScreenTitle>How much does your workout cost?</ScreenTitle>
+      <ScreenTitle>How much does your activity cost?</ScreenTitle>
 
       <div className="grid grid-cols-3 gap-1.5">
         {TILES.map((a) => (

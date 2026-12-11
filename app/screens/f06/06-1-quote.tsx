@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { CtaButton, RoundButton } from "@/components/pulse"
+import { CtaButton, InfoCard, RoundButton } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { COVER_LIMITS, duration, eur, eur0, gearCoveredValue, gearFor, gearName } from "@/lib/price"
 import { activityLabel, hhmm, sessionPrice, setSession, useClock, useStore, payWithCredit } from "@/lib/session-store"
@@ -57,19 +57,10 @@ export default function Quote() {
         <p className="text-[72px] leading-[1.04] font-bold tracking-[-0.03em] text-indigo-500 tabular-nums">{eur(pay.toPay)}</p>
         <p className="text-[14px] leading-[1.32] font-medium text-text-secondary">
           {pay.applied > 0
-            ? `${eur(q.total)} minus ${eur(pay.applied)} credit. Unused minutes stay as credit.`
-            : "The most you pay. Unused minutes stay as credit."}
+            ? `${eur(q.total)} minus ${eur(pay.applied)} credit. You pay this now; end early and the rest stays as credit (at least 1h00 counts).`
+            : "You pay this now. End early and the rest stays as credit (at least 1h00 counts)."}
         </p>
       </div>
-      <LocationCard
-        lat={session.coords?.lat ?? 38.7251}
-        lng={session.coords?.lng ?? -9.1498}
-        note={
-          session.coords
-            ? `${ZONE[session.zone].label}${session.zone === "urban" ? "" : ` ×${ZONE[session.zone].factor}`}. Your position sets the price.`
-            : "Location unavailable, so we use the urban rate."
-        }
-      />
       <CoverList
         href={href("06-2")}
         covered={[
@@ -79,8 +70,21 @@ export default function Quote() {
         ]}
         notCovered={[
           { label: "Outside your slot", detail: `before ${hhmm(start)}, after ${hhmm(end)}` },
-          { label: "Federation events", detail: "official games" },
+          { label: "Federation athletes", detail: `not covered for ${activityLabel(session).toLowerCase()}` },
+          ...(gearId ? [{ label: "Clothing and shoes", detail: "never covered" }] : []),
         ]}
+      />
+      <InfoCard variant="info" overline="If you get hurt" title="Call 112 if it's serious, then tap SOS" titleSize={18}>
+        A person from our team helps you with the next steps, day and night. You don&apos;t need to know your policy number.
+      </InfoCard>
+      <LocationCard
+        lat={session.coords?.lat ?? 38.7251}
+        lng={session.coords?.lng ?? -9.1498}
+        note={
+          session.coords
+            ? `${ZONE[session.zone].label}${session.zone === "urban" ? "" : ` ×${ZONE[session.zone].factor}`}. Your position sets the price.`
+            : "Location unavailable, so we use the urban rate."
+        }
       />
       <PriceBars
         title="Why this price"

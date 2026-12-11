@@ -11,11 +11,11 @@ import { href } from "../types"
 import { BackButton } from "../trail"
 
 /**
- * Sports people do in Portugal that aren't one of the five main tiles, A to Z, each with the risk
- * level that prices it. Surfing is a main activity, so picking it sets that instead. Kitesurfing
+ * Sports people do in Portugal that aren't one of the main tiles, A to Z, each with the risk
+ * level that prices it. Kitesurfing
  * isn't covered yet (12.3), so it sits last.
  */
-const SPORTS: { name: string; risk?: RiskLevel; icon: string; surfing?: boolean; notCovered?: boolean }[] = [
+const SPORTS: { name: string; risk?: RiskLevel; icon: string; notCovered?: boolean }[] = [
   { name: "Adapted canoeing", risk: "medium", icon: "wheelchair" },
   { name: "Basketball", risk: "medium", icon: "basket" },
   { name: "Beach volleyball", risk: "low", icon: "volley" },
@@ -24,6 +24,7 @@ const SPORTS: { name: string; risk?: RiskLevel; icon: string; surfing?: boolean;
   { name: "CrossFit", risk: "medium", icon: "kettlebell" },
   { name: "Golf", risk: "low", icon: "golf" },
   { name: "Gym and fitness", risk: "low", icon: "dumbbell" },
+  { name: "Handbike", risk: "medium", icon: "wheelchair" },
   { name: "Kayaking", risk: "medium", icon: "kayak" },
   { name: "Mountain biking", risk: "high", icon: "bike" },
   { name: "Padel", risk: "medium", icon: "racket" },
@@ -31,7 +32,7 @@ const SPORTS: { name: string; risk?: RiskLevel; icon: string; surfing?: boolean;
   { name: "Skateboarding", risk: "high", icon: "skate" },
   { name: "Skiing and snowboarding", risk: "high", icon: "snow" },
   { name: "Stand up paddle", risk: "low", icon: "sup" },
-  { name: "Surfing", risk: "high", icon: "wave", surfing: true },
+  { name: "Surfing", risk: "high", icon: "wave" },
   { name: "Swimming", risk: "low", icon: "swim" },
   { name: "Tennis", risk: "low", icon: "tennis" },
   { name: "Trail running", risk: "medium", icon: "run" },
@@ -69,8 +70,7 @@ export default function OtherActivity() {
 
   const pick = (s: (typeof SPORTS)[number]) => {
     if (s.notCovered) return router.push(href("12-3"))
-    if (s.surfing) setSession({ activity: "surfing", gear: false })
-    else setSession({ activity: "other", otherName: s.name, otherRisk: s.risk!, gear: false })
+    setSession({ activity: "other", otherName: s.name, otherRisk: s.risk!, gear: false })
     router.push(done)
   }
 

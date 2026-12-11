@@ -27,21 +27,17 @@ import { EstimateCard } from "../estimate-card"
 /** What each activity risks, shown in the risk card. The level comes from lib/price. */
 const RISK_NOTE: Record<ActivityId, string> = {
   walking: "trips and falls",
-  handbike: "falls, collisions and arms",
   running: "falls, ankle and knee",
   football: "contact, knee and ankle",
   cycling: "falls and collisions",
-  surfing: "water, board and reef",
   hiking: "terrain, ankle and falls",
   other: "our rating, reviewed by us",
 }
 const TILE_LABEL: Record<Exclude<ActivityId, "other">, string> = {
   walking: "Walking",
-  handbike: "Handbike",
   running: "Running",
   football: "Football",
   cycling: "Cycling",
-  surfing: "Surfing",
   hiking: "Hiking",
 }
 

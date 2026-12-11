@@ -139,11 +139,122 @@ const STORIES: Story[] = [
   },
 ]
 
-/** 04.2 "For you": news-style cards with a photo, personalised to the activity the person does. */
-export function ForYou() {
+/**
+ * Stories for someone who has never turned cover on: nothing to personalise yet, so they explain
+ * the product and nudge the first session instead of following a sport.
+ */
+export const STARTER_STORIES: Story[] = [
+  {
+    sport: null,
+    kind: "Getting started",
+    title: "How PULSE works in 30 seconds",
+    meta: "Watch · 0:30",
+    image: img("photo-1774793152589-29e2939ac23f"),
+    alt: "A man running along a park path",
+    to: "13-1",
+  },
+  {
+    sport: null,
+    kind: "Your cover · Guide",
+    title: "What’s covered, in plain English",
+    meta: "Quick guide",
+    image: img("photo-1505250469679-203ad9ced0cb"),
+    alt: "A player juggling a football on grass",
+    to: "06-2",
+  },
+  {
+    sport: null,
+    kind: "Your cover · Guide",
+    title: "What to do if you get hurt",
+    meta: "Quick guide",
+    image: img("photo-1555301989-b1a6b0f1c0b0"),
+    alt: "One person helping another get up",
+    to: "11-1",
+  },
+  {
+    sport: null,
+    kind: "Motivation",
+    title: "First session? Start small, start today.",
+    meta: "Tip",
+    image: img("photo-1549625935-e40596ba38fb"),
+    alt: "A surfer riding a wave",
+    to: "05-1",
+  },
+]
+
+/**
+ * 04.1 top, for someone new: the same "one thing to do next" card as 04.2, but there is no last
+ * plan yet, so it asks for the first one and says the two things that make it feel safe to try.
+ */
+export function FirstCoverCard() {
+  return (
+    <div className="flex flex-col gap-4 rounded-[28px] bg-surface-brand px-5 pt-[18px] pb-5 text-text-inverse">
+      <div className="flex flex-col gap-1.5">
+        <span className="text-[11px] font-semibold tracking-[0.06em] text-text-inverse-muted uppercase">Your first cover</span>
+        <span className="text-[24px] leading-[1.2] font-semibold tracking-[-0.015em] text-balance">
+          Pick an activity, see the price first
+        </span>
+        <span className="text-[14px] leading-[1.32] font-medium text-text-inverse-muted">
+          Billed by the minute · ends on its own
+        </span>
+      </div>
+      <Link
+        href={href("05-1")}
+        className="inline-flex h-12 items-center justify-center rounded-full bg-surface-card text-[16px] font-semibold text-text-primary transition-colors hover:bg-surface-subtle"
+      >
+        Turn on cover
+      </Link>
+    </div>
+  )
+}
+
+const STEPS = [
+  { title: "Pick", text: "activity and time, see the price first" },
+  { title: "Turn on", text: "billed by the minute, switches off by itself" },
+  { title: "If you need it, ask for help", text: "112 first, then a person from our team" },
+]
+
+/** 04.1 middle: where 04.2 shows the month, someone new sees how it works, in three steps. */
+export function HowItWorksCard() {
+  return (
+    <Link
+      href={href("13-1")}
+      className="flex flex-col gap-4 rounded-[28px] bg-surface-card px-5 py-[18px] transition-opacity hover:opacity-90"
+    >
+      <div className="flex items-baseline justify-between gap-3">
+        <span className="text-[17px] leading-[1.2] font-semibold">How it works</span>
+        <span className="text-[13px] font-semibold text-text-secondary">Help ›</span>
+      </div>
+      <ol className="flex flex-col gap-3">
+        {STEPS.map((step, i) => (
+          <li key={step.title} className="flex items-start gap-3">
+            <span
+              className={cn(
+                "flex size-7 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold",
+                i === 0 ? "bg-progress-fill text-text-inverse" : "bg-surface-muted text-text-primary"
+              )}
+            >
+              {i + 1}
+            </span>
+            <span className="flex flex-col gap-0.5 pt-[3px]">
+              <span className="text-[15px] leading-[1.2] font-semibold">{step.title}</span>
+              <span className="text-[13px] leading-[1.32] font-medium text-text-secondary">{step.text}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </Link>
+  )
+}
+
+/**
+ * "For you": news-style cards with a photo. With no stories given (04.2) they are personalised to
+ * the activity the person does; 04.1 passes the generic starter set, with no "Picked for you".
+ */
+export function ForYou({ stories: given }: { stories?: Story[] } = {}) {
   const { session } = useStore()
-  const mine = (s: Story) => s.sport !== null && s.sport === session.activity
-  const stories = [...STORIES.filter(mine), ...STORIES.filter((s) => !mine(s))]
+  const mine = (s: Story) => !given && s.sport !== null && s.sport === session.activity
+  const stories = given ?? [...STORIES.filter(mine), ...STORIES.filter((s) => !mine(s))]
   return (
     <section aria-labelledby="for-you" className="flex flex-col gap-3">
       <h2 id="for-you" className="text-[17px] leading-[1.2] font-semibold">

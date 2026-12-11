@@ -1,9 +1,13 @@
-import { BottomNav, InfoCard, RoundButton, ScreenTitle } from "@/components/pulse"
+import { BottomNav, RoundButton, ScreenTitle } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { href } from "../types"
 import { FirstName } from "../user-name"
+import { FirstCoverCard, ForYou, HowItWorksCard, STARTER_STORIES } from "./_home-cards"
 
-/** 04.1 Home · first time · Figma 254:2434 */
+/**
+ * 04.1 Home · first time · Figma 254:2434. Same cards as 04.2, read the same way, but for someone
+ * with no history yet: the first cover to turn on, how it works, then generic stories to get started.
+ */
 export default function HomeFirstTime() {
   return (
     <PhoneScreen
@@ -17,41 +21,14 @@ export default function HomeFirstTime() {
             Hi, <FirstName />
           </>
         }
+        className="mb-1 gap-3"
       >
         Not covered yet
       </ScreenTitle>
-      <div className="flex gap-2">
-        <InfoCard
-          variant="brand"
-          className="h-40 flex-1"
-          overline="Step 1"
-          title="Pick"
-          titleSize={20}
-          description="activity and time, see the price first"
-          href={href("05-1")}
-        />
-        <InfoCard
-          className="h-40 flex-1"
-          overline="Step 2"
-          title="Turn on"
-          titleSize={20}
-          description="billed by the minute, switches off by itself"
-          href={href("05-1")}
-        />
-      </div>
-      <InfoCard
-        variant="muted"
-        overline="Step 3"
-        title="If you need it, ask for help"
-        description="112 first, then a person from our team."
-        href={href("11-1")}
-      />
-      <p className="text-[17px] leading-[1.2] font-semibold">For you</p>
-      <div className="-mx-[30px] flex snap-x scroll-px-[30px] gap-2.5 overflow-x-auto px-[30px] pb-1 [scrollbar-width:none]">
-        <InfoCard variant="brand" className="h-[165px] w-[220px] shrink-0 snap-start py-4" overline="Getting started" title="How PULSE works in 30 seconds" titleSize={17} footer="Watch · 0:30" href={href("13-1")} />
-        <InfoCard className="h-[165px] w-[220px] shrink-0 snap-start py-4" overline="Your cover" title="What’s covered, in plain English" titleSize={17} footer="Quick guide" href={href("06-2")} />
-        <InfoCard variant="muted" className="h-[165px] w-[220px] shrink-0 snap-start py-4" overline="Motivation" title="First session? Start small, start today." titleSize={17} footer="Tip" href={href("05-1")} />
-        <InfoCard className="h-[165px] w-[220px] shrink-0 snap-start py-4" overline="Running · News" title="Sunday runs along the Douro" titleSize={17} footer="Porto · 2 min read" href={href("05-1")} />
+      <FirstCoverCard />
+      <HowItWorksCard />
+      <div className="mt-3">
+        <ForYou stories={STARTER_STORIES} />
       </div>
     </PhoneScreen>
   )

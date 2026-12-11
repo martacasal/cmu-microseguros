@@ -45,7 +45,7 @@ const ITEMS: { id: string; label: React.ReactNode; required: boolean; descriptio
     id: "location",
     label: "Location only while I'm covered",
     required: true,
-    description: "Used only during your session to confirm where you train.",
+    description: "Used only during your session, to price the place and help you if you get hurt.",
   },
   { id: "news", label: "Tips and news (optional)", required: false },
 ]

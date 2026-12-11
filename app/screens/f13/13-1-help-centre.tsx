@@ -19,7 +19,15 @@ export default function HelpCentre() {
       left={<BackButton fallback={href("04-1")} />}
       title="Help"
      
-      footer={<p className="text-center text-[12px] leading-[1.32] font-medium text-text-secondary">In an emergency, call 112.</p>}
+      footer={
+        <p className="text-center text-[12px] leading-[1.32] font-medium text-text-secondary">
+          In an emergency,{" "}
+          <a href="tel:112" className="font-semibold text-text-danger underline underline-offset-2">
+            call 112
+          </a>
+          .
+        </p>
+      }
     >
       <ScreenTitle>How can we help?</ScreenTitle>
       <TextField label="Search" placeholder="e.g. invoice, cover, cancel" type="search" />

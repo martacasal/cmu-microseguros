@@ -195,7 +195,7 @@ export function FirstCoverCard() {
           Pick an activity, see the price first
         </span>
         <span className="text-[14px] leading-[1.32] font-medium text-text-secondary-on-info">
-          Billed by the minute. Ends on its own.
+          At least 1h00, then by the minute. Ends on its own.
         </span>
       </div>
       <Link
@@ -210,7 +210,7 @@ export function FirstCoverCard() {
 
 const STEPS = [
   { title: "Pick", text: "activity and time, see the price first" },
-  { title: "Turn on", text: "billed by the minute, switches off by itself" },
+  { title: "Turn on", text: "at least 1h00, then by the minute; switches off by itself" },
   { title: "If you need it, ask for help", text: "112 first, then a person from our team" },
 ]
 

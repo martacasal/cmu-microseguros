@@ -32,12 +32,12 @@ export default function EndedEarly() {
       <div className="flex size-24 items-center justify-center rounded-full bg-surface-info text-surface-brand">
         <Icon name="check" box={44} />
       </div>
-      <ScreenTitle size={44}>Workout covered!</ScreenTitle>
+      <ScreenTitle size={44}>Cover ended</ScreenTitle>
       <p className="text-[15px] leading-[1.32] text-text-secondary">
-        {activityLabel(session)} at {session.place}, paid {eur(session.price)}
+        {activityLabel(session)} at {session.place}. You paid {eur(session.price)} upfront; this is what it cost.
       </p>
       <div className="flex gap-2">
-        <InfoCard variant="brand" className="h-[120px] flex-1" overline="You paid">
+        <InfoCard variant="brand" className="h-[120px] flex-1" overline="It cost">
           <span className="text-[40px] leading-[1.04] font-bold tracking-[-0.03em]">{eur(charged)}</span>
         </InfoCard>
         <InfoCard className="h-[120px] flex-1" overline="Kept as credit">

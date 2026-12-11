@@ -74,7 +74,8 @@ const DEFAULT_SESSION: Session = {
   otherName: "",
   otherRisk: null,
   durationMin: 90,
-  gear: true,
+  // Gear is a paid extra: off until the person turns it on (Pulso principle 3)
+  gear: false,
   place: "Parque da Cidade",
   zone: "urban",
   coords: null,
@@ -220,11 +221,13 @@ export const mmss = (sec: number) => {
 export const firstName = (u: User) => u.name.trim().split(/\s+/)[0] || "there"
 
 const LABEL: Record<Exclude<ActivityId, "other">, string> = {
+  walking: "Walking",
   running: "Running",
   football: "Football",
   cycling: "Cycling",
   surfing: "Surfing",
   hiking: "Hiking",
+  handbike: "Handbike",
 }
 export const activityLabel = (s: Session) =>
   s.activity === "other" ? s.otherName.trim() || "Other activity" : LABEL[s.activity]

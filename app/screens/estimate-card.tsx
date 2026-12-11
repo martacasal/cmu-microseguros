@@ -52,5 +52,5 @@ export function EstimateCard({
 export function billingTag(q: { breakdown: { key: string }[]; billedMinutes: number }, minutes: number, minimum: string, minDuration: string) {
   if (q.breakdown.some((r) => r.key === "minimum")) return `${minimum} minimum`
   if (q.billedMinutes > minutes) return `${minDuration} minimum`
-  return "Pay by the minute"
+  return "1h00 minimum, then by the minute"
 }

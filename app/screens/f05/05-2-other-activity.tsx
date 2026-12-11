@@ -16,6 +16,7 @@ const SPORTS: { name: string; risk?: RiskLevel; icon: string; surfing?: boolean;
   { name: "Basketball", risk: "medium", icon: "basket" },
   { name: "Beach volleyball", risk: "low", icon: "volley" },
   { name: "Surfing", risk: "high", icon: "wave", surfing: true },
+  { name: "Adapted canoeing", risk: "medium", icon: "wheelchair" },
   { name: "Climbing", risk: "high", icon: "mountain" },
   { name: "Kitesurfing", icon: "wind", notCovered: true },
 ]
@@ -67,7 +68,7 @@ export default function OtherActivity() {
         ) : undefined
       }
     >
-      <ScreenTitle>Which sport are you doing?</ScreenTitle>
+      <ScreenTitle>What are you doing?</ScreenTitle>
       {custom ? (
         <>
           <div className="flex items-center justify-between gap-3 rounded-[20px] bg-surface-card px-[18px] py-3.5">

@@ -26,6 +26,8 @@ import { EstimateCard, billingTag } from "../estimate-card"
 
 /** What each activity risks, shown in the risk card. The level comes from lib/price. */
 const RISK_NOTE: Record<ActivityId, string> = {
+  walking: "trips and falls",
+  handbike: "falls, collisions and arms",
   running: "falls, ankle and knee",
   football: "contact, knee and ankle",
   cycling: "falls and collisions",
@@ -34,6 +36,8 @@ const RISK_NOTE: Record<ActivityId, string> = {
   other: "as you described it",
 }
 const TILE_LABEL: Record<Exclude<ActivityId, "other">, string> = {
+  walking: "Walking",
+  handbike: "Handbike",
   running: "Running",
   football: "Football",
   cycling: "Cycling",
@@ -85,7 +89,7 @@ export default function TurnOn() {
             key={a}
             sport={a as SportName}
             selected={activity === a}
-            onClick={() => setSession({ activity: a, gear: gearFor(a) != null })}
+            onClick={() => setSession({ activity: a, gear: false })}
             className="h-[84px] rounded-[20px] px-3.5 py-3 [&>span:first-child]:size-[22px]"
           >
             {TILE_LABEL[a]}

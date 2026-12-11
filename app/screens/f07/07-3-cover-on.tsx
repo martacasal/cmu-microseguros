@@ -1,6 +1,6 @@
 "use client"
 
-import { CtaButton, MaskIcon, RoundButton, ScreenTitle } from "@/components/pulse"
+import { CtaButton, MaskIcon, RoundButton, ScreenTitle, TextButton } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { duration, eur, gearFor } from "@/lib/price"
 import { activityLabel, hhmm, profileComplete, useSessionView } from "@/lib/session-store"
@@ -27,16 +27,26 @@ export default function CoverOn() {
       tone="inverse"
       pinFooter
       left={setupDone ? <RoundButton variant="inverse" icon="close" href={href("04-3")} aria-label="Close" /> : <span />}
-      right={<RoundButton variant="inverse" icon="help" href={href("13-2")} aria-label="Help" />}
+      // SOS from the first second of cover: what to do if you get hurt is always one tap away
+      right={
+        <RoundButton variant="sos" href={href("11-1")} aria-label="SOS" className="size-11 text-[12px]">
+          SOS
+        </RoundButton>
+      }
       footer={
         setupDone ? (
           <CtaButton variant="inverse" href={href("08-1")}>
             View session
           </CtaButton>
         ) : (
-          <CtaButton variant="inverse" href={href("03-1")}>
-            Set up your profile in 2 min
-          </CtaButton>
+          <>
+            <CtaButton variant="inverse" href={href("03-1")}>
+              Set up your profile in 2 min
+            </CtaButton>
+            <TextButton href={href("08-1")} className="text-text-inverse hover:bg-surface-inverse-raised">
+              Not now, view my session
+            </TextButton>
+          </>
         )
       }
     >
@@ -55,7 +65,7 @@ export default function CoverOn() {
         ))}
       </div>
       <p className="text-[12px] leading-[1.32] font-medium text-text-inverse-muted">
-        We&apos;ll remind you 15 min before the end. It switches off by itself.
+        We&apos;ll remind you 15 min before the end. It switches off by itself. If you get hurt, call 112 if it&apos;s serious, then tap SOS.
       </p>
     </PhoneScreen>
   )

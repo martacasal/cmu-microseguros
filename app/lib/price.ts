@@ -24,7 +24,11 @@ export type { RiskLevel, ZoneId }
 export { SLOT_MINUTES, MAX_MINUTES, MIN_MINUTES, MIN_SESSION_PRICE, RISK_LEVEL_FACTOR, ZONE }
 
 /** Activities offered in the app. "other" is named by the person, who also picks its risk. */
-export const ACTIVITIES = ["running", "football", "cycling", "surfing", "hiking"] as const
+/**
+ * Walking first and adapted sport in the main grid: a walk weighs the same as a surf session
+ * (Pulso principle 1). Risk levels come from lib/pricing and never depend on the person.
+ */
+export const ACTIVITIES = ["walking", "running", "football", "cycling", "handbike", "surfing", "hiking"] as const
 export type ActivityId = (typeof ACTIVITIES)[number] | "other"
 
 export const RISK_LABEL: Record<RiskLevel, string> = { low: "Low risk", medium: "Medium risk", high: "High risk" }

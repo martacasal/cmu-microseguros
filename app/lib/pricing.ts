@@ -29,6 +29,9 @@ export const SPORT: Record<string, { label: string; risk: RiskLevel }> = {
   skiing: { label: "Skiing", risk: "high" },
   surfing: { label: "Surfing", risk: "high" },
   hiking: { label: "Hiking", risk: "low" },
+  walking: { label: "Walking", risk: "low" },
+  handbike: { label: "Handbike", risk: "medium" },
+  "adapted-canoeing": { label: "Adapted canoeing", risk: "medium" },
 }
 export type SportId = keyof typeof SPORT
 

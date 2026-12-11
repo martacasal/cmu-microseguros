@@ -16,7 +16,7 @@ export default function ActiveSession() {
       <SessionTopBar />
       <div className="flex flex-col gap-3">
         <TimerRing size={260} stroke={20} progress={n.progress} time={n.time} caption={`left, ends at ${n.end}`} timeSize={60} />
-        <SmallTitle muted={`capped at ${n.paidLabel}`}>{n.spentLabel} so far</SmallTitle>
+        <SmallTitle muted={`of ${n.paidLabel} paid`}>{n.endNowLabel} if you end now</SmallTitle>
         <p className="text-[11px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary">EXTEND</p>
         <div className="flex flex-wrap gap-2">
           {EXTEND_OPTIONS.map((o) => (
@@ -40,7 +40,7 @@ export default function ActiveSession() {
           </LinkOrButton>
         </div>
         <p className="text-center text-[12px] leading-[1.32] font-medium text-text-secondary">
-          You only pay for the minutes you use. Unused minutes stay as credit.
+          Every session counts at least 1h00. After that you pay by the minute, and unused minutes stay as credit.
         </p>
       </div>
     </PhoneScreen>

@@ -3,7 +3,7 @@ import { cn } from "cn"
 
 /**
  * PULSE sport icons · 24px grid, 2px round stroke, currentColor.
- * Paths from Tabler Icons (MIT): run, ball-football, bike, wave-sine, trekking, dots.
+ * Paths from Tabler Icons (MIT): run, ball-football, bike, trekking, dots; surfing drawn to match.
  * Gear for wearables (clothes, trainers) is never a modality, so it has no icon here.
  */
 const PATHS = {
@@ -24,9 +24,8 @@ const PATHS = {
     "M12 19l0 -4l-3 -3l5 -4l2 3l3 0",
     "M17 5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0",
   ],
-  surfing: [
-    "M21 12h-2c-.894 0 -1.662 -.857 -1.761 -2c-.296 -3.45 -.749 -6 -2.749 -6s-2.5 3.582 -2.5 8s-.5 8 -2.5 8s-2.452 -2.547 -2.749 -6c-.1 -1.147 -.867 -2 -1.763 -2h-2",
-  ],
+  // a wave curling over, drawn to match (the Tabler wave-sine read as a graph, not the sea)
+  surfing: ["M3 17c3 0 4 -2 4 -5a6 6 0 0 1 12 0", "M19 12c-2 -1 -4 0 -4 2.5", "M3 21c2 -1.5 4 -1.5 6 0s4 1.5 6 0s4 -1.5 6 0"],
   hiking: [
     "M12 4m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0",
     "M7 21l2 -4",

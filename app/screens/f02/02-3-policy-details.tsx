@@ -23,7 +23,7 @@ function PolicyDetailsForm() {
   const [today] = React.useState(() => new Date())
 
   const errors = { name: nameError(name), dob: dobError(dob, today), phone: phoneError(phone) }
-  // Under 18 is a real answer, not a typo: let them continue and show 12.1 Age not eligible.
+  // Outside 18–50 is a real answer, not a typo: let them continue and show 12.1 Age not eligible.
   const under18 = errors.dob != null && NOT_ELIGIBLE.includes(errors.dob)
   const valid = !errors.name && !errors.phone && (!errors.dob || under18)
   const show = (k: keyof typeof errors) => (touched[k] ? errors[k] : undefined)
@@ -67,7 +67,7 @@ function PolicyDetailsForm() {
         onChange={(e) => setDob(maskDob(e.target.value))}
         onBlur={() => touch("dob")}
         error={show("dob")}
-        helper="Only to confirm you're 18 or older. Your age never changes the price."
+        helper="Cover is for ages 18 to 50. Your age doesn't change the price."
       />
       <TextField
         label="Mobile"

@@ -2,12 +2,13 @@ import { CtaButton, RoundButton, ScreenTitle } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { href } from "../types"
 import { HeaderTitle, StatCard } from "./_parts"
+import { BackButton } from "../trail"
 
 /** 10.5 Gear · Figma 254:3364 */
 export default function Gear() {
   return (
     <PhoneScreen
-      left={<RoundButton icon="back" href={href("10-4")} aria-label="Back" />}
+      left={<BackButton fallback={href("10-4")} />}
       title={<HeaderTitle>Gear</HeaderTitle>}
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
       footer={

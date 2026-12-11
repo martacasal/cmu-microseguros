@@ -1,7 +1,8 @@
 import Link from "next/link"
-import { MaskIcon, RoundButton, TextField, ScreenTitle } from "@/components/pulse"
+import { MaskIcon, TextField, ScreenTitle } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { href } from "../types"
+import { BackButton } from "../trail"
 
 
 const FAQ = [
@@ -15,7 +16,7 @@ const FAQ = [
 export default function HelpCentre() {
   return (
     <PhoneScreen
-      left={<RoundButton icon="back" href={href("04-1")} aria-label="Back" />}
+      left={<BackButton fallback={href("04-1")} />}
       title="Help"
      
       footer={<p className="text-center text-[12px] leading-[1.32] font-medium text-text-secondary">In an emergency, call 112.</p>}

@@ -6,6 +6,7 @@ import { CheckRow, CtaButton, InfoCard, RoundButton, ScreenTitle } from "@/compo
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { setOnboarding, useHomeId, useStore, withStoreSeed } from "@/lib/session-store"
 import { href } from "../types"
+import { BackButton } from "../trail"
 
 const OPTIONS = ["Health insurance", "Personal accident or life", "Bank or card insurance", "None / not sure"]
 
@@ -26,7 +27,7 @@ function InsuranceYouAlreadyHaveForm() {
   return (
     <PhoneScreen
       title="Your insurance"
-      left={<RoundButton icon="back" href={href("03-3")} aria-label="Back" />}
+      left={<BackButton fallback={href("03-3")} />}
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
      
       footer={

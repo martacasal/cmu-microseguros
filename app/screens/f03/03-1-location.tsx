@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation"
 import { CtaButton, RoundButton, ScreenTitle, SecondaryButton } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { setOnboarding, setSession, useStore } from "@/lib/session-store"
-import { TrailBackButton } from "../trail"
+import { BackButton } from "../trail"
 import { href } from "../types"
 import { ImagePlaceholder } from "./_parts"
 import { PlacesSheet } from "./places-sheet"
@@ -18,7 +18,7 @@ export default function Location() {
   return (
     <PhoneScreen
       title="Location"
-      left={<TrailBackButton current="03-1" fallback="07-3" />}
+      left={<BackButton fallback={href("07-3")} />}
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
       footer={
         <>

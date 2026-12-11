@@ -1,6 +1,6 @@
 import {
   CtaButton,
-  RoundButton,
+  
   ScreenTitle,
   SecondaryButton,
   TextField,
@@ -8,13 +8,14 @@ import {
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { AppleIcon, GoogleIcon } from "@/components/pulse/brand-icons"
 import { href } from "../types"
+import { BackButton } from "../trail"
 
 /** 01.3 Log in · Figma 254:2242 */
 export default function LogIn() {
   return (
     <PhoneScreen
       title="Log in"
-      left={<RoundButton icon="back" href={href("01-1")} aria-label="Back" />}
+      left={<BackButton fallback={href("01-1")} />}
       footer={
         <CtaButton href={href("01-4")} className="text-center">
           Send code

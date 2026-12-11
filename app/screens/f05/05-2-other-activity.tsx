@@ -9,6 +9,7 @@ import { sessionPrice, setSession, useClock, useStore } from "@/lib/session-stor
 import { useFrom } from "@/lib/use-from"
 import { RiskPicker } from "./_other"
 import { href } from "../types"
+import { BackButton } from "../trail"
 
 /** The list from the Figma frame. Surfing is one of the main activities; Kitesurfing isn't covered yet (12.3). */
 const SPORTS: { name: string; risk?: RiskLevel; icon: string; surfing?: boolean; notCovered?: boolean }[] = [
@@ -48,7 +49,7 @@ export default function OtherActivity() {
 
   return (
     <PhoneScreen
-      left={<RoundButton icon="back" href={href(from ?? "05-1")} aria-label="Back" />}
+      left={<BackButton fallback={href(from ?? "05-1")} />}
       title="Other activity"
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
       footer={

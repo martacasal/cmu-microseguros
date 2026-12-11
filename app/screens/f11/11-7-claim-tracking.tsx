@@ -7,6 +7,7 @@ import { PhoneScreen } from "@/components/screen/phone-screen"
 import { useRef5 } from "@/lib/session-store"
 import { href } from "../types"
 import {Tag } from "./_parts"
+import { BackButton } from "../trail"
 
 type State = "done" | "now" | "next"
 
@@ -44,7 +45,7 @@ export default function ClaimTracking() {
   const [sent, setSent] = React.useState(false)
   return (
     <PhoneScreen
-      left={<RoundButton icon="back" href={href("11-6")} aria-label="Back" />}
+      left={<BackButton fallback={href("11-6")} />}
       title={`Claim no. ${claim}`}
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
      

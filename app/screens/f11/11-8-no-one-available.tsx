@@ -4,6 +4,7 @@ import { CtaButton, MaskIcon, RoundButton, SecondaryButton, ScreenTitle } from "
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { useHomeId, useRef5 } from "@/lib/session-store"
 import { href } from "../types"
+import { BackButton } from "../trail"
 
 
 /** 11.8 No one available · Figma 254:3585 */
@@ -12,7 +13,7 @@ export default function NoOneAvailable() {
   const home = useHomeId()
   return (
     <PhoneScreen
-      left={<RoundButton icon="back" href={href("11-7")} aria-label="Back" />}
+      left={<BackButton fallback={href("11-7")} />}
       title="Chat"
       right={<RoundButton variant="sos" href={href("11-1")} aria-label="SOS">SOS</RoundButton>}
       footer={

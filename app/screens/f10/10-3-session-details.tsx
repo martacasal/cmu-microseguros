@@ -5,6 +5,7 @@ import { DataRow, InfoCard, RoundButton, ScreenTitle, SecondaryButton, TextButto
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { href } from "../types"
 import { HeaderTitle, StatCard } from "./_parts"
+import { BackButton } from "../trail"
 
 /** The past session shown in History (10.1): football, 48 of 90 min used, ball covered, from 18:00. */
 const PAID = calculatePrice({ activity: "football", durationMin: 90, gear: true, startHour: 18 }).total
@@ -14,7 +15,7 @@ const USED = calculatePrice({ activity: "football", durationMin: 48, gear: true,
 export default function SessionDetails() {
   return (
     <PhoneScreen
-      left={<RoundButton icon="back" href={href("10-1")} aria-label="Back" />}
+      left={<BackButton fallback={href("10-1")} />}
       title={<HeaderTitle>Session</HeaderTitle>}
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
      

@@ -1,14 +1,15 @@
-import { CtaButton, RoundButton, ScreenTitle } from "@/components/pulse"
+import { CtaButton, ScreenTitle } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { href } from "../types"
 import { CodeInput } from "./_parts"
+import { BackButton } from "../trail"
 
 /** 01.4 Access code · Figma 254:2257 */
 export default function AccessCode() {
   return (
     <PhoneScreen
       title="Log in"
-      left={<RoundButton icon="back" href={href("01-3")} aria-label="Back" />}
+      left={<BackButton fallback={href("01-3")} />}
       footer={
         <CtaButton href={href("04-1")} className="text-center">
           Log in

@@ -2,14 +2,14 @@
 
 import { ChatBubble, RoundButton, TextButton } from "@/components/pulse"
 import { href } from "../types"
-import { ChatBackButton } from "../trail"
+import { BackButton } from "../trail"
 import { ASSISTANT, ChatScreen, ChipChoice, Tag } from "./_parts"
 
 /** 11.5 Accident questions · Figma 254:3496 */
 export default function AccidentQuestions() {
   return (
     <ChatScreen
-      left={<ChatBackButton fallback="11-1" />}
+      left={<BackButton fallback={href("11-1")} />}
       title="Assistant"
       right={<RoundButton variant="sos" href={href("11-1")} aria-label="SOS">SOS</RoundButton>}
       gap="gap-2.5"

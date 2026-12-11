@@ -6,6 +6,7 @@ import { PhoneScreen } from "@/components/screen/phone-screen"
 import { cn } from "cn"
 import { href } from "../types"
 import { HeaderTitle } from "./_parts"
+import { BackButton } from "../trail"
 
 const TYPES = ["Bike", "Surfboard", "GPS watch", "Wheelchair", "Other"] as const
 const ICON: Record<(typeof TYPES)[number], GearName> = {
@@ -21,7 +22,7 @@ export default function AddGear() {
   const [type, setType] = React.useState<(typeof TYPES)[number]>("Bike")
   return (
     <PhoneScreen
-      left={<RoundButton icon="back" href={href("10-5")} aria-label="Back" />}
+      left={<BackButton fallback={href("10-5")} />}
       title={<HeaderTitle>New gear</HeaderTitle>}
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
      

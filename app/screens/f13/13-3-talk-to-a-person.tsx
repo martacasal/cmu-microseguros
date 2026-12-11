@@ -2,14 +2,14 @@ import Link from "next/link"
 import { CtaButton, ScreenTitle } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { href } from "../types"
-import { ChatBackButton } from "../trail"
+import { BackButton } from "../trail"
 
 
 /** 13.3 Talk to a person · Figma 254:3876 */
 export default function TalkToAPerson() {
   return (
     <PhoneScreen
-      left={<ChatBackButton fallback="13-1" />}
+      left={<BackButton fallback={href("13-1")} />}
       title="Talk to a person"
      
       footer={

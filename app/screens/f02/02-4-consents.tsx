@@ -6,6 +6,7 @@ import { CtaButton, Icon, RoundButton, ScreenTitle } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { setSession } from "@/lib/session-store"
 import { href } from "../types"
+import { BackButton } from "../trail"
 
 /** The document named in a consent opens in a new tab, so reading it never loses the form. */
 function Doc({ children }: { children: React.ReactNode }) {
@@ -91,7 +92,7 @@ export default function Consents() {
   return (
     <PhoneScreen
       title="3 of 3"
-      left={<RoundButton icon="back" href={href("02-3")} aria-label="Back" />}
+      left={<BackButton fallback={href("02-3")} />}
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
      
       footer={

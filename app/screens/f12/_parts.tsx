@@ -3,6 +3,7 @@ import { cn } from "cn"
 import { CtaButton, MaskIcon, RoundButton, ScreenTitle, SecondaryButton, TextButton } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { href } from "../types"
+import { BackButton } from "../trail"
 
 /** Severity of an exception state: blocking error (danger) or soft warning. */
 export type ExceptionTone = "danger" | "warning"
@@ -75,7 +76,7 @@ export function ExceptionScreen({
   const Secondary = secondaryKind === "secondary" ? SecondaryButton : TextButton
   return (
     <PhoneScreen
-      left={<RoundButton icon="back" href={back} aria-label="Back" />}
+      left={<BackButton fallback={back} />}
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
       footer={
         <>

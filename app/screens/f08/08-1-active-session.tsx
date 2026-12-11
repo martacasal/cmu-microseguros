@@ -12,36 +12,47 @@ export default function ActiveSession() {
   const n = useSessionNumbers()
   useAutoEndRedirect()
   return (
-    <PhoneScreen header={false} logo={false} contentClassName="pt-0">
+    <PhoneScreen
+      header={false}
+      logo={false}
+      contentClassName="pt-0"
+      footer={
+        <>
+          <div className="flex w-full gap-2">
+            <LinkOrButton
+              href={`${href("08-2")}?min=${extend}`}
+              className="flex h-14 flex-1 items-center justify-center rounded-full bg-surface-accent text-[16px] font-semibold text-text-on-accent transition-colors hover:bg-indigo-600"
+            >
+              Extend
+            </LinkOrButton>
+            <LinkOrButton
+              href={href("08-3")}
+              className="flex h-14 flex-1 items-center justify-center rounded-full bg-surface-warning text-[16px] font-semibold text-text-primary transition-colors hover:bg-surface-warning/85"
+            >
+              End
+            </LinkOrButton>
+          </div>
+          <p className="mt-3 text-center text-[12px] leading-[1.32] font-medium text-text-secondary">
+            You only pay for the minutes you use. Unused minutes stay as credit.
+          </p>
+        </>
+      }
+    >
       <SessionTopBar />
-      <div className="flex flex-col gap-3">
-        <TimerRing size={260} stroke={20} progress={n.progress} time={n.time} caption={`left, ends at ${n.end}`} timeSize={60} />
+      {/* three blocks with room between them: time left, what it costs, how much longer */}
+      <div className="flex flex-col gap-9 pt-4">
+        <TimerRing size={260} stroke={20} progress={n.progress} time={n.time} caption={`left, ends at ${n.end}`} timeSize={n.time.length > 5 ? 48 : 60} />
         <SmallTitle muted={`capped at ${n.paidLabel}`}>{n.spentLabel} so far</SmallTitle>
-        <p className="text-[11px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary">EXTEND</p>
-        <div className="flex flex-wrap gap-2">
-          {EXTEND_OPTIONS.map((o) => (
-            <Chip key={o.label} selected={extend === o.minutes} onClick={() => setExtend(o.minutes)}>
-              {o.label}
-            </Chip>
-          ))}
+        <div className="flex flex-col gap-3">
+          <p className="text-[11px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary">EXTEND BY</p>
+          <div className="flex flex-wrap gap-2">
+            {EXTEND_OPTIONS.map((o) => (
+              <Chip key={o.label} selected={extend === o.minutes} onClick={() => setExtend(o.minutes)}>
+                {o.label}
+              </Chip>
+            ))}
+          </div>
         </div>
-        <div className="flex gap-2">
-          <LinkOrButton
-            href={`${href("08-2")}?min=${extend}`}
-            className="flex h-14 flex-1 items-center justify-center rounded-full bg-surface-accent text-[16px] font-semibold text-text-on-accent transition-colors hover:bg-indigo-600"
-          >
-            Extend
-          </LinkOrButton>
-          <LinkOrButton
-            href={href("08-3")}
-            className="flex h-14 flex-1 items-center justify-center rounded-full bg-surface-warning text-[16px] font-semibold text-text-primary transition-colors hover:bg-surface-warning/85"
-          >
-            End
-          </LinkOrButton>
-        </div>
-        <p className="text-center text-[12px] leading-[1.32] font-medium text-text-secondary">
-          You only pay for the minutes you use. Unused minutes stay as credit.
-        </p>
       </div>
     </PhoneScreen>
   )

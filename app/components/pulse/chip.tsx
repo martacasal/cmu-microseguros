@@ -23,14 +23,19 @@ function Chip({
   )
 }
 
-/** Activity tile · selectable card on Turn on / Price simulator (Running, Football...). */
+/**
+ * Activity tile · selectable card on Turn on / Price simulator (Running, Football...).
+ * `ghost`: not available where the person is, shown as an outline with muted text. Still tappable,
+ * so the screen can explain why or let them change place.
+ */
 function ActivityTile({
   className,
   selected,
+  ghost,
   sport,
   children,
   ...props
-}: React.ComponentProps<"button"> & { selected?: boolean; sport?: SportName }) {
+}: React.ComponentProps<"button"> & { selected?: boolean; ghost?: boolean; sport?: SportName }) {
   return (
     <button
       type="button"
@@ -38,12 +43,13 @@ function ActivityTile({
       className={cn(
         "flex h-20 flex-col justify-between rounded-[20px] bg-surface-card p-3.5 text-left text-[14px] font-semibold text-text-primary outline-none transition-colors hover:bg-surface-subtle focus-visible:ring-3 focus-visible:ring-ring/40",
         "aria-pressed:bg-surface-accent aria-pressed:text-text-on-accent aria-pressed:hover:bg-indigo-600",
+        ghost && !selected && "border-[1.5px] border-dashed border-border-strong/40 bg-transparent text-text-secondary hover:bg-surface-card/50",
         className
       )}
       {...props}
     >
       {sport ? (
-        <SportIcon name={sport} className="size-6" />
+        <SportIcon name={sport} className={cn("size-6", ghost && !selected && "opacity-50")} />
       ) : (
         <span className={cn("size-6 rounded-full bg-surface-muted", selected && "bg-surface-card")} />
       )}

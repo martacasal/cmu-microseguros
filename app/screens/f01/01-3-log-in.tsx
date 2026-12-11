@@ -9,6 +9,7 @@ import { PhoneScreen } from "@/components/screen/phone-screen"
 import { AppleIcon, GoogleIcon } from "@/components/pulse/brand-icons"
 import { href } from "../types"
 import { BackButton } from "../trail"
+import { AccountMode } from "../account-mode"
 
 /** 01.3 Log in · Figma 254:2242 */
 export default function LogIn() {
@@ -22,6 +23,7 @@ export default function LogIn() {
         </CtaButton>
       }
     >
+      <AccountMode kind="existing" />
       <ScreenTitle>Welcome back</ScreenTitle>
       {/* sign-in options sit in the middle of the free space, not under the title */}
       <div className="my-auto flex flex-col gap-3 py-6">

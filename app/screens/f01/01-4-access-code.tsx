@@ -3,6 +3,7 @@ import { PhoneScreen } from "@/components/screen/phone-screen"
 import { href } from "../types"
 import { CodeInput } from "./_parts"
 import { BackButton } from "../trail"
+import { AccountMode } from "../account-mode"
 
 /** 01.4 Access code · Figma 254:2257 */
 export default function AccessCode() {
@@ -16,6 +17,7 @@ export default function AccessCode() {
         </CtaButton>
       }
     >
+      <AccountMode kind="existing" />
       <ScreenTitle>Confirm your email</ScreenTitle>
       <p className="text-[15px] leading-[1.32] text-text-secondary">
         We sent a 6-digit code to name@email.com.

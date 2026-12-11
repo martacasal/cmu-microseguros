@@ -304,6 +304,27 @@ export function useHomeId() {
 export const setUser = (u: Partial<User>) => set((s) => ({ ...s, user: { ...s.user, ...u } }))
 export const setOnboarding = (o: Partial<Onboarding>) => set((s) => ({ ...s, onboarding: { ...s.onboarding, ...o } }))
 
+/** What an existing account already set up the first time: place, reminders, contact, insurance. */
+const SAVED_PROFILE: Onboarding = {
+  location: "allowed",
+  reminders: true,
+  emergencyContact: { name: "Marta Silva", phone: "912 345 678", relation: "Family" },
+  existingInsurance: ["Health insurance"],
+}
+const EMPTY_PROFILE: Onboarding = { location: null, reminders: null, emergencyContact: null, existingInsurance: [] }
+
+/**
+ * Log in (01.3/01.4): the account exists, so its profile set-up is done and turning cover on never
+ * asks for location or notifications again. Sign-up (02.1) starts from an empty profile instead, so
+ * the set-up (03.1–03.4) comes after the first payment.
+ */
+export function setAccount(kind: "existing" | "new") {
+  const target = kind === "existing" ? SAVED_PROFILE : EMPTY_PROFILE
+  if (kind === "new" && !profileComplete(load().onboarding)) return
+  if (kind === "existing" && profileComplete(load().onboarding)) return
+  setOnboarding(target)
+}
+
 /** Change the planned session (before paying). Durations snap to 30-min slots. */
 export function setSession(p: Partial<Session>) {
   set((s) => {

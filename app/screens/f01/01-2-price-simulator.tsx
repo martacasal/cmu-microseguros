@@ -20,6 +20,7 @@ import { otherReady } from "../f05/_other"
 import { href } from "../types"
 import { EstimateCard, billingTag } from "../estimate-card"
 import { BackButton } from "../trail"
+import { AccountMode } from "../account-mode"
 
 const TILES: ActivityId[] = [...ACTIVITIES, "other"]
 const TILE_LABEL: Record<ActivityId, string> = {
@@ -60,6 +61,7 @@ export default function PriceSimulator() {
         </CtaButton>
       }
     >
+      <AccountMode kind="new" />
       <ScreenTitle>How much does your workout cost?</ScreenTitle>
 
       <div className="grid grid-cols-3 gap-1.5">

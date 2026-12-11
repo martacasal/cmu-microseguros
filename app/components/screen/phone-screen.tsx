@@ -94,9 +94,13 @@ function PhoneScreen({
       <main
         className={cn(
           COLUMN,
-          "flex flex-1 flex-col gap-3 pt-5 md:pt-8",
+          // One rhythm on every screen: 16px between blocks, 24px from the title to what follows
+          // (a description right under the title stays with it, at 16px).
+          "flex flex-1 flex-col gap-4 pt-5 md:pt-8",
+          "[&>[data-slot=screen-title]]:mb-2 [&>[data-slot=screen-title]+p]:-mt-2",
           !pinFooter && "md:flex-none",
-          nav ? "pb-36" : "pb-6 md:pb-8",
+          // room for the floating nav (bar + raised button) plus 16px, so nothing sits under it
+          nav ? "pb-44" : "pb-6 md:pb-8",
           // room for the fade above a pinned footer, so the last message isn't faded
           pinFooter && "pb-10 md:pb-10",
           contentClassName

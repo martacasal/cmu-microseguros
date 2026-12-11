@@ -18,7 +18,7 @@ export default function Profile() {
       <ScreenTitle>
         <FirstName fallback="Your" /> <LastNames fallback="profile" />
       </ScreenTitle>
-      <p className="text-[12px] leading-[1.32] font-medium text-text-secondary">Member since 2026, Porto</p>
+      <p className="text-[13px] leading-[1.32] font-medium text-text-secondary">Member since 2026, Porto</p>
       <div className="flex gap-2">
         <StatCard variant="brand" value="28h00" caption="covered this year" />
         <StatCard value="23" caption="sessions yet" />

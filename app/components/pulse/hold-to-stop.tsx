@@ -120,11 +120,12 @@ function HoldToStop({ href }: { href: string }) {
        */}
       <motion.button
         type="button"
-        aria-label="Stop cover (press and hold)"
+        aria-label="Covered. Press and hold to stop cover"
         className={cn(
-          "absolute top-1/2 left-1/2 -mt-[46px] -ml-[46px] flex size-[92px] cursor-pointer touch-none items-center justify-center rounded-full ring-[6px] ring-surface-page transition-colors [-webkit-touch-callout:none]",
+          "absolute top-1/2 left-1/2 -mt-[46px] -ml-[46px] flex size-[92px] flex-col gap-1 cursor-pointer touch-none items-center justify-center rounded-full ring-[6px] ring-surface-page transition-colors [-webkit-touch-callout:none]",
           "focus-visible:outline-2 focus-visible:outline-offset-[10px] focus-visible:outline-indigo-500",
-          stopped ? "bg-surface-danger text-text-inverse" : "bg-surface-warning text-indigo-950"
+          // covered reads light blue, as the "Covered" pill; yellow stays for warnings
+          stopped ? "bg-surface-danger text-text-inverse" : "bg-surface-info text-indigo-950"
         )}
         tap={{ hold: HOLD }}
         onTapStart={() => {
@@ -148,8 +149,10 @@ function HoldToStop({ href }: { href: string }) {
           animate={stopped ? { rotate: [0, -12, 10, -6, 0], scale: 1.08 } : { rotate: 0, scale: 1 }}
           transition={stopped ? { duration: 0.45 } : lively}
         >
-          <Icon name="shield-x" box={40} />
+          {/* the icon says the state (covered), the label says it; stopping is the hold */}
+          <Icon name={stopped ? "shield-x" : "shield"} box={34} />
         </motion.span>
+        <span className="text-[13px] leading-none font-semibold">{stopped ? "Stopped" : "Covered"}</span>
       </motion.button>
     </div>
   )

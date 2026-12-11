@@ -2,32 +2,51 @@ import * as React from "react"
 import Link from "next/link"
 import { cn } from "cn"
 import { LocationMap } from "@/components/pulse/location-map"
+import { eur } from "@/lib/price"
 
-/** "Why this price" card: label · bar · amount rows (06.1 and 06.3). Fill = share of the track. */
-export function PriceBars({
+/**
+ * "Why this price" card (06.1 and 06.3): the price as a plain sum, one line per part, so it reads
+ * "Time €1.41 + Dark hours €0.35 + Minimum charge €0.74 = €2.50". A part that adds nothing reads
+ * "Included" instead of €0.00, so it never looks like something free or missing.
+ */
+export function PriceSum({
   title,
   rows,
+  total,
   href,
 }: {
   title: string
-  rows: { label: string; fill: number; value?: string }[]
+  rows: { label: string; amount: number }[]
+  total: number
   href?: string
 }) {
   const body = (
     <>
-      <p className="text-[17px] leading-[1.2] font-semibold">{title}</p>
-      {rows.map((r) => (
-        <div key={r.label} className="flex items-center gap-2.5">
-          <p className="w-[108px] shrink-0 text-[14px] leading-[1.32] font-medium">{r.label}</p>
-          <div className="h-2 flex-1 overflow-hidden rounded-[4px] bg-progress-track">
-            <div className="h-2 rounded-[4px] bg-surface-brand" style={{ width: `${r.fill * 100}%` }} />
-          </div>
-          <p className="shrink-0 text-[13px] leading-[1.32] font-semibold text-text-secondary">{r.value}</p>
-        </div>
-      ))}
+      <div className="flex items-baseline justify-between">
+        <p className="text-[17px] leading-[1.2] font-semibold">{title}</p>
+        {href && <span className="text-[14px] font-semibold text-text-secondary">See why ›</span>}
+      </div>
+      <ul className="mt-1 flex flex-col">
+        {rows.map((r, i) => (
+          <li key={r.label} className="flex items-baseline gap-2 border-b border-border-subtle py-2.5 text-[15px] leading-[1.32]">
+            <span aria-hidden className="w-3 shrink-0 font-semibold text-text-secondary">
+              {i === 0 ? "" : "+"}
+            </span>
+            <span className="flex-1 font-medium">{r.label}</span>
+            <span className={cn("font-semibold tabular-nums", r.amount ? "text-text-primary" : "text-text-secondary")}>
+              {r.amount ? eur(r.amount) : "Included"}
+            </span>
+          </li>
+        ))}
+        <li className="flex items-baseline gap-2 pt-2.5 text-[17px] leading-[1.32] font-bold">
+          <span aria-hidden className="w-3 shrink-0 text-text-secondary">=</span>
+          <span className="flex-1">Total</span>
+          <span className="tabular-nums">{eur(total)}</span>
+        </li>
+      </ul>
     </>
   )
-  const cls = cn("flex w-full flex-col gap-3 rounded-[28px] bg-surface-card px-5 py-[18px] text-left text-text-primary", href && "transition-opacity hover:opacity-90")
+  const cls = cn("flex w-full flex-col gap-1 rounded-[28px] bg-surface-card px-5 py-[18px] text-left text-text-primary", href && "transition-opacity hover:opacity-90")
   return href ? (
     <Link href={href} className={cls}>
       {body}
@@ -37,15 +56,21 @@ export function PriceBars({
   )
 }
 
+/** Which breakdown rows a price shows: risk always ("Included" when it adds nothing), the rest only when they add something. */
+export const visibleRows = (rows: { key: string; label: string; amount: number }[]) => rows.filter((r) => r.key === "time" || r.key === "risk" || r.amount > 0)
+
 /** Map card showing the position used for pricing (vector map). */
 export function LocationCard({
   lat,
   lng,
   note,
+  actions,
 }: {
   lat: number
   lng: number
   note: string
+  /** "Use my location" / "Choose place" when the place isn't confirmed */
+  actions?: React.ReactNode
 }) {
   return (
     <div className="flex w-full shrink-0 flex-col gap-3 rounded-[28px] bg-surface-card p-3 text-text-primary">
@@ -54,8 +79,9 @@ export function LocationCard({
         <span className="absolute top-1/2 left-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-white bg-surface-brand shadow-md" />
         <span className="absolute right-2 bottom-1 rounded bg-white/80 px-1 text-[11px] text-text-secondary">© OpenStreetMap</span>
       </div>
-      <div className="px-2 pb-1">
-        <p className="text-[13px] leading-[1.32] text-text-secondary">{note}</p>
+      <div className="flex flex-col gap-2 px-2 pb-1">
+        <p className="text-[14px] leading-[1.32] text-text-secondary">{note}</p>
+        {actions && <div className="flex flex-wrap gap-x-5 gap-y-2">{actions}</div>}
       </div>
     </div>
   )
@@ -84,7 +110,7 @@ export function CoverItem({
         {covered ? "✓" : "✕"} {title}
       </p>
       {children && <div className={cn("text-[14px] leading-[1.32] font-medium", sub)}>{children}</div>}
-      {footer && <p className={cn("mt-auto text-[12px] leading-[1.32] font-medium", sub)}>{footer}</p>}
+      {footer && <p className={cn("mt-auto text-[13px] leading-[1.32] font-medium", sub)}>{footer}</p>}
     </>
   )
   const cls = cn(

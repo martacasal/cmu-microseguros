@@ -2,8 +2,8 @@
 
 import { CtaButton, Icon, InfoCard, RoundButton, ScreenTitle, TextButton } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
-import { duration, eur } from "@/lib/price"
-import { activityLabel, clearSession, usedPrice, useSessionView } from "@/lib/session-store"
+import { eur } from "@/lib/price"
+import { activityLabel, clearSession, sessionMinimum, usedPrice, useSessionView } from "@/lib/session-store"
 import { href } from "../types"
 
 /**
@@ -16,13 +16,15 @@ export default function EndedEarly() {
   const charged = usedPrice(session, usedMin).total
   const credit = Math.max(0, Math.round((session.price - charged) * 100) / 100)
   const share = session.durationMin ? Math.min(1, usedMin / session.durationMin) : 0
+  const minimum = Math.min(sessionMinimum(session, session.startTime ?? 0), session.price || Infinity)
+  const atMinimum = charged <= minimum
   return (
     <PhoneScreen
       title={<span className="font-medium">Receipt</span>}
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
       footer={
         <>
-          <CtaButton variant="end" href={href("04-2")} onClick={() => clearSession()} className="justify-center text-center">
+          <CtaButton href={href("04-2")} onClick={() => clearSession()} className="justify-center text-center">
             Done
           </CtaButton>
           <TextButton href={href("11-5")}>I had a problem</TextButton>
@@ -34,28 +36,44 @@ export default function EndedEarly() {
       </div>
       <ScreenTitle size={44}>Cover ended</ScreenTitle>
       <p className="text-[15px] leading-[1.32] text-text-secondary">
-        {activityLabel(session)} at {session.place}. You paid {eur(session.price)} upfront; this is what it cost.
+        {activityLabel(session)} at {session.place}
       </p>
       <div className="flex gap-2">
-        <InfoCard variant="brand" className="h-[120px] flex-1" overline="It cost">
+        <InfoCard variant="brand" className="min-h-[120px] flex-1" overline="It cost">
           <span className="text-[40px] leading-[1.04] font-bold tracking-[-0.03em]">{eur(charged)}</span>
         </InfoCard>
-        <InfoCard className="h-[120px] flex-1" overline="Kept as credit">
+        <InfoCard className="min-h-[120px] flex-1" overline="Back as credit">
           <span className="text-[40px] leading-[1.04] font-bold tracking-[-0.03em]">{eur(credit)}</span>
         </InfoCard>
       </div>
-      <div className="flex items-center gap-2.5 rounded-[28px] bg-surface-card px-5 py-[18px]">
-        <p className="w-[108px] shrink-0 text-[14px] leading-[1.32] font-medium">Time used</p>
-        <div className="relative h-2 flex-1 overflow-hidden rounded-[4px] bg-progress-track">
-          <div className="absolute inset-y-0 left-0 rounded-[4px] bg-progress-fill" style={{ width: `${share * 100}%` }} />
+      {/* paid up front = cost + credit, so the two cards visibly add up */}
+      <div className="flex flex-col rounded-[28px] bg-surface-card px-5 py-2 text-[15px] leading-[1.32]">
+        <div className="flex items-baseline justify-between border-b border-border-subtle py-2.5">
+          <span className="font-medium">Paid up front</span>
+          <span className="font-semibold tabular-nums">{eur(session.price)}</span>
         </div>
-        <p className="shrink-0 text-[13px] leading-[1.32] font-semibold text-text-secondary">
-          {used} of {session.durationMin} min
-        </p>
+        <div className="flex items-baseline justify-between border-b border-border-subtle py-2.5">
+          <span className="font-medium">
+            Time used, {used} of {session.durationMin} min
+          </span>
+          <span className="font-semibold tabular-nums">− {eur(charged)}</span>
+        </div>
+        <div className="flex items-baseline justify-between py-2.5 font-bold">
+          <span>Back as credit</span>
+          <span className="tabular-nums">{eur(credit)}</span>
+        </div>
+        <div className="mb-2 h-2 overflow-hidden rounded-[4px] bg-progress-track" aria-hidden>
+          {/* never thinner than a sliver, so 1 of 90 min still shows */}
+          <div className="h-2 rounded-[4px] bg-progress-fill" style={{ width: `${Math.max(share, 0.04) * 100}%` }} />
+        </div>
       </div>
-      <p className="text-[12px] leading-[1.32] font-medium text-text-secondary">
-        {used < 60 ? `Every session is billed for at least ${duration(60)}. ` : ""}Credit has no expiry date and is used first next
-        time. Your invoice is in History.
+      <p className="text-[14px] leading-[1.32] font-medium text-text-secondary">
+        {atMinimum
+          ? credit > 0
+            ? `You used less than the minimum, so ${eur(charged)} applies. `
+            : `${eur(charged)} is the minimum for a session, so nothing comes back this time. `
+          : ""}
+        Credit has no expiry date and is used first next time. Your invoice is in History.
       </p>
     </PhoneScreen>
   )

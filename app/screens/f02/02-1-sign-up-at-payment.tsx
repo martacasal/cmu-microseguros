@@ -75,7 +75,7 @@ function SignUpAtPaymentForm() {
         )
       }
     >
-      <p className="text-[11px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary">
+      <p className="text-[13px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary">
         {activityLabel(session).toUpperCase()}, {duration(session.durationMin).toUpperCase()}
         {session.gear && q.breakdown.find((r) => r.key === "gear")!.amount > 0 ? ", WITH GEAR" : ""}
       </p>
@@ -148,11 +148,11 @@ function SignUpAtPaymentForm() {
             onBlur={() => setTouched(true)}
             error={error}
           />
-          <CtaButton type="submit" disabled={!valid} className="text-center">
+          <CtaButton type="submit" className="text-center">
             Continue with email
           </CtaButton>
         </form>
-        <p className="w-full text-center text-[12px] leading-[1.32] font-medium text-text-secondary">
+        <p className="w-full text-center text-[13px] leading-[1.32] font-medium text-text-secondary">
           By continuing, you accept the{" "}
           <Link href={href("06-4")} className="underline underline-offset-2">
             Terms

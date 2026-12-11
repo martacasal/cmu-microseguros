@@ -23,7 +23,7 @@ export default function HomeCovered() {
       }
       nav={<BottomNav tab="home" covered actionHref={href("08-1")} />}
     >
-      <p className="flex items-center gap-2 text-[11px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary uppercase">
+      <p className="flex items-center gap-2 text-[13px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary uppercase">
         <span className="size-2 rounded-full bg-status-covered" aria-hidden />
         {activityLabel(n.session)} at {n.session.place}
       </p>

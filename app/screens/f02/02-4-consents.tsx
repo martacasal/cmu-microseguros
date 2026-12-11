@@ -5,6 +5,7 @@ import Link from "next/link"
 import { CtaButton, Icon, RoundButton, ScreenTitle } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { setSession } from "@/lib/session-store"
+import { cn } from "cn"
 import { href } from "../types"
 import { BackButton } from "../trail"
 
@@ -41,12 +42,6 @@ const ITEMS: { id: string; label: React.ReactNode; required: boolean; descriptio
     ),
     required: true,
   },
-  {
-    id: "location",
-    label: "Location only while I'm covered",
-    required: true,
-    description: "Used only during your session, to price the place and help you if you get hurt.",
-  },
   { id: "news", label: "Tips and news (optional)", required: false },
 ]
 
@@ -57,15 +52,32 @@ const ITEMS: { id: string; label: React.ReactNode; required: boolean; descriptio
 function Consent({
   item,
   checked,
+  missing,
   onChange,
 }: {
   item: (typeof ITEMS)[number]
   checked: boolean
+  /** required, not ticked, after a tap on the button */
+  missing?: boolean
   onChange: (v: boolean) => void
 }) {
+  const descId = `consent-${item.id}-desc`
   return (
-    <label className="flex cursor-pointer items-center gap-3 rounded-[20px] bg-surface-card px-4 py-3.5 transition-colors hover:bg-surface-subtle has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/40">
-      <input type="checkbox" className="peer sr-only" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+    <label
+      className={cn(
+        "flex cursor-pointer items-center gap-3 rounded-[20px] bg-surface-card px-4 py-3.5 transition-colors hover:bg-surface-subtle has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/40",
+        missing && "ring-2 ring-surface-danger"
+      )}
+    >
+      <input
+        type="checkbox"
+        className="peer sr-only"
+        checked={checked}
+        required={item.required}
+        aria-invalid={missing || undefined}
+        aria-describedby={item.description ? descId : undefined}
+        onChange={(e) => onChange(e.target.checked)}
+      />
       <span
         aria-hidden
         className={
@@ -78,15 +90,26 @@ function Consent({
       </span>
       <span className="flex flex-1 flex-col gap-0.5">
         <span className="text-[15px] leading-[1.32] text-text-primary">{item.label}</span>
-        {item.description && <span className="text-[13px] leading-[1.32] text-text-secondary">{item.description}</span>}
+        {item.description && (
+          <span id={descId} className="text-[13px] leading-[1.32] text-text-secondary">
+            {item.description}
+          </span>
+        )}
       </span>
     </label>
   )
 }
 
-/** 02.4 Consents · Figma 254:2341 — nothing pre-ticked; the CTA unlocks once every required item is ticked. */
+const REQUIRED = ITEMS.filter((i) => i.required).length
+
+/**
+ * 02.4 Consents · Figma 254:2341 — nothing pre-ticked. The button is always active: tapped too early,
+ * it says what's missing and rings the items left. Location isn't a consent here: it's asked when it's
+ * needed (on the quote), with a manual place as the alternative.
+ */
 export default function Consents() {
   const [checked, setChecked] = React.useState(ITEMS.map(() => false))
+  const [tried, setTried] = React.useState(false)
   const ready = ITEMS.every((item, i) => !item.required || checked[i])
 
   return (
@@ -98,8 +121,7 @@ export default function Consents() {
       footer={
         <CtaButton
           href={ready ? href("06-1") : undefined}
-          disabled={!ready}
-          onClick={() => setSession({ status: "quoted" })}
+          onClick={() => (ready ? setSession({ status: "quoted" }) : setTried(true))}
           className="text-center"
         >
           Review quote
@@ -112,11 +134,12 @@ export default function Consents() {
           key={item.id}
           item={item}
           checked={checked[i]}
+          missing={tried && item.required && !checked[i]}
           onChange={(v) => setChecked((c) => c.map((x, j) => (j === i ? v : x)))}
         />
       ))}
-      <p className="text-[12px] leading-[1.32] font-medium text-text-secondary">
-        The button unlocks once the first three are ticked. Nothing is pre-ticked.
+      <p aria-live="polite" className={cn("text-[14px] leading-[1.32] font-medium", tried && !ready ? "text-text-danger" : "text-text-secondary")}>
+        {tried && !ready ? `Tick the ${REQUIRED} required items to continue.` : `The first ${REQUIRED} are required. We ask for your location only when it's needed: to price the place and help you if you get hurt.`}
       </p>
     </PhoneScreen>
   )

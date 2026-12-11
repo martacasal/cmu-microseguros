@@ -13,13 +13,13 @@ const ITEMS = [
   {
     icon: "clock",
     q: "How does per-minute cover work?",
-    a: "You pick the activity and a duration in 30-minute slots, up to 4h00. You pay for at least 1h00, then by the minute.",
+    a: "You pick a duration in 30-minute slots, up to 4h00, and pay for it up front: that's the most you pay. You're billed by the minute, with a minimum of 1h00 of cover (never under €2.50). Unused minutes come back as credit.",
   },
   { icon: "aid", q: "What do I do if I get hurt?", a: "Call 112 if it's serious. Then tap SOS or Get help: a person from our team helps with the claim." },
   {
     icon: "undo",
     q: "Can I cancel? What about unused minutes?",
-    a: "You can end a session at any time. Minutes you paid for but didn't use stay as credit, with no expiry date.",
+    a: "You can end a session at any time. Minutes you paid for but didn't use come back as credit, with no expiry date. The minimum always applies.",
   },
 ]
 

@@ -20,7 +20,7 @@ export default function HelpCentre() {
       title="Help"
      
       footer={
-        <p className="text-center text-[12px] leading-[1.32] font-medium text-text-secondary">
+        <p className="text-center text-[13px] leading-[1.32] font-medium text-text-secondary">
           In an emergency,{" "}
           <a href="tel:112" className="font-semibold text-text-danger underline underline-offset-2">
             call 112
@@ -41,7 +41,7 @@ export default function HelpCentre() {
           </span>
           <span className="text-[20px] font-semibold">Assistant</span>
           <span className="text-[14px] font-medium text-text-inverse-muted">instant answers, any time</span>
-          <span className="text-[12px] font-medium text-text-inverse-muted">Start chat ›</span>
+          <span className="text-[13px] font-medium text-text-inverse-muted">Start chat ›</span>
         </Link>
         <Link
           href={href("13-3")}
@@ -52,10 +52,10 @@ export default function HelpCentre() {
           </span>
           <span className="text-[20px] font-semibold">A person</span>
           <span className="text-[14px] font-medium text-text-secondary">chat, call or email</span>
-          <span className="text-[12px] font-medium text-text-secondary">weekdays, 9:00–19:00</span>
+          <span className="text-[13px] font-medium text-text-secondary">weekdays, 9:00–19:00</span>
         </Link>
       </div>
-      <p className="text-[11px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary uppercase">Frequent questions</p>
+      <p className="text-[13px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary uppercase">Frequent questions</p>
       <div className="flex flex-col rounded-[28px] bg-surface-card px-4 py-1">
         {FAQ.map((q, i) => (
           <Link

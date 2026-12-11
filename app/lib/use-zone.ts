@@ -24,11 +24,15 @@ async function zoneFromCoords(lat: number, lng: number): Promise<ZoneId> {
   return builtUp ? "urban" : "remote"
 }
 
-/** Browser geolocation to pricing zone. Falls back to urban if denied or unavailable. */
-export function useZone(): ZoneState {
+/**
+ * Browser geolocation to pricing zone. Falls back to urban if denied or unavailable. Nothing is asked
+ * until `enabled`: the system prompt only shows once the person taps "Use my location".
+ */
+export function useZone(enabled = true): ZoneState {
   const [state, setState] = useState<ZoneState>({ zone: "urban", status: "locating" })
 
   useEffect(() => {
+    if (!enabled) return
     if (!("geolocation" in navigator)) return
     let cancelled = false
     navigator.geolocation.getCurrentPosition(
@@ -47,7 +51,8 @@ export function useZone(): ZoneState {
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [enabled])
 
-  return state
+  // Before consent there is nothing to wait for: urban rate, no position.
+  return enabled ? state : { zone: "urban", status: "fallback" }
 }

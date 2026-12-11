@@ -44,5 +44,9 @@ export function maskPhone(v: string) {
   return `+351 ${parts.join(" ")}`
 }
 
-export const phoneError = (v: string) =>
-  /^\+351 9\d{2} \d{3} \d{3}$/.test(v) ? undefined : "Enter a Portuguese mobile: +351 9XX XXX XXX."
+/** Portuguese mobiles start 91, 92, 93 or 96, so "+351 999 999 999" and other made-up numbers are caught. */
+export const phoneError = (v: string) => {
+  if (!/^\+351 9\d{2} \d{3} \d{3}$/.test(v)) return "Enter a Portuguese mobile: +351 9XX XXX XXX."
+  if (!/^\+351 9[1236]/.test(v)) return "Portuguese mobiles start with 91, 92, 93 or 96."
+  return undefined
+}

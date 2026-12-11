@@ -15,10 +15,10 @@ export default function HandoverToAPerson() {
       placeholder="Type your message"
     >
       <Tag>Handing over to a person, about 5 min</Tag>
-      <p className="text-[12px] leading-[1.32] font-medium text-text-secondary">
+      <p className="text-[13px] leading-[1.32] font-medium text-text-secondary">
         They&apos;ll see what you&apos;ve written. No need to repeat it.
       </p>
-      <p className="text-center text-[12px] leading-[1.32] font-medium text-text-secondary">Rui joined the chat at 10:42</p>
+      <p className="text-center text-[13px] leading-[1.32] font-medium text-text-secondary">Rui joined the chat at 10:42</p>
       <ChatBubble from="person" who="Rui from the PULSE team">
         Hi, I&apos;m Rui from the PULSE team. I&apos;m a person, not the assistant. I&apos;ve read your question about the
         bike.

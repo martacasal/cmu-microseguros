@@ -12,7 +12,7 @@ export default function EmptyHistory() {
     >
       <ScreenTitle>No sessions yet</ScreenTitle>
       <div className="flex h-[220px] shrink-0 items-center justify-center rounded-[28px] bg-surface-muted">
-        <span className="rounded-full bg-surface-card px-3.5 py-2 text-[12px] leading-[1.32] font-medium text-text-secondary">
+        <span className="rounded-full bg-surface-card px-3.5 py-2 text-[13px] leading-[1.32] font-medium text-text-secondary">
           empty history illustration
         </span>
       </div>

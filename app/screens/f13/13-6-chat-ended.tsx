@@ -12,7 +12,7 @@ export default function ChatEnded() {
      
       footer={
         <>
-          <CtaButton variant="end" href={href("04-1")} className="text-center">
+          <CtaButton href={href("04-1")} className="text-center">
             Back to home
           </CtaButton>
           <TextButton href={href("13-2")}>Start a new chat</TextButton>
@@ -26,8 +26,8 @@ export default function ChatEnded() {
           You can use PULSE and your health insurance. Inês sent the details to your email.
         </span>
       </div>
-      <p className="text-[12px] leading-[1.32] font-medium text-text-secondary">Saved in History, under Claims.</p>
-      <p className="text-[11px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary uppercase">Did this help?</p>
+      <p className="text-[13px] leading-[1.32] font-medium text-text-secondary">Saved in History, under Claims.</p>
+      <p className="text-[13px] leading-[1.32] font-semibold tracking-[0.06em] text-text-secondary uppercase">Did this help?</p>
       <ChipChoice options={["Solved", "Kind of", "Didn't solve it"]} />
     </PhoneScreen>
   )

@@ -35,7 +35,7 @@ export default function LogIn() {
           <GoogleIcon />
           Continue with Google
         </SecondaryButton>
-        <p className="text-center text-[12px] leading-[1.32] font-medium text-text-secondary">
+        <p className="text-center text-[13px] leading-[1.32] font-medium text-text-secondary">
           or with your email
         </p>
         <TextField

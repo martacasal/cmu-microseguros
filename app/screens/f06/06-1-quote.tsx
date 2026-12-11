@@ -3,62 +3,67 @@
 import * as React from "react"
 import { CtaButton, InfoCard, RoundButton } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
-import { COVER_LIMITS, duration, eur, eur0, gearCoveredValue, gearFor, gearName } from "@/lib/price"
-import { activityLabel, hhmm, sessionPrice, setSession, useClock, useStore, payWithCredit } from "@/lib/session-store"
+import { COVER_LIMITS, duration, eur, eur0, gearCoveredValue, gearFor, gearName, priceRule } from "@/lib/price"
+import { placeCoords } from "@/lib/places"
+import { activityLabel, hhmm, payWithCredit, sessionMinimum, sessionPrice, setOnboarding, setSession, useClock, useStore } from "@/lib/session-store"
+import { PlacesSheet } from "../f03/places-sheet"
 import { useZone } from "@/lib/use-zone"
 import { ZONE } from "@/lib/price"
 import { BackButton } from "../trail"
 import { href } from "../types"
-import { CoverList, LocationCard, PriceBars } from "./_parts"
+import { CoverList, LocationCard, PriceSum, visibleRows } from "./_parts"
 
 /** 06.1 Quote · Figma 254:2803 — everything comes from the session store and lib/price. */
 export default function Quote() {
-  const { session, credit } = useStore()
+  const { session, credit, onboarding } = useStore()
   const now = useClock()
-  const loc = useZone()
+  const [choosing, setChoosing] = React.useState(false)
+  // Location is asked here, when it's needed to price the cover, and only after a tap.
+  const loc = useZone(onboarding.location === "allowed")
   React.useEffect(() => {
-    if (loc.status === "locating") return
+    if (onboarding.location !== "allowed" || loc.status === "locating") return
     if (session.zone !== loc.zone || session.coords?.lat !== loc.coords?.lat) setSession({ zone: loc.zone, coords: loc.coords ?? null })
-  }, [loc.status, loc.zone, loc.coords, session.zone, session.coords])
+  }, [onboarding.location, loc.status, loc.zone, loc.coords, session.zone, session.coords])
+  const located = onboarding.location === "allowed" && loc.status === "ready"
+  const placeKnown = located || onboarding.location === "manual"
   const q = sessionPrice(session, now)
+  const rule = priceRule(q.total, sessionMinimum(session, now))
   const pay = payWithCredit(q.total, credit)
   const start = session.startTime ?? now
   const end = start + session.durationMin * 60000
-  const share = (n: number) => (q.total ? Math.min(1, n / q.total) : 0)
   const gearId = session.gear ? gearFor(session.activity) : null
+  const coords = session.coords ?? placeCoords(session.place)
 
   return (
     <PhoneScreen
       left={<BackButton fallback={href("05-1")} />}
       title="Quote"
       right={<RoundButton icon="help" href={href("13-2")} aria-label="Help" />}
-     
       pinFooter
       footer={
         <>
           <CtaButton href={href("07-1")} onClick={() => setSession({ status: "quoted" })} price={eur(pay.toPay)}>
             Continue to payment
           </CtaButton>
-          <p className="text-center text-[12px] leading-[1.32] font-medium text-text-secondary">
+          <p className="text-center text-[13px] leading-[1.32] font-medium text-text-secondary">
             You&apos;re only charged when you confirm the payment.
           </p>
         </>
       }
     >
       <div className="flex flex-col gap-1">
-        <p className="text-[15px] leading-[1.32] font-semibold" suppressHydrationWarning>
-          {activityLabel(session)} at {session.place}
+        <p className="text-[16px] leading-[1.32] font-semibold" suppressHydrationWarning>
+          {placeKnown ? `${activityLabel(session)} at ${session.place}` : `${activityLabel(session)}, place not confirmed`}
         </p>
-        <p className="text-[13px] leading-[1.32] font-medium text-text-secondary" suppressHydrationWarning>
+        <p className="text-[14px] leading-[1.32] font-medium text-text-secondary" suppressHydrationWarning>
           Today, {hhmm(start)} to {hhmm(end)}, {duration(session.durationMin)}
         </p>
       </div>
       <div className="flex flex-col gap-1.5 py-1">
         <p className="text-[72px] leading-[1.04] font-bold tracking-[-0.03em] text-indigo-500 tabular-nums">{eur(pay.toPay)}</p>
         <p className="text-[14px] leading-[1.32] font-medium text-text-secondary">
-          {pay.applied > 0
-            ? `${eur(q.total)} minus ${eur(pay.applied)} credit. You pay this now; end early and the rest stays as credit (at least 1h00 counts).`
-            : "You pay this now. End early and the rest stays as credit (at least 1h00 counts)."}
+          {pay.applied > 0 ? `${eur(q.total)} minus ${eur(pay.applied)} credit. ` : ""}
+          {rule.sentence}
         </p>
       </div>
       <CoverList
@@ -78,21 +83,46 @@ export default function Quote() {
         A person from our team helps you with the next steps, day and night. You don&apos;t need to know your policy number.
       </InfoCard>
       <LocationCard
-        lat={session.coords?.lat ?? 38.7251}
-        lng={session.coords?.lng ?? -9.1498}
+        lat={coords.lat}
+        lng={coords.lng}
         note={
-          session.coords
+          located
             ? `${ZONE[session.zone].label}${session.zone === "urban" ? "" : ` ×${ZONE[session.zone].factor}`}. Your position sets the price.`
-            : "Location unavailable, so we use the urban rate."
+            : onboarding.location === "manual"
+              ? `${session.place}. Priced at the urban rate.`
+              : onboarding.location === "allowed" && loc.status === "locating"
+                ? "Finding where you are…"
+                : onboarding.location === "allowed"
+                  ? "We couldn't find where you are, so it's the urban rate. Pick your place instead."
+                  : "We price by where you go. Until we know, it's the urban rate. Used only while you're covered."
+        }
+        actions={
+          located ? null : (
+            <>
+              {onboarding.location !== "allowed" && (
+                <button type="button" onClick={() => setOnboarding({ location: "allowed" })} className="text-[14px] font-semibold text-indigo-500">
+                  Use my location
+                </button>
+              )}
+              <button type="button" onClick={() => setChoosing(true)} className="text-[14px] font-semibold text-indigo-500">
+                {onboarding.location === "manual" ? "Change place" : "Choose place"}
+              </button>
+            </>
+          )
         }
       />
-      <PriceBars
-        title="Why this price"
-        href={href("06-3")}
-        rows={q.breakdown
-          .filter((r) => (r.key !== "gear" || gearId) && (r.key !== "zone" || r.amount > 0))
-          .map((r) => ({ label: r.label, fill: r.amount ? Math.max(share(r.amount), 0.04) : 0, value: eur(r.amount) }))}
-      />
+      <PriceSum title="Why this price" href={href("06-3")} total={q.total} rows={visibleRows(q.breakdown).filter((r) => r.key !== "gear" || gearId)} />
+      {choosing && (
+        <PlacesSheet
+          value={session.place}
+          onClose={() => setChoosing(false)}
+          onPick={(place) => {
+            setSession({ place, coords: null, zone: "urban" })
+            setOnboarding({ location: "manual" })
+            setChoosing(false)
+          }}
+        />
+      )}
     </PhoneScreen>
   )
 }

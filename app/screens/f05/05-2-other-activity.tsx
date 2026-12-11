@@ -7,7 +7,6 @@ import { PhoneScreen } from "@/components/screen/phone-screen"
 import { RISK_LABEL, duration, eur, type RiskLevel } from "@/lib/price"
 import { sessionPrice, setSession, useClock, useStore } from "@/lib/session-store"
 import { useFrom } from "@/lib/use-from"
-import { RiskPicker } from "./_other"
 import { href } from "../types"
 import { BackButton } from "../trail"
 
@@ -42,7 +41,9 @@ const SPORTS: { name: string; risk?: RiskLevel; icon: string; surfing?: boolean;
 
 /**
  * 05.2 Other activity · Figma 254:2657 — search, then pick from the list. A sport that isn't listed
- * can be added by name, then its risk level; only then is there a price and a way on.
+ * can be added by name. Its risk is never the person's call (picking "Low" to pay less is moral
+ * hazard): it's priced as medium and reviewed by us. A close match on the list ("skate" →
+ * Skateboarding) is offered first, as "Did you mean…?".
  * Opened from 01.2 (?from=01-2) it returns to the simulator; from 05.1 it goes on to the quote.
  */
 export default function OtherActivity() {
@@ -52,13 +53,19 @@ export default function OtherActivity() {
   const { session } = useStore()
   const now = useClock()
   const [q, setQ] = React.useState("")
-  const [custom, setCustom] = React.useState<string | null>(null)
-  const [risk, setRisk] = React.useState<RiskLevel | null>(null)
+  const [custom, setCustom] = React.useState<{ name: string; risk: RiskLevel; like?: string } | null>(null)
+  const risk: RiskLevel = custom?.risk ?? "medium"
 
   const query = q.trim().toLowerCase()
   const list = SPORTS.filter((s) => !query || s.name.toLowerCase().includes(query))
   const exact = SPORTS.some((s) => s.name.toLowerCase() === query)
-  const price = custom && risk ? sessionPrice({ ...session, activity: "other", otherName: custom, otherRisk: risk, gear: false }, now) : null
+  const price = custom ? sessionPrice({ ...session, activity: "other", otherName: custom.name, otherRisk: risk, gear: false }, now) : null
+  const RANK: Record<RiskLevel, number> = { low: 0, medium: 1, high: 2 }
+  const near = list.find((s) => !s.notCovered && s.risk)
+  const closeRisk: RiskLevel | null = query.length >= 2 && near?.risk ? (RANK[near.risk] > RANK.medium ? near.risk : "medium") : null
+  const hourly = sessionPrice({ ...session, activity: "other", otherName: "x", otherRisk: risk, gear: false, durationMin: 60 }, now).total
+  // "Skate", not "skate": a name typed in lowercase still reads as a name
+  const typed = q.trim().replace(/^\p{L}/u, (c) => c.toUpperCase())
 
   const pick = (s: (typeof SPORTS)[number]) => {
     if (s.notCovered) return router.push(href("12-3"))
@@ -75,10 +82,9 @@ export default function OtherActivity() {
       footer={
         custom ? (
           <CtaButton
-            disabled={!risk}
             price={price ? eur(price.total) : undefined}
             onClick={() => {
-              setSession({ activity: "other", otherName: custom, otherRisk: risk, gear: false })
+              setSession({ activity: "other", otherName: custom.name, otherRisk: risk, gear: false })
               router.push(done)
             }}
           >
@@ -93,23 +99,29 @@ export default function OtherActivity() {
           <div className="flex items-center justify-between gap-3 rounded-[20px] bg-surface-card px-[18px] py-3.5">
             <span className="flex flex-col leading-[1.32]">
               <span className="text-[13px] font-medium text-text-secondary">Your activity</span>
-              <span className="text-[17px] leading-[1.2] font-semibold">{custom}</span>
+              <span className="text-[17px] leading-[1.2] font-semibold">{custom.name}</span>
             </span>
             <button
               type="button"
-              onClick={() => {
-                setCustom(null)
-                setRisk(null)
-              }}
+              onClick={() => setCustom(null)}
               className="min-h-11 px-2 text-[13px] font-semibold text-text-primary underline underline-offset-2"
             >
               Change
             </button>
           </div>
-          <RiskPicker risk={risk} onRisk={setRisk} />
+          <div className="flex flex-col gap-1.5 rounded-[20px] bg-surface-info px-[18px] py-3.5 leading-[1.32]">
+            <p className="text-[15px] font-semibold">
+              {RISK_LABEL[risk]}, about {eur(hourly)} an hour
+            </p>
+            <p className="text-[14px] font-medium text-text-secondary-on-info">
+              {custom.like
+                ? `Priced like ${custom.like}, the closest activity on our list.`
+                : `We price activities we don't list as medium risk and review them. If ${custom.name} turns out riskier, we'll tell you before your next session.`}
+            </p>
+          </div>
           {price && (
-            <p aria-live="polite" className="text-[13px] leading-[1.32] font-medium text-text-secondary">
-              {custom}, {duration(session.durationMin)}, {RISK_LABEL[risk!].toLowerCase()}. Estimate {eur(price.total)}
+            <p aria-live="polite" className="text-[14px] leading-[1.32] font-medium text-text-secondary">
+              {custom.name}, {duration(session.durationMin)}. Estimate {eur(price.total)}
             </p>
           )}
         </>
@@ -145,18 +157,26 @@ export default function OtherActivity() {
                 )}
               </button>
             ))}
+            {query.length >= 2 && list.length > 0 && !exact && (
+              <p className="order-first border-b border-border-subtle py-3 text-[14px] font-semibold text-text-primary">
+                Did you mean {list[0].name}?
+              </p>
+            )}
             {query.length >= 2 && !exact && (
               <button
                 type="button"
-                onClick={() => setCustom(q.trim())}
+                // a close match sets the floor: "Skate" is priced like Skateboarding, never lower than medium
+                onClick={() => setCustom(closeRisk ? { name: typed, risk: closeRisk, like: near!.name } : { name: typed, risk: "medium" })}
                 className="flex min-h-14 w-full items-center gap-3 border-t border-border-subtle py-3 text-left first:border-t-0"
               >
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-muted text-[20px] font-semibold text-text-primary">
                   +
                 </span>
                 <span className="flex flex-1 flex-col gap-0.5 leading-[1.32]">
-                  <span className="text-[15px] font-semibold text-text-primary">Use “{q.trim()}”</span>
-                  <span className="text-[13px] text-text-secondary">Not on the list? Tell us how risky it is.</span>
+                  <span className="text-[15px] font-semibold text-text-primary">{list.length > 0 ? `No, use “${typed}”` : `Use “${typed}”`}</span>
+                  <span className="text-[13px] text-text-secondary">
+                    {closeRisk ? `Priced like ${near!.name}.` : "Not on the list: priced as medium risk."}
+                  </span>
                 </span>
               </button>
             )}

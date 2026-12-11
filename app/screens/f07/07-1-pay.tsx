@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { useRouter } from "next/navigation"
-import { CheckRow, CtaButton, DataRow, RoundButton, ScreenTitle, Seal, SlideToTurnOn, TextField } from "@/components/pulse"
+import { CheckRow, CtaButton, DataRow, RoundButton, ScreenTitle, Seal, TextField } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { duration, eur } from "@/lib/price"
 import { activityLabel, sessionPrice, setSession, startSession, useClock, useStore, withStoreSeed, payWithCredit, setUser } from "@/lib/session-store"
@@ -14,8 +14,9 @@ import { BackButton } from "../trail"
 const METHODS = ["MB WAY", "Card", "Apple Pay / Google Pay"] as const
 
 /**
- * 07.1 Pay · Figma 254:2967 — the one payment step: choose the method, then slide to pay.
- * MB WAY waits for approval in the MB WAY app (07.2); the other methods turn the cover on at once.
+ * 07.1 Pay · Figma 254:2967 — the one payment step: choose the method, then one tap on "Pay".
+ * (Was a slide: a drag with no single-tap alternative fails WCAG 2.5.1.) MB WAY's own approval is
+ * the second step (07.2); the other methods turn the cover on at once.
  */
 function PayForm() {
   const router = useRouter()
@@ -40,29 +41,27 @@ function PayForm() {
       footer={
         <>
           <Seal />
-          {ready ? (
-            <SlideToTurnOn
-              label={`Slide to pay ${eur(pay.toPay)}`}
-              doneLabel={method === "MB WAY" ? "Request sent" : "Paid, cover on"}
-              className="h-16"
-              onTurnOn={() => {
-                setSession({ paymentMethod: method })
-                // keep the MB WAY number: 07.2 shows where the request went
-                if (method === "MB WAY") setUser({ phone })
-                if (method === "MB WAY") router.push(href("07-2"))
-                else {
-                  startSession(method)
-                  router.push(href("07-3"))
-                }
-              }}
-            />
-          ) : (
-            <CtaButton disabled className="text-center">
-              Enter your MB WAY number
-            </CtaButton>
-          )}
-          <p className="text-center text-[12px] leading-[1.32] font-medium text-text-secondary">
-            Slide the arrow to the right to pay. On a keyboard, press Enter.
+          <CtaButton
+            price={eur(pay.toPay)}
+            onClick={() => {
+              if (!ready) {
+                setTouched(true)
+                return
+              }
+              setSession({ paymentMethod: method })
+              // keep the MB WAY number: 07.2 shows where the request went
+              if (method === "MB WAY") setUser({ phone })
+              if (method === "MB WAY") router.push(href("07-2"))
+              else {
+                startSession(method)
+                router.push(href("07-3"))
+              }
+            }}
+          >
+            Pay
+          </CtaButton>
+          <p className="text-center text-[13px] leading-[1.32] font-medium text-text-secondary">
+            {method === "MB WAY" ? "You'll approve it in the MB WAY app." : "Cover starts as soon as it's paid."}
           </p>
         </>
       }
@@ -70,7 +69,7 @@ function PayForm() {
       <ScreenTitle>How do you want to pay?</ScreenTitle>
       <div role="radiogroup" aria-label="Payment method" className="flex flex-col gap-2.5">
         {METHODS.map((m) => (
-          <CheckRow key={m} label={m} checked={method === m} onCheckedChange={() => setMethod(m)} />
+          <CheckRow key={m} type="radio" label={m} checked={method === m} onCheckedChange={() => setMethod(m)} />
         ))}
       </div>
       {method === "MB WAY" && (

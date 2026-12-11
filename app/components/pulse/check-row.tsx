@@ -12,6 +12,7 @@ function CheckRow({
   defaultChecked = false,
   onCheckedChange,
   className,
+  type = "checkbox",
 }: {
   label: React.ReactNode
   description?: React.ReactNode
@@ -19,17 +20,20 @@ function CheckRow({
   defaultChecked?: boolean
   onCheckedChange?: (v: boolean) => void
   className?: string
+  /** "radio" for one choice out of several (inside a role="radiogroup"); tapping a picked radio keeps it */
+  type?: "checkbox" | "radio"
 }) {
   const [inner, setInner] = React.useState(defaultChecked)
   const checked = checkedProp ?? inner
   return (
     <button
       type="button"
-      role="checkbox"
+      role={type}
       aria-checked={checked}
       onClick={() => {
-        setInner(!checked)
-        onCheckedChange?.(!checked)
+        const next = type === "radio" ? true : !checked
+        setInner(next)
+        onCheckedChange?.(next)
       }}
       className={cn(
         "flex w-full items-center gap-3 rounded-[20px] bg-surface-card px-4 py-3.5 text-left outline-none transition-colors hover:bg-surface-subtle focus-visible:ring-3 focus-visible:ring-ring/40",

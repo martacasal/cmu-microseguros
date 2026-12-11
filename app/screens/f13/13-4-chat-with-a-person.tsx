@@ -17,7 +17,7 @@ export default function ChatWithAPerson() {
       nextHref={href("13-6")}
     >
       <Tag>Inês joined the chat at 14:32</Tag>
-      <p className="text-[12px] leading-[1.32] font-medium text-text-secondary">
+      <p className="text-[13px] leading-[1.32] font-medium text-text-secondary">
         She can see your chat and recent sessions. No need to repeat yourself.
       </p>
       <ChatBubble from="person" who="Inês from the PULSE team">

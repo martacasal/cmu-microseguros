@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation"
 import { CtaButton, TextButton } from "@/components/pulse"
 import { PhoneScreen } from "@/components/screen/phone-screen"
 import { endSession } from "@/lib/session-store"
+import { eur } from "@/lib/price"
 import { href } from "../types"
 import { BottomSheet, SessionTopBar, SmallTitle, TimerRing, useAutoEndRedirect, useSessionNumbers } from "./_parts"
 
@@ -19,7 +20,11 @@ export default function End() {
       <BottomSheet>
         <SmallTitle>End now?</SmallTitle>
         <p className="w-full text-[15px] leading-[1.32] text-text-secondary">
-          Cover ends now. You pay for the time used: {n.endNowLabel} instead of {n.paidLabel} (every session counts at least 1h00). The rest stays as credit.
+          Cover ends now. {n.rule.fixed
+            ? `${n.paidLabel} is the minimum for a session, so ending early doesn't lower it.`
+            : n.endNow <= n.minimum
+              ? `You've used less than the minimum, so you pay ${n.endNowLabel} and ${eur(Math.max(0, n.session.price - n.endNow))} comes back as credit.`
+              : `You pay ${n.endNowLabel} for the minutes used, and ${eur(Math.max(0, n.session.price - n.endNow))} comes back as credit.`}
         </p>
         <CtaButton
           variant="end"

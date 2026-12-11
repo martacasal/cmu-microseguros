@@ -11,12 +11,31 @@ import { RiskPicker } from "./_other"
 import { href } from "../types"
 import { BackButton } from "../trail"
 
-/** The list from the Figma frame. Surfing is one of the main activities; Kitesurfing isn't covered yet (12.3). */
+/**
+ * Sports people do in Portugal that aren't one of the five main tiles, A to Z, each with the risk
+ * level that prices it. Surfing is a main activity, so picking it sets that instead. Kitesurfing
+ * isn't covered yet (12.3), so it sits last.
+ */
 const SPORTS: { name: string; risk?: RiskLevel; icon: string; surfing?: boolean; notCovered?: boolean }[] = [
   { name: "Basketball", risk: "medium", icon: "basket" },
   { name: "Beach volleyball", risk: "low", icon: "volley" },
-  { name: "Surfing", risk: "high", icon: "wave", surfing: true },
+  { name: "Bodyboarding", risk: "medium", icon: "bodyboard" },
   { name: "Climbing", risk: "high", icon: "mountain" },
+  { name: "CrossFit", risk: "medium", icon: "kettlebell" },
+  { name: "Golf", risk: "low", icon: "golf" },
+  { name: "Gym and fitness", risk: "low", icon: "dumbbell" },
+  { name: "Kayaking", risk: "medium", icon: "kayak" },
+  { name: "Mountain biking", risk: "high", icon: "bike" },
+  { name: "Padel", risk: "medium", icon: "racket" },
+  { name: "Rugby", risk: "high", icon: "rugby" },
+  { name: "Skateboarding", risk: "high", icon: "skate" },
+  { name: "Skiing and snowboarding", risk: "high", icon: "snow" },
+  { name: "Stand up paddle", risk: "low", icon: "sup" },
+  { name: "Surfing", risk: "high", icon: "wave", surfing: true },
+  { name: "Swimming", risk: "low", icon: "swim" },
+  { name: "Tennis", risk: "low", icon: "tennis" },
+  { name: "Trail running", risk: "medium", icon: "run" },
+  { name: "Yoga and pilates", risk: "low", icon: "yoga" },
   { name: "Kitesurfing", icon: "wind", notCovered: true },
 ]
 
@@ -99,7 +118,7 @@ export default function OtherActivity() {
             label="Search"
             type="search"
             autoComplete="off"
-            placeholder="e.g. basketball, climbing"
+            placeholder="e.g. padel, climbing"
             value={q}
             onChange={(e) => setQ(e.target.value)}
           />

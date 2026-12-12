@@ -27,7 +27,7 @@ export default function EndedEarly() {
           <CtaButton href={href("04-2")} onClick={() => clearSession()} className="justify-center text-center">
             Done
           </CtaButton>
-          <TextButton href={href("11-5")}>I had a problem</TextButton>
+          <TextButton href={href("11-2")}>I had a problem</TextButton>
         </>
       }
     >

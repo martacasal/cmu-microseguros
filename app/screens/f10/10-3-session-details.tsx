@@ -22,7 +22,7 @@ export default function SessionDetails() {
       footer={
         <>
           <SecondaryButton onClick={() => window.print()}>Print or save invoice (PDF)</SecondaryButton>
-          <TextButton href={href("11-5")}>I had a problem in this session</TextButton>
+          <TextButton href={href("11-2")}>I had a problem in this session</TextButton>
         </>
       }
     >

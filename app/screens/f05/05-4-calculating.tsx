@@ -108,7 +108,7 @@ export default function Calculating() {
               </div>
               <Badge
                 variant={state === "now" ? "now" : "done"}
-                className={cn("h-auto rounded-full px-2.5 py-1 text-[13px] leading-[1.32]", state === "done" && "text-text-primary")}
+                className={cn("h-auto rounded-full px-2.5 py-1 text-[13px] leading-[1.32]", state === "done" && "text-text-primary", state === "now" && "bg-surface-info text-text-primary")}
               >
                 {state === "done" ? "Done" : state === "now" ? "Now" : "Next"}
               </Badge>
